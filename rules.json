@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "schema": 1,
+  "minAppVersion": "1.0.0",
+  "updatedAt": "2026-12-01",
+  "notes": "Attribute and structure selectors only; Instagram class names are not stable. Phrases are matched exactly on short labels and as substrings of a post header. /reels is blocked while hideReels is on. /explore is blocked while hideSuggested is on, because Explore is Instagram's suggested-content tab, but hashtag (/explore/tags), location (/explore/locations), and search (/explore/search) pages stay open, and links to them are not hidden. /stories is blocked while hideStories is on. The live copy is https://socialess-app.github.io/rules.json, published from the socialess-app.github.io repository. The app also bundles this file and ignores a downloaded copy with a lower version.",
+  "homeUrl": "https://www.instagram.com/",
+  "scanDebounceMs": 160,
+  "timeSaved": {
+    "sponsoredPostSeconds": 8,
+    "suggestedPostSeconds": 6,
+    "storiesTraySeconds": 25,
+    "reelsSessionSeconds": 180,
+    "exploreVisitSeconds": 45,
+    "note": "These are averages, not measurements. A hidden ad counts as a short glance. A blocked Reels open counts as a short session, not a long binge."
+  },
+  "userAgents": {
+    "android": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    "ios": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+  },
+  "features": {
+    "hideReels": {
+      "selectors": [
+        "a[href=\"/reels/\"]",
+        "a[href^=\"/reels/\"]",
+        "[aria-label=\"Reels\"]",
+        "svg[aria-label=\"Reels\"]"
+      ],
+      "blockedPathPrefixes": ["/reels"]
+    },
+    "hideStories": {
+      "selectors": [
+        "[data-pagelet=\"story_tray\"]",
+        "section:has(> div > div[role=\"menu\"])",
+        "[aria-label=\"Stories\"]",
+        "[aria-label^=\"Story by\"]",
+        "[aria-label^=\"História de\"]",
+        "[aria-label^=\"Historia de\"]"
+      ],
+      "blockedPathPrefixes": ["/stories"]
+    },
+    "hideSuggested": {
+      "selectors": [
+        "a[href=\"/explore/\"]",
+        "a[href^=\"/explore/people/\"]"
+      ],
+      "blockedPathPrefixes": ["/explore"],
+      "allowedPathPrefixes": ["/explore/search", "/explore/tags", "/explore/locations"],
+      "sponsoredPhrases": [
+        "Sponsored",
+        "Patrocinado",
+        "Patrocinada",
+        "Conteúdo patrocinado"
+      ],
+      "phrases": [
+        "Suggested for you",
+        "Suggested posts",
+        "Sponsored",
+        "Sugestões para você",
+        "Sugestão para você",
+        "Publicações sugeridas",
+        "Patrocinado",
+        "Patrocinada",
+        "Conteúdo patrocinado"
+      ]
+    }
+  }
+}
