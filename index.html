@@ -525,19 +525,9 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 .lp-lang-opt[aria-checked="true"]{color:var(--ink);font-weight:500}
 .lp-lang-dot{width:5px;height:5px;background:var(--cobalt);transform:rotate(45deg);opacity:0;flex:none}
 .lp-lang-opt[aria-checked="true"] .lp-lang-dot{opacity:.85}
-.lp-lang-foot{display:inline-flex;align-items:center;gap:10px;font-size:13.5px}
-.lp-lang-foot-btn{
-  border:0;
-  background:transparent;
-  padding:0;
-  font-family:Inter,system-ui,sans-serif;
-  font-size:13.5px;
-  color:#A9A396;
-  cursor:pointer;
-  transition:color .18s;
-}
-.lp-lang-foot-btn:hover{color:var(--paper)}
-.lp-lang-foot-btn[aria-pressed="true"]{color:var(--paper);font-weight:500}
+.lp-lang-wrap-up .lp-lang-trigger{color:#C8C3B6;font-size:14px;padding:4px 2px}
+.lp-lang-wrap-up .lp-lang-trigger:hover,.lp-lang-wrap-up .lp-lang-trigger[aria-expanded="true"]{color:var(--paper)}
+.lp-lang-wrap-up .lp-lang-menu{top:auto;bottom:calc(100% + 8px);right:0}
 .lp-cta-short{display:none}
 .lp-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--cobalt);border-radius:var(--radius-inner);font-size:15px;font-weight:500;color:var(--cobalt);text-decoration:none;white-space:nowrap}
 .lp-hdr-cta:hover{color:var(--ink);border-color:var(--ink)}
@@ -729,7 +719,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <footer class="lp-footer">
 <div style="max-width: 1140px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 21px">
 <div><span style="color: var(--paper); font-weight: 500">Socialess</span> · socialess.app · © 2026</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><a href="#" data-i18n="terms" style="color: #C8C3B6">Terms</a><a href="#" data-i18n="privacy" style="color: #C8C3B6">Privacy</a><a href="mailto:hello@socialess.app" style="color: #C8C3B6">hello@socialess.app</a><span class="lp-lang-foot" role="group" aria-label="Language"><button type="button" class="lp-lang-foot-btn" aria-pressed="true" data-set-lang="en">English</button><span aria-hidden="true" style="opacity: .35">·</span><button type="button" class="lp-lang-foot-btn" aria-pressed="false" data-set-lang="pt">Português</button><span aria-hidden="true" style="opacity: .35">·</span><button type="button" class="lp-lang-foot-btn" aria-pressed="false" data-set-lang="es">Español</button></span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><a href="#" data-i18n="terms" style="color: #C8C3B6">Terms</a><a href="#" data-i18n="privacy" style="color: #C8C3B6">Privacy</a><a href="mailto:hello@socialess.app" style="color: #C8C3B6">hello@socialess.app</a><div class="lp-lang-wrap lp-lang-wrap-up"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div></div>
 <p style="flex: 1 1 100%; margin: 8px 0 0; font-size: 13px; color: #A9A396" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
 </div>
 </footer>
@@ -754,27 +744,37 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
     return 'en';
   }
 
-  var toggleBtn = document.querySelector('[data-lang-toggle]');
-  var langMenu = document.querySelector('[data-lang-menu]');
+  var langWraps = Array.prototype.slice.call(document.querySelectorAll('.lp-lang-wrap'));
 
-  function setMenuOpen(open){
-    if (!toggleBtn || !langMenu) return;
-    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    langMenu.style.display = open ? 'flex' : 'none';
+  function closeAllMenus(){
+    langWraps.forEach(function(w){
+      var t = w.querySelector('[data-lang-toggle]');
+      var m = w.querySelector('[data-lang-menu]');
+      if (t) t.setAttribute('aria-expanded', 'false');
+      if (m) m.style.display = 'none';
+    });
   }
 
-  if (toggleBtn && langMenu) {
-    toggleBtn.addEventListener('click', function(e){
+  langWraps.forEach(function(w){
+    var t = w.querySelector('[data-lang-toggle]');
+    var m = w.querySelector('[data-lang-menu]');
+    if (!t || !m) return;
+    t.addEventListener('click', function(e){
       e.stopPropagation();
-      setMenuOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
+      var willOpen = t.getAttribute('aria-expanded') !== 'true';
+      closeAllMenus();
+      if (willOpen) {
+        t.setAttribute('aria-expanded', 'true');
+        m.style.display = 'flex';
+      }
     });
-    document.addEventListener('click', function(e){
-      if (!langMenu.contains(e.target) && !toggleBtn.contains(e.target)) setMenuOpen(false);
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape') setMenuOpen(false);
-    });
-  }
+  });
+  document.addEventListener('click', function(e){
+    if (!langWraps.some(function(w){ return w.contains(e.target); })) closeAllMenus();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAllMenus();
+  });
 
   function setLang(code, persist){
     if (!I18N[code]) code = 'en';
@@ -792,7 +792,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       if (btn.hasAttribute('aria-checked')) btn.setAttribute('aria-checked', on ? 'true' : 'false');
       if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    setMenuOpen(false);
+    closeAllMenus();
     if (persist) {
       try { localStorage.setItem('socialess_lang', code); } catch (e) {}
       try {
