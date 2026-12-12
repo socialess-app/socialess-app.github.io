@@ -4,7 +4,7 @@ Public files for the Socialess app, served at https://socialess-app.github.io/.
 
 ## Landing page
 
-`index.html` is the landing page at https://www.socialess.app/. It is plain HTML with no build step: styles are in `assets/site.css`, and the images, store badges and QR code are in `assets/`. The only script is the few lines at the end of `index.html` that switch the phone screen when a row in "Instagram changed. Your friends didn’t." is hovered, focused or clicked. To preview it, run `python3 -m http.server` here and open http://localhost:8000/.
+`index.html` is the landing page at https://www.socialess.app/. It is plain self-contained HTML with no build step: styles and inline interactivity (feature phone screen switcher, plan toggle, and English/Portuguese/Spanish language selector with `?lang=en|pt|es` support) live in `index.html`, and the responsive WebP engravings, store badges, QR code, and Open Graph preview image live in `assets/`. To preview it, run `python3 -m http.server` here and open http://localhost:8000/.
 
 ## rules.json
 
