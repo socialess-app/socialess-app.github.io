@@ -2,9 +2,19 @@
 
 Public files for the Socialess app, served at https://socialess-app.github.io/.
 
-## Landing page
+## Landing page & static pages
 
-`index.html` is the landing page at https://www.socialess.app/. It is plain self-contained HTML with no build step: styles and inline interactivity (feature phone screen switcher, plan toggle, and English/Portuguese/Spanish language selector with `?lang=en|pt|es` support) live in `index.html`, and the responsive WebP engravings, store badges, QR code, and Open Graph preview image live in `assets/`. To preview it, run `python3 -m http.server` here and open http://localhost:8000/.
+`index.html` is the landing page at https://www.socialess.app/ (with crawlable localized routes at `/pt/` and `/es/`). It is plain self-contained HTML with no build step: styles and inline interactivity (feature phone screen switcher, time-reclaimed calculator, plan toggle, live filter status from `rules.json`, and English/Portuguese/Spanish selector) live in `index.html`, and the responsive WebP engravings, store badges, QR code, and Open Graph preview image live in `assets/`.
+
+Additional editorial & launch pages (sharing `assets/pages.css`):
+- `get/index.html` — OS-aware download router (auto-forwards Android to Google Play; set `APP_STORE_URL` in `CONFIG` once the iOS App Store listing is live, with privacy-safe campaign `?src=` pass-through).
+- `privacy/index.html` & `terms/index.html` — Plain-language Privacy Policy and Terms of Use (EN/PT/ES).
+- `updates/index.html` — Live filter status page reading `rules.json`.
+- `press/index.html` — Press & Creator Kit with quick facts and downloadable artwork.
+- `guides/instagram-without-reels/`, `pt/guias/instagram-sem-reels/`, `es/guias/instagram-sin-reels/` — Organic search guides in EN, PT-BR, and ES.
+- `robots.txt` & `sitemap.xml` — Search indexing metadata with `hreflang` alternates.
+
+To preview it locally, run a static HTTP server here and open http://localhost:8000/.
 
 ## rules.json
 

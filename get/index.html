@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Socialess · iPhone &amp; Android</title>
+<meta name="description" content="Download Socialess for iPhone or Android and start your 7-day free trial. Only the people you follow, no Reels, no ads, and a feed you can finish.">
+<meta name="theme-color" content="#FBF6EA">
+<link rel="canonical" href="https://www.socialess.app/get/">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+<header class="pg-header">
+  <a class="pg-brand" href="../">
+    <img src="../assets/app_icon.png" alt="">
+    <span>Socialess</span>
+  </a>
+  <nav class="pg-nav">
+    <div class="pg-nav-links">
+      <a href="../#how" data-i18n="navHow">How it works</a>
+      <a href="../#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="../#faq" data-i18n="navFaq">FAQ</a>
+    </div>
+    <div class="pg-lang-pills" role="group" aria-label="Language">
+      <button type="button" class="pg-lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </nav>
+</header>
+
+<main class="pg-main" style="text-align:center">
+  <p class="pg-eyebrow" style="justify-content:center" data-i18n="eyebrow">Download Socialess</p>
+  <h1 class="pg-h1" data-i18n="h1">Get Socialess on your phone.</h1>
+  <p class="pg-lead" id="get-status" data-i18n="lead">7 days free. Everything included. No Socialess account required.</p>
+
+  <div class="pg-card" style="max-width:480px;margin:32px auto 0;padding:32px 24px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px">
+      <div id="get-qr" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;background:var(--paper);border:1px solid var(--border);border-radius:16px">
+        <img src="../assets/qr_get.png" width="124" height="124" alt="QR code to get Socialess" style="display:block;width:124px;height:124px;image-rendering:pixelated">
+        <span style="font-size:12.5px;font-weight:500;color:var(--ink)" data-i18n="qrLabel">Scan with your phone</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+        <a id="btn-ios" href="#ios-notify" style="display:block;line-height:0"><img src="../assets/app-store.svg" width="156" height="52" alt="Download on the App Store" style="display:block;width:156px;height:52px"></a>
+        <a id="btn-android" href="https://play.google.com/store/apps/details?id=app.socialess" style="display:block;line-height:0"><img src="../assets/google-play.svg" width="156" height="52" alt="Get it on Google Play" style="display:block;width:156px;height:52px"></a>
+      </div>
+    </div>
+
+    <div id="ios-note" hidden style="margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--paper-band);font-size:14px;line-height:21px;color:var(--muted);text-align:left">
+      <strong style="color:var(--ink)" data-i18n="iosSoonTitle">iPhone App Store release</strong><br>
+      <span data-i18n="iosSoonBody">If the App Store page is still finalizing review, email</span> <a href="mailto:hello@socialess.app?subject=iPhone%20release%20link">hello@socialess.app</a> <span data-i18n="iosSoonTail">and we’ll send you the direct TestFlight / App Store link right away.</span>
+    </div>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+      <button type="button" class="pg-btn-secondary" id="copy-link" data-i18n="copyBtn">Copy link to send to my phone</button>
+      <a class="pg-btn-secondary" href="../" data-i18n="backHome">Back to overview</a>
+    </div>
+  </div>
+</main>
+
+<footer class="pg-footer">
+  <div class="pg-footer-inner">
+    <div><span style="color:var(--paper);font-weight:500">Socialess</span> · socialess.app · © 2026</div>
+    <div class="pg-footer-links">
+      <a href="../" data-i18n="home">Home</a>
+      <a href="../terms/" data-i18n="terms">Terms</a>
+      <a href="../privacy/" data-i18n="privacy">Privacy</a>
+      <a href="../updates/" data-i18n="navUpdates">Filter status</a>
+      <a href="mailto:hello@socialess.app">hello@socialess.app</a>
+    </div>
+    <p class="pg-footer-disc" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /*
+   * Configure store URLs here.
+   * When APP_STORE_URL is set (e.g. 'https://apps.apple.com/app/socialess/id1234567890'),
+   * iOS visitors automatically forward to the App Store with optional privacy-safe campaign params (?ct=...).
+   */
+  var CONFIG = {
+    APP_STORE_URL: '',
+    APP_STORE_PT: '',
+    PLAY_STORE_URL: 'https://play.google.com/store/apps/details?id=app.socialess'
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var src = (params.get('src') || params.get('ct') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+
+  function buildPlayUrl(){
+    if (!src) return CONFIG.PLAY_STORE_URL;
+    var ref = encodeURIComponent('utm_source=' + src + '&utm_medium=site');
+    return CONFIG.PLAY_STORE_URL + '&referrer=' + ref;
+  }
+  function buildIosUrl(){
+    if (!CONFIG.APP_STORE_URL) return '';
+    if (!src) return CONFIG.APP_STORE_URL;
+    var sep = CONFIG.APP_STORE_URL.indexOf('?') === -1 ? '?' : '&';
+    var q = 'ct=' + encodeURIComponent(src) + '&mt=8';
+    if (CONFIG.APP_STORE_PT) q = 'pt=' + encodeURIComponent(CONFIG.APP_STORE_PT) + '&' + q;
+    return CONFIG.APP_STORE_URL + sep + q;
+  }
+
+  var playUrl = buildPlayUrl();
+  var iosUrl = buildIosUrl();
+  var btnAndroid = document.getElementById('btn-android');
+  var btnIos = document.getElementById('btn-ios');
+  var iosNote = document.getElementById('ios-note');
+  var statusEl = document.getElementById('get-status');
+  var qrEl = document.getElementById('get-qr');
+
+  if (btnAndroid) btnAndroid.href = playUrl;
+  if (btnIos) {
+    if (iosUrl) {
+      btnIos.href = iosUrl;
+    } else {
+      btnIos.addEventListener('click', function(e){
+        e.preventDefault();
+        if (iosNote) iosNote.hidden = false;
+      });
+    }
+  }
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if ((isAndroid || isIOS) && qrEl) qrEl.style.display = 'none';
+
+  var T = {
+    en:{lang:'en',title:'Get Socialess · iPhone & Android',navHow:'How it works',navPricing:'Pricing',navFaq:'FAQ',navUpdates:'Filter status',eyebrow:'Download Socialess',h1:'Get Socialess on your phone.',lead:'7 days free. Everything included. No Socialess account required.',redirectingAndroid:'Opening Google Play…',redirectingIos:'Opening the App Store…',qrLabel:'Scan with your phone',iosSoonTitle:'iPhone App Store release',iosSoonBody:'If the App Store page is still finalizing review, email',iosSoonTail:'and we’ll send you the direct TestFlight / App Store link right away.',copyBtn:'Copy link to send to my phone',copied:'Link copied!',backHome:'Back to overview',home:'Home',terms:'Terms',privacy:'Privacy',disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.'},
+    pt:{lang:'pt-BR',title:'Baixar Socialess · iPhone e Android',navHow:'Como funciona',navPricing:'Preços',navFaq:'Dúvidas',navUpdates:'Status dos filtros',eyebrow:'Baixar Socialess',h1:'Baixe o Socialess no seu celular.',lead:'7 dias grátis. Tudo incluído. Sem precisar criar conta no Socialess.',redirectingAndroid:'Abrindo o Google Play…',redirectingIos:'Abrindo a App Store…',qrLabel:'Escaneie com o celular',iosSoonTitle:'Lançamento na App Store (iPhone)',iosSoonBody:'Se a página da App Store ainda estiver finalizando a revisão, escreva para',iosSoonTail:'e enviamos o link direto do TestFlight / App Store na hora.',copyBtn:'Copiar link para enviar ao celular',copied:'Link copiado!',backHome:'Voltar ao início',home:'Início',terms:'Termos',privacy:'Privacidade',disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.'},
+    es:{lang:'es',title:'Descargar Socialess · iPhone y Android',navHow:'Cómo funciona',navPricing:'Precios',navFaq:'Preguntas',navUpdates:'Estado de filtros',eyebrow:'Descargar Socialess',h1:'Obtén Socialess en tu teléfono.',lead:'7 días gratis. Todo incluido. Sin crear cuenta en Socialess.',redirectingAndroid:'Abriendo Google Play…',redirectingIos:'Abriendo la App Store…',qrLabel:'Escanea con tu teléfono',iosSoonTitle:'Lanzamiento en App Store (iPhone)',iosSoonBody:'Si la página de la App Store aún está en revisión, escribe a',iosSoonTail:'y te enviamos el enlace directo de TestFlight / App Store de inmediato.',copyBtn:'Copiar enlace para enviarlo al teléfono',copied:'¡Enlace copiado!',backHome:'Volver al inicio',home:'Inicio',terms:'Términos',privacy:'Privacidad',disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.'}
+  };
+  var activeLang = 'en';
+  function detect(){
+    var q=params.get('lang');if(q&&T[q.toLowerCase()])return q.toLowerCase();
+    try{var s=localStorage.getItem('socialess_lang');if(s&&T[s])return s;}catch(e){}
+    var n=(navigator.language||'').toLowerCase();
+    if(n.indexOf('pt')===0)return 'pt';
+    if(n.indexOf('es')===0)return 'es';
+    return 'en';
+  }
+  function apply(code,save){
+    activeLang = T[code] ? code : 'en';
+    var d=T[activeLang];
+    document.documentElement.lang=d.lang;
+    document.title=d.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===activeLang?'true':'false');});
+    if(save){try{localStorage.setItem('socialess_lang',activeLang);}catch(e){}}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-set-lang'),true);});});
+  apply(detect(),false);
+
+  var copyBtn = document.getElementById('copy-link');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var url = 'https://www.socialess.app/get/';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          copyBtn.textContent = T[activeLang].copied;
+          setTimeout(function(){ copyBtn.textContent = T[activeLang].copyBtn; }, 2200);
+        });
+      }
+    });
+  }
+
+  /* Auto-forward mobile visitors unless ?stay=1 is set */
+  if (params.get('stay') !== '1') {
+    if (isAndroid) {
+      if (statusEl) statusEl.textContent = T[activeLang].redirectingAndroid;
+      setTimeout(function(){ window.location.replace(playUrl); }, 350);
+    } else if (isIOS && iosUrl) {
+      if (statusEl) statusEl.textContent = T[activeLang].redirectingIos;
+      setTimeout(function(){ window.location.replace(iosUrl); }, 350);
+    } else if (isIOS && !iosUrl && iosNote) {
+      iosNote.hidden = false;
+    }
+  }
+})();
+</script>
+</body>
+</html>

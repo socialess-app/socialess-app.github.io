@@ -1,8 +1,8 @@
 {
-  "version": 2,
+  "version": 3,
   "schema": 1,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-13",
   "notes": "Attribute and structure selectors only; Instagram class names are not stable. Phrases are matched exactly on short labels and as substrings of a post header. /reels is blocked while hideReels is on. /explore is blocked while hideSuggested is on, because Explore is Instagram's suggested-content tab, but hashtag (/explore/tags), location (/explore/locations), and search (/explore/search) pages stay open, and links to them are not hidden. /stories is blocked while hideStories is on. The live copy is https://socialess-app.github.io/rules.json, published from the socialess-app.github.io repository. The app also bundles this file and ignores a downloaded copy with a lower version.",
   "homeUrl": "https://www.instagram.com/",
   "scanDebounceMs": 160,
@@ -50,7 +50,9 @@
         "Sponsored",
         "Patrocinado",
         "Patrocinada",
-        "Conteúdo patrocinado"
+        "Conteúdo patrocinado",
+        "Publicidad",
+        "Contenido patrocinado"
       ],
       "phrases": [
         "Suggested for you",
@@ -61,7 +63,12 @@
         "Publicações sugeridas",
         "Patrocinado",
         "Patrocinada",
-        "Conteúdo patrocinado"
+        "Conteúdo patrocinado",
+        "Sugerencia para ti",
+        "Sugerencias para ti",
+        "Publicaciones sugeridas",
+        "Publicidad",
+        "Contenido patrocinado"
       ]
     }
   }

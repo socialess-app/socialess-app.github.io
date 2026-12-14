@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter Status &amp; Updates · Socialess</title>
+<meta name="description" content="Live status of Socialess’s on-device Instagram filters. Automatic over-the-air rule updates keep Reels, Stories, suggested posts, and ads out of your way.">
+<meta name="theme-color" content="#FBF6EA">
+<link rel="canonical" href="https://www.socialess.app/updates/">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+<header class="pg-header">
+  <a class="pg-brand" href="../">
+    <img src="../assets/app_icon.png" alt="">
+    <span>Socialess</span>
+  </a>
+  <nav class="pg-nav">
+    <div class="pg-nav-links">
+      <a href="../#how" data-i18n="navHow">How it works</a>
+      <a href="../#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="../guides/instagram-without-reels/" data-i18n="navGuides">Guides</a>
+    </div>
+    <div class="pg-lang-pills" role="group" aria-label="Language">
+      <button type="button" class="pg-lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <a class="pg-hdr-cta" href="../get/" data-i18n="cta">Try 7 days free</a>
+  </nav>
+</header>
+
+<main class="pg-main">
+  <div class="pg-status-pill" style="margin-bottom:16px">
+    <span class="pg-status-dot" aria-hidden="true"></span>
+    <span id="live-pill">Filters active · Rules v3 · Updated 2026-12-13</span>
+  </div>
+  <h1 class="pg-h1" data-i18n="h1">Automatic filter updates, read directly from the app.</h1>
+  <p class="pg-lead" data-i18n="lead">When Instagram changes a button or label, you shouldn’t have to wait for an App Store release. Socialess checks our public rules file automatically and updates your filters locally.</p>
+
+  <div class="pg-grid-3" style="margin-top:28px">
+    <div class="pg-card" style="margin:0;padding:20px">
+      <div style="font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)" data-i18n="mVer">Rules version</div>
+      <div id="rules-ver" style="margin-top:8px;font-family:'Instrument Serif',Georgia,serif;font-size:38px;line-height:1;color:var(--ink)">v3</div>
+    </div>
+    <div class="pg-card" style="margin:0;padding:20px">
+      <div style="font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)" data-i18n="mUpd">Last verified</div>
+      <div id="rules-date" style="margin-top:8px;font-family:'Instrument Serif',Georgia,serif;font-size:32px;line-height:1.15;color:var(--ink)">2026-12-13</div>
+    </div>
+    <div class="pg-card" style="margin:0;padding:20px">
+      <div style="font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)" data-i18n="mLangs">Covered labels</div>
+      <div style="margin-top:8px;font-family:'Instrument Serif',Georgia,serif;font-size:32px;line-height:1.15;color:var(--ink)">EN · PT · ES</div>
+    </div>
+  </div>
+
+  <div class="pg-prose">
+    <h2 data-i18n="whatTitle">What the live rules currently filter</h2>
+    <div class="pg-grid-2">
+      <div class="pg-card" style="margin:0;padding:22px">
+        <h3 style="margin-top:0" data-i18n="c1Title">Hidden by default (toggleable)</h3>
+        <ul style="margin:10px 0 0">
+          <li data-i18n="c1a">Reels tab &amp; <code>/reels</code> paths</li>
+          <li data-i18n="c1b">Stories tray &amp; <code>/stories</code> paths</li>
+          <li data-i18n="c1c">Explore tab &amp; people suggestions</li>
+          <li data-i18n="c1d">Suggested posts &amp; Sponsored ads (EN / PT / ES)</li>
+        </ul>
+      </div>
+      <div class="pg-card" style="margin:0;padding:22px">
+        <h3 style="margin-top:0" data-i18n="c2Title">Always kept intact</h3>
+        <ul style="margin:10px 0 0">
+          <li data-i18n="c2a">Posts from everyone you follow</li>
+          <li data-i18n="c2b">Direct Messages (DMs), likes &amp; comments</li>
+          <li data-i18n="c2c">Profile search, hashtags &amp; locations</li>
+          <li data-i18n="c2d">Posting new photos &amp; editing your profile</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 data-i18n="whyTitle">Why this is public</h2>
+    <p data-i18n="whyBody">You can inspect the exact JSON file your app downloads at any time: <a href="../rules.json">rules.json</a>. There is no hidden tracking payload, no user account token, and no server inspecting your feed—just plain structural selectors and label phrases kept up to date as part of your subscription.</p>
+
+    <h2 data-i18n="repTitle">Spotted an ad or Reels element slipping through?</h2>
+    <p data-i18n="repBody">Because Instagram rolls out layout experiments gradually by region and language, occasionally a new label appears. Send a quick note to <a href="mailto:hello@socialess.app?subject=Filter%20report">hello@socialess.app</a> with your language and what appeared—we update <code>rules.json</code> quickly and every phone picks it up automatically.</p>
+  </div>
+
+  <div class="pg-cta-box">
+    <h2 data-i18n="ctaH2">A calm feed that stays calm.</h2>
+    <p data-i18n="ctaSub">Try Socialess free for 7 days. Automatic filter updates are included in every plan.</p>
+    <div class="pg-cta-actions">
+      <a class="pg-btn-primary" href="../get/?src=updates" data-i18n="cta">Try 7 days free</a>
+      <a class="pg-btn-secondary" href="../rules.json" data-i18n="inspectBtn">Inspect live rules.json</a>
+    </div>
+  </div>
+</main>
+
+<footer class="pg-footer">
+  <div class="pg-footer-inner">
+    <div><span style="color:var(--paper);font-weight:500">Socialess</span> · socialess.app · © 2026</div>
+    <div class="pg-footer-links">
+      <a href="../" data-i18n="home">Home</a>
+      <a href="../terms/" data-i18n="terms">Terms</a>
+      <a href="../privacy/" data-i18n="privacy">Privacy</a>
+      <a href="../press/" data-i18n="press">Press</a>
+      <a href="mailto:hello@socialess.app">hello@socialess.app</a>
+    </div>
+    <p class="pg-footer-disc" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var rulesState = { version: 3, updatedAt: '2026-12-13' };
+  var T = {
+    en:{lang:'en',title:'Filter Status & Updates · Socialess',navHow:'How it works',navPricing:'Pricing',navGuides:'Guides',cta:'Try 7 days free',pill:'Filters active · Rules v{v} · Updated {d}',h1:'Automatic filter updates, read directly from the app.',lead:'When Instagram changes a button or label, you shouldn’t have to wait for an App Store release. Socialess checks our public rules file automatically and updates your filters locally.',mVer:'Rules version',mUpd:'Last verified',mLangs:'Covered labels',whatTitle:'What the live rules currently filter',c1Title:'Hidden by default (toggleable)',c1a:'Reels tab & /reels paths',c1b:'Stories tray & /stories paths',c1c:'Explore tab & people suggestions',c1d:'Suggested posts & Sponsored ads (EN / PT / ES)',c2Title:'Always kept intact',c2a:'Posts from everyone you follow',c2b:'Direct Messages (DMs), likes & comments',c2c:'Profile search, hashtags & locations',c2d:'Posting new photos & editing your profile',whyTitle:'Why this is public',whyBody:'You can inspect the exact JSON file your app downloads at any time at rules.json. There is no hidden tracking payload, no user account token, and no server inspecting your feed—just plain structural selectors and label phrases kept up to date as part of your subscription.',repTitle:'Spotted an ad or Reels element slipping through?',repBody:'Because Instagram rolls out layout experiments gradually by region and language, occasionally a new label appears. Email hello@socialess.app with your language and what appeared—we update rules.json quickly and every phone picks it up automatically.',ctaH2:'A calm feed that stays calm.',ctaSub:'Try Socialess free for 7 days. Automatic filter updates are included in every plan.',inspectBtn:'Inspect live rules.json',home:'Home',terms:'Terms',privacy:'Privacy',press:'Press',disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.'},
+    pt:{lang:'pt-BR',title:'Status dos Filtros · Socialess',navHow:'Como funciona',navPricing:'Preços',navGuides:'Guias',cta:'Testar 7 dias grátis',pill:'Filtros ativos · Regras v{v} · Atualizado em {d}',h1:'Atualizações automáticas de filtros, direto no app.',lead:'Quando o Instagram muda um botão ou rótulo, você não precisa esperar uma atualização na loja. O Socialess verifica nosso arquivo público de regras e atualiza os filtros localmente.',mVer:'Versão das regras',mUpd:'Última verificação',mLangs:'Idiomas cobertos',whatTitle:'O que as regras ativas filtram hoje',c1Title:'Oculto por padrão (ativável nos Ajustes)',c1a:'Aba Reels e rotas /reels',c1b:'Barra de Stories e rotas /stories',c1c:'Aba Explorar e sugestões de perfis',c1d:'Posts sugeridos e patrocinados (EN / PT / ES)',c2Title:'Sempre mantido intacto',c2a:'Posts de todas as pessoas que você segue',c2b:'Mensagens diretas (DMs), curtidas e comentários',c2c:'Busca de perfis, hashtags e locais',c2d:'Publicar novas fotos e editar seu perfil',whyTitle:'Por que isso é público',whyBody:'Você pode conferir o arquivo JSON exato que o app baixa em rules.json. Não há rastreamento oculto, token de conta nem servidor vendo seu feed — apenas seletores estruturais e frases mantidas em dia pela sua assinatura.',repTitle:'Viu algum anúncio ou Reels escapar?',repBody:'Como o Instagram testa mudanças aos poucos por região e idioma, às vezes surge um rótulo novo. Escreva para hello@socialess.app informando seu idioma e o que apareceu — atualizamos o rules.json rapidamente e todos os celulares recebem automaticamente.',ctaH2:'Um feed calmo que continua calmo.',ctaSub:'Teste o Socialess grátis por 7 dias. Atualizações automáticas dos filtros estão incluídas em todos os planos.',inspectBtn:'Ver rules.json ao vivo',home:'Início',terms:'Termos',privacy:'Privacidade',press:'Imprensa',disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.'},
+    es:{lang:'es',title:'Estado de los Filtros · Socialess',navHow:'Cómo funciona',navPricing:'Precios',navGuides:'Guías',cta:'Probar 7 días gratis',pill:'Filtros activos · Reglas v{v} · Actualizado {d}',h1:'Actualizaciones automáticas de filtros, directo en la app.',lead:'Cuando Instagram cambia un botón o etiqueta, no deberías esperar una actualización de la tienda. Socialess consulta nuestro archivo público de reglas y actualiza los filtros en tu teléfono.',mVer:'Versión de reglas',mUpd:'Última verificación',mLangs:'Idiomas cubiertos',whatTitle:'Qué filtran las reglas activas hoy',c1Title:'Oculto por defecto (configurable)',c1a:'Pestaña Reels y rutas /reels',c1b:'Barra de Stories y rutas /stories',c1c:'Pestaña Explorar y sugerencias de cuentas',c1d:'Posts sugeridos y publicidad (EN / PT / ES)',c2Title:'Siempre intacto',c2a:'Publicaciones de las personas que sigues',c2b:'Mensajes directos (DMs), me gusta y comentarios',c2c:'Búsqueda de perfiles, hashtags y ubicaciones',c2d:'Publicar fotos y editar tu perfil',whyTitle:'Por qué es público',whyBody:'Puedes revisar el archivo JSON exacto que descarga la app en rules.json. No hay rastreo oculto ni servidores viendo tu feed: solo selectores estructurales y frases mantenidas al día con tu suscripción.',repTitle:'¿Viste colarse algún anuncio o Reel?',repBody:'Como Instagram despliega cambios gradualmente por región e idioma, a veces aparece una etiqueta nueva. Escríbenos a hello@socialess.app indicando tu idioma y lo que viste: actualizamos rules.json rápidamente y todos los teléfonos lo reciben solos.',ctaH2:'Un feed tranquilo que sigue tranquilo.',ctaSub:'Prueba Socialess gratis por 7 días. Las actualizaciones automáticas de filtros están incluidas en todos los planes.',inspectBtn:'Ver rules.json en vivo',home:'Inicio',terms:'Términos',privacy:'Privacidad',press:'Prensa',disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.'}
+  };
+  var activeLang='en';
+  function detect(){
+    try{var q=new URLSearchParams(location.search).get('lang');if(q&&T[q.toLowerCase()])return q.toLowerCase();}catch(e){}
+    try{var s=localStorage.getItem('socialess_lang');if(s&&T[s])return s;}catch(e){}
+    var n=(navigator.language||'').toLowerCase();
+    if(n.indexOf('pt')===0)return 'pt';
+    if(n.indexOf('es')===0)return 'es';
+    return 'en';
+  }
+  function renderStatus(){
+    var d=T[activeLang];
+    var pill=document.getElementById('live-pill');
+    var v=document.getElementById('rules-ver');
+    var dt=document.getElementById('rules-date');
+    if(pill)pill.textContent=d.pill.replace('{v}',rulesState.version).replace('{d}',rulesState.updatedAt);
+    if(v)v.textContent='v'+rulesState.version;
+    if(dt)dt.textContent=rulesState.updatedAt;
+  }
+  function apply(code,save){
+    activeLang=T[code]?code:'en';
+    var d=T[activeLang];
+    document.documentElement.lang=d.lang;
+    document.title=d.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===activeLang?'true':'false');});
+    renderStatus();
+    if(save){try{localStorage.setItem('socialess_lang',activeLang);}catch(e){}}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-set-lang'),true);});});
+  apply(detect(),false);
+
+  fetch('../rules.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(j&&j.version&&j.updatedAt){rulesState.version=j.version;rulesState.updatedAt=j.updatedAt;renderStatus();}
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

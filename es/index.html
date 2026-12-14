@@ -1,0 +1,1465 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Socialess · ¿Recuerdas cuando las redes eran divertidas?</title>
+<meta name="description" content="Eran las fotos y mensajes de tus amigos, y luego terminaba. Socialess trae de vuelta ese Instagram: solo las personas que sigues, sin Reels, sin anuncios y con un feed que tiene fin.">
+<meta name="theme-color" content="#FBF6EA">
+<link rel="canonical" href="https://www.socialess.app/es/">
+<link rel="alternate" hreflang="en" href="https://www.socialess.app/">
+<link rel="alternate" hreflang="pt" href="https://www.socialess.app/pt/">
+<link rel="alternate" hreflang="es" href="https://www.socialess.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://www.socialess.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.socialess.app/es/">
+<meta property="og:title" content="Socialess · ¿Recuerdas cuando las redes eran divertidas?">
+<meta property="og:description" content="Solo las personas que sigues, tus DMs intactos, sin Reels, sin anuncios y con un feed que tiene fin.">
+<meta property="og:image" content="https://www.socialess.app/assets/og-socialess.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Socialess","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","url":"https://www.socialess.app/","description":"Bring back the calm Instagram of friends' photos and DMs: only the people you follow, no Reels, no ads, no suggested posts, and a feed you can finish.","offers":[{"@type":"Offer","name":"Yearly","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly","price":"5.99","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Socialess made by Instagram?","acceptedAnswer":{"@type":"Answer","text":"No. Socialess is an independent app. It opens Instagram's own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn't affiliated with Instagram or Meta."}},{"@type":"Question","name":"Is my Instagram login safe?","acceptedAnswer":{"@type":"Answer","text":"You sign in on Instagram's own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your feed."}},{"@type":"Question","name":"Will Instagram block or flag my account?","acceptedAnswer":{"@type":"Answer","text":"Socialess loads Instagram's official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no scraping."}},{"@type":"Question","name":"Do my DMs, comments and posting still work?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can message friends, like, comment, search profiles and post just like on Instagram's mobile site—without Reels, ads or suggested posts pulling you away."}}]}]}
+</script>
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF6EA;
+  --paper-card:#FFFDF6;
+  --paper-band:#F3ECDC;
+  --ink:#1A1D2B;
+  --muted:#5C5850;
+  --cobalt:#1F3FBF;
+  --border:#E4D9C4;
+  --sp:clamp(64px, 6.5vw, 96px);
+  --sp-half:clamp(32px, 3.25vw, 48px);
+  --radius-card:20px;
+  --radius-inner:14px;
+  --shadow-card:0 2px 10px rgba(26,29,43,.04), 0 12px 32px rgba(26,29,43,.06);
+  --shadow-elevated:0 4px 18px rgba(26,29,43,.06), 0 24px 56px rgba(26,29,43,.12);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--cobalt)}a:hover{color:var(--ink)}
+
+/* Hero feed animation (14s): starts & pauses cleanly on ana.lima + "You're all caught up", then reveals "Hidden by Socialess" within ~4.5s */
+.lp-feed{transform:translateY(-656px);animation:lpScroll 14s ease-in-out infinite}
+.lp-sug{height:0;animation:lpFold 14s ease-in-out infinite}
+.lp-sug-in{opacity:1;animation:lpDim 14s ease-in-out infinite}
+.lp-hide2{opacity:0;animation:lpTag 14s ease-in-out infinite}
+@keyframes lpScroll{
+  0%,12%{transform:translateY(-656px);opacity:1}
+  15%{transform:translateY(-656px);opacity:0}
+  16%{transform:translateY(0);opacity:0}
+  19%,27%{transform:translateY(0);opacity:1}
+  32%,69%{transform:translateY(-328px);opacity:1}
+  75%,100%{transform:translateY(-656px);opacity:1}
+}
+@keyframes lpFold{
+  0%,15%{height:0}
+  16%,50%{height:328px}
+  57%,100%{height:0}
+}
+@keyframes lpDim{
+  0%,33%{opacity:1}
+  37%,56%{opacity:.14}
+  58%,100%{opacity:1}
+}
+@keyframes lpTag{
+  0%,33%{opacity:0;transform:scale(.96)}
+  37%,48%{opacity:1;transform:scale(1)}
+  52%,100%{opacity:0}
+}
+@property --lps{syntax:'<integer>';inherits:false;initial-value:8}
+@property --lpn{syntax:'<integer>';inherits:false;initial-value:3}
+.lp-t{--lps:8;counter-reset:lpm 4 lps var(--lps);animation:lpSec 14s step-end infinite}
+.lp-t::after{content:counter(lpm) 'm ' counter(lps, decimal-leading-zero) 's'}
+.lp-n{--lpn:3;counter-reset:lpn var(--lpn);animation:lpSeen 14s step-end infinite}
+.lp-n::after{content:counter(lpn)}
+@keyframes lpSec{0%{--lps:8}7.14%{--lps:9}14.29%{--lps:10}21.43%{--lps:11}28.57%{--lps:12}35.71%{--lps:13}42.86%{--lps:14}50%{--lps:15}57.14%{--lps:16}64.29%{--lps:17}71.43%{--lps:18}78.57%{--lps:19}85.71%{--lps:20}92.86%{--lps:21}100%{--lps:21}}
+@keyframes lpSeen{0%,15%{--lpn:3}16%,52%{--lpn:1}53%,74%{--lpn:2}75%,100%{--lpn:3}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.lp-feed,.lp-sug,.lp-sug-in,.lp-hide2,.lp-t,.lp-n{animation:none}}
+
+/* Unified Typography Scale */
+.lp-h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,3.8vw,48px);line-height:1.08;letter-spacing:-0.4px;color:var(--ink)}
+.lp-body{margin:0;font-size:19px;line-height:29px;color:var(--muted);text-wrap:pretty}
+
+/* Hero = First Screen (100svh on desktop) with Waterfront flush at hero bottom */
+.lp-first-screen{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:var(--paper);
+}
+.lp-header{
+  max-width:1140px;
+  width:100%;
+  margin:0 auto;
+  padding:0 24px;
+  box-sizing:border-box;
+  height:80px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  position:relative;
+  z-index:3;
+}
+.lp-hero{
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.lp-hero-inner{
+  max-width:1140px;
+  width:100%;
+  margin:0 auto;
+  padding:20px 24px 12px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(32px, 4.5vw, 64px);
+}
+.lp-hero-copy{flex:1 1 460px;min-width:0}
+.lp-hero-h1{
+  margin:0;
+  max-width:15.5ch;
+  text-wrap:balance;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-weight:400;
+  font-size:clamp(50px, 5.4vw, 80px);
+  line-height:0.98;
+  letter-spacing:-1px;
+  color:var(--ink);
+}
+.lp-hero-lead{
+  max-width:510px;
+  margin-top:18px;
+  margin-bottom:0;
+  font-size:clamp(16.5px, 1.35vw, 19px);
+  line-height:1.52;
+  color:var(--muted);
+  text-wrap:pretty;
+}
+.lp-hero-cta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px;
+  margin-top:clamp(22px, 3svh, 34px);
+}
+.lp-btn-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:52px;
+  padding:0 26px;
+  border-radius:var(--radius-inner);
+  background:var(--cobalt);
+  color:var(--paper);
+  font-size:16.5px;
+  font-weight:500;
+  text-decoration:none;
+}
+.lp-btn-primary:hover{color:var(--paper);opacity:.94}
+.lp-hero-note{margin:12px 0 0;font-size:14px;line-height:21px;color:var(--muted)}
+.lp-hero-phone-wrap{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
+
+/* Scaled phone slot reserves exact visual height (base 288x564; confident >=300px on large desktop, >=248px on mobile) */
+.lp-phone-slot{
+  --ps:1.08;
+  width:calc(288px * var(--ps));
+  height:calc(564px * var(--ps));
+  position:relative;
+  flex:none;
+}
+.lp-phone-scale{
+  width:288px;
+  height:564px;
+  transform:scale(var(--ps));
+  transform-origin:top left;
+}
+
+/* Waterfront baseline flush on hero bottom */
+.lp-wf{
+  flex:none;
+  width:100%;
+  line-height:0;
+  pointer-events:none;
+  position:relative;
+  z-index:1;
+}
+.lp-wf img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* Responsive desktop height adaptation: confident phone + clear space under header + 2-line headline + uncropped waterfront */
+@media (min-width: 900px) and (max-height: 1120px){
+  .lp-phone-slot{--ps:1.00}
+  .lp-header{height:72px}
+  .lp-hero-inner{padding:14px 24px 0}
+  .lp-wf{margin-top:-44px}
+}
+@media (min-width: 900px) and (max-height: 940px){
+  .lp-phone-slot{--ps:.91}
+  .lp-header{height:70px}
+  .lp-hero-inner{padding:14px 24px 0}
+  .lp-hero-h1{font-size:clamp(52px, 4.9vw, 72px);max-width:15.5ch}
+  .lp-hero-cta{margin-top:26px}
+  .lp-wf{margin-top:-56px}
+}
+@media (min-width: 900px) and (max-height: 800px){
+  .lp-phone-slot{--ps:.76}
+  .lp-header{height:62px}
+  .lp-hero{align-items:flex-start;padding-top:16px}
+  .lp-hero-inner{padding:0 24px}
+  .lp-hero-copy{padding-top:16px}
+  .lp-hero-h1{font-size:58px;max-width:15.5ch}
+  .lp-hero-lead{margin-top:14px;font-size:16.5px;line-height:25px;max-width:480px}
+  .lp-hero-cta{margin-top:20px}
+  .lp-btn-primary{height:48px;padding:0 24px;font-size:16px}
+  .lp-hero-note{margin-top:10px;font-size:13.5px}
+  .lp-wf{margin-top:-78px}
+}
+@media (min-width: 900px) and (max-height: 735px){
+  .lp-phone-slot{--ps:.72}
+  .lp-header{height:58px}
+  .lp-hero{align-items:flex-start;padding-top:12px}
+  .lp-hero-copy{padding-top:10px}
+  .lp-hero-h1{font-size:54px;max-width:15.5ch}
+  .lp-hero-lead{margin-top:12px;font-size:16px;line-height:24px;max-width:450px}
+  .lp-hero-cta{margin-top:16px}
+  .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
+  .lp-hero-note{margin-top:9px;font-size:13.5px;max-width:360px}
+  .lp-wf{margin-top:-82px}
+}
+
+/* Mobile hero: confident ~245px phone with full "You're all caught up" visible above the fold on 390x844 */
+@media (max-width: 899px){
+  .lp-first-screen{min-height:100svh}
+  .lp-header{height:56px}
+  .lp-hero{align-items:flex-start}
+  .lp-hero-inner{
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:18px;
+    padding:8px 24px 20px;
+  }
+  .lp-hero-copy{flex:none}
+  .lp-hero-h1{max-width:none;font-size:clamp(38px, 10vw, 48px);line-height:1.0;letter-spacing:-0.6px}
+  .lp-hero-lead{margin-top:10px;font-size:15.5px;line-height:23px}
+  .lp-hero-cta{margin-top:16px;gap:12px}
+  .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
+  .lp-hero-note{margin-top:8px;font-size:13px;line-height:19px}
+  .lp-phone-slot{--ps:.85}
+  .lp-tools{gap:36px !important}
+  .lp-tools-phone{order:2;flex-direction:column;align-items:center;gap:16px}
+  .lp-mob-tabs{display:flex !important}
+}
+@media (max-width: 375px){
+  .lp-hero-h1{font-size:36px}
+  .lp-phone-slot{--ps:.80}
+}
+@media (max-width: 640px){
+  .lp-links{display:none !important}
+  .lp-qr{display:none !important}
+  .lp-badges{flex-direction:row !important}
+}
+
+/* Features section: balanced alignment with zero dead gap */
+.lp-tools{
+  max-width:1140px;
+  margin:0 auto;
+  padding:var(--sp) 24px;
+  box-sizing:border-box;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:clamp(40px, 5.5vw, 72px);
+}
+.lp-tools-phone{flex:0 0 auto;display:flex;justify-content:center}
+.lp-mob-tabs{display:none;gap:6px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--paper-card)}
+.lp-mob-tab{border:0;border-radius:999px;padding:7px 14px;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.lp-plan-btn{display:flex;align-items:center;gap:10px;width:100%;padding:15px 16px;box-sizing:border-box;border-radius:var(--radius-inner);background:var(--paper);text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif;color:var(--ink);transition:border-color .2s,background .2s}
+@media (max-width: 899px){.lp-tools-phone{flex:1 1 100%}}
+.lp-tools-copy{flex:1 1 460px;min-width:0}
+.lp-tools-h2{text-wrap:balance}
+.lp-tool-btn{
+  display:flex;
+  gap:16px;
+  width:100%;
+  padding:16px 18px;
+  box-sizing:border-box;
+  text-align:left;
+  cursor:pointer;
+  font-family:Inter,system-ui,sans-serif;
+  color:var(--ink);
+  border-radius:var(--radius-card);
+  transition:background .25s, border-color .25s, box-shadow .25s;
+}
+
+/* Merged Setup + Privacy beige band (#how) with aligned subgrid privacy hairlines */
+.lp-steps-band{
+  background:var(--paper-band);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:var(--sp) 0;
+}
+.lp-steps-vignette{
+  display:block;
+  width:clamp(92px, 8.5vw, 118px);
+  height:auto;
+  margin:0 auto;
+}
+.lp-steps-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  column-gap:20px;
+  row-gap:0;
+  margin-top:clamp(36px, 4vw, 44px);
+}
+.lp-step-card{
+  display:grid;
+  grid-template-rows:subgrid;
+  grid-row:span 2;
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-card);
+  background:var(--paper-card);
+  box-shadow:var(--shadow-card);
+  box-sizing:border-box;
+}
+.lp-step-privacy{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:20px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-size:13.5px;
+  line-height:20px;
+  color:var(--muted);
+  text-wrap:pretty;
+}
+.lp-step-key{
+  flex:none;
+  width:5px;
+  height:5px;
+  margin-top:7.5px;
+  background:var(--cobalt);
+  transform:rotate(45deg);
+  opacity:.78;
+}
+.lp-steps-footnote{
+  margin:28px auto 0;
+  text-align:center;
+  font-size:14px;
+  line-height:21px;
+  color:var(--muted);
+}
+@media (max-width: 859px){
+  .lp-steps-grid{
+    grid-template-columns:1fr;
+    row-gap:16px;
+  }
+  .lp-step-card{
+    display:block;
+    grid-row:auto;
+  }
+}
+
+/* Pricing over calm lagoon water/sky */
+.lp-price{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+}
+.lp-price-art{
+  grid-area:1 / 1;
+  align-self:end;
+  width:100%;
+  line-height:0;
+  pointer-events:none;
+  z-index:0;
+}
+.lp-price-art img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.lp-price-inner{
+  grid-area:1 / 1;
+  position:relative;
+  z-index:1;
+  max-width:1140px;
+  width:100%;
+  margin:0 auto;
+  padding:var(--sp) 24px clamp(72px, 8vw, 128px);
+  box-sizing:border-box;
+}
+.lp-price-card{
+  max-width:468px;
+  margin:0 auto;
+  padding:36px;
+  box-sizing:border-box;
+  border:1px solid var(--border);
+  border-radius:var(--radius-card);
+  background:var(--paper-card);
+  text-align:center;
+  box-shadow:var(--shadow-elevated);
+}
+@media (max-width: 899px){
+  .lp-price{display:block}
+  .lp-price-inner{padding:var(--sp) 24px 20px}
+  .lp-price-card{padding:28px 22px}
+}
+
+/* Point 4: Centered editorial FAQ column so dividers match content width 1:1 (640px inner = ~68-72ch) */
+.lp-faq{
+  max-width:688px;
+  margin:0 auto;
+  padding:var(--sp) 24px var(--sp-half);
+  box-sizing:border-box;
+}
+
+/* Point 5: Closing tightened to spacing scale + zero cream gap before navy footer */
+.lp-close{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  text-align:center;
+}
+.lp-close-art{
+  grid-area:1 / 1;
+  align-self:end;
+  width:100%;
+  line-height:0;
+  pointer-events:none;
+  z-index:0;
+}
+.lp-close-art img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.lp-close-inner{
+  grid-area:1 / 1;
+  position:relative;
+  z-index:1;
+  max-width:1140px;
+  width:100%;
+  margin:0 auto;
+  padding:var(--sp-half) 24px clamp(248px, 26vw, 430px);
+  box-sizing:border-box;
+}
+@media (max-width: 899px){
+  .lp-close{display:block}
+  .lp-close-inner{padding:var(--sp-half) 24px 12px}
+}
+
+/* Deliberate beach-to-footer transition: fine cobalt-ink shore hairline into dark navy colophon */
+.lp-footer{
+  background:var(--ink);
+  color:#C8C3B6;
+  padding:44px 0;
+  border-top:3px solid #2A3B6B;
+}
+
+/* Quiet borderless language dropdown (restores full CTA focus in header) */
+.lp-lang-wrap{position:relative;flex:none}
+.lp-lang-trigger{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border:0;
+  background:transparent;
+  padding:6px 4px;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:14px;
+  line-height:18px;
+  font-weight:400;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color .18s;
+}
+.lp-lang-trigger:hover,.lp-lang-trigger[aria-expanded="true"]{color:var(--ink)}
+.lp-lang-chev{transition:transform .18s}
+.lp-lang-trigger[aria-expanded="true"] .lp-lang-chev{transform:rotate(180deg)}
+.lp-lang-menu{
+  position:absolute;
+  right:0;
+  top:calc(100% + 6px);
+  min-width:138px;
+  padding:5px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--paper-card);
+  box-shadow:var(--shadow-card);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.lp-lang-menu[hidden]{display:none}
+.lp-lang-opt{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:8px 10px;
+  background:transparent;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:14px;
+  line-height:18px;
+  font-weight:400;
+  color:var(--muted);
+  text-align:left;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.lp-lang-opt:hover{background:var(--paper-band);color:var(--ink)}
+.lp-lang-opt[aria-checked="true"]{color:var(--ink);font-weight:500}
+.lp-lang-dot{width:5px;height:5px;background:var(--cobalt);transform:rotate(45deg);opacity:0;flex:none}
+.lp-lang-opt[aria-checked="true"] .lp-lang-dot{opacity:.85}
+.lp-lang-wrap-up .lp-lang-trigger{color:#C8C3B6;font-size:14px;padding:4px 2px}
+.lp-lang-wrap-up .lp-lang-trigger:hover,.lp-lang-wrap-up .lp-lang-trigger[aria-expanded="true"]{color:var(--paper)}
+.lp-lang-wrap-up .lp-lang-menu{top:auto;bottom:calc(100% + 8px);right:0}
+@media (max-width: 640px){.lp-lang-wrap-up .lp-lang-menu{left:0;right:auto}}
+.lp-cta-short{display:none}
+.lp-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--cobalt);border-radius:var(--radius-inner);font-size:15px;font-weight:500;color:var(--cobalt);text-decoration:none;white-space:nowrap}
+.lp-hdr-cta:hover{color:var(--ink);border-color:var(--ink)}
+.lp-root[data-lang="pt"] .lp-hero-h1{max-width:17.5ch;font-size:clamp(46px, 4.85vw, 72px)}
+.lp-root[data-lang="es"] .lp-hero-h1{max-width:18.5ch;font-size:clamp(44px, 4.6vw, 68px)}
+@media (min-width: 900px) and (max-height: 800px){
+  .lp-root[data-lang="pt"] .lp-hero-h1{font-size:52px;max-width:17.5ch}
+  .lp-root[data-lang="es"] .lp-hero-h1{font-size:50px;max-width:18.5ch}
+}
+@media (min-width: 900px) and (max-height: 735px){
+  .lp-root[data-lang="pt"] .lp-hero-h1{font-size:48px;max-width:17.5ch}
+  .lp-root[data-lang="es"] .lp-hero-h1{font-size:46px;max-width:18.5ch}
+}
+@media (max-width: 899px){
+  .lp-root[data-lang="pt"] .lp-hero-h1,.lp-root[data-lang="es"] .lp-hero-h1{max-width:none;font-size:clamp(35px, 9.2vw, 46px)}
+}
+@media (max-width: 520px){
+  .lp-header nav{gap:12px !important}
+  .lp-cta-full{display:none}
+  .lp-cta-short{display:inline}
+  .lp-hdr-cta{height:36px;padding:0 13px;font-size:14px;border-radius:11px}
+  .lp-lang-trigger{font-size:13.5px}
+  .lp-brand-icon{width:28px !important;height:28px !important}
+  .lp-brand-name{font-size:18px !important}
+}
+@media (max-width: 440px){
+  .lp-how-h2 span{white-space:normal !important}
+}
+
+/* Unboxed editorial Time Reclaimed strip (no card, no native browser slider) */
+.lp-calc-wrap{
+  max-width:740px;
+  margin:0 auto;
+  padding:0 24px var(--sp);
+  box-sizing:border-box;
+}
+.lp-calc-inner{
+  padding-top:var(--sp-half);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.lp-calc-pills{
+  display:inline-flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px;
+  margin-top:22px;
+  padding:4px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--paper-card);
+}
+.lp-calc-pill{
+  border:0;
+  border-radius:999px;
+  padding:8px 15px;
+  background:transparent;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:14px;
+  line-height:18px;
+  font-weight:500;
+  color:var(--muted);
+  cursor:pointer;
+  transition:background .18s,color .18s;
+}
+.lp-calc-pill:hover{color:var(--ink)}
+.lp-calc-pill[aria-pressed="true"]{
+  background:var(--cobalt);
+  color:var(--paper);
+}
+.lp-calc-stats{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:20px;
+  max-width:560px;
+  margin:26px auto 0;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+}
+.lp-calc-num{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:clamp(38px, 4.2vw, 48px);
+  line-height:1.04;
+  letter-spacing:-0.4px;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.lp-calc-num-accent{color:var(--cobalt)}
+.lp-calc-lbl{
+  margin-top:5px;
+  font-size:14px;
+  line-height:20px;
+  color:var(--muted);
+}
+@media (max-width: 520px){
+  .lp-calc-pills{border-radius:18px}
+  .lp-calc-pill{padding:7px 12px;font-size:13.5px}
+  .lp-calc-stats{grid-template-columns:1fr;gap:16px}
+}
+
+/* Live filter status pill in #how */
+.lp-live-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:10px;
+  padding:5px 12px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--paper-card);
+  font-size:13px;
+  line-height:18px;
+  color:var(--ink);
+  text-decoration:none;
+}
+.lp-live-link:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.lp-live-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#22863A;
+  flex:none;
+}
+
+/* Integrated "Why paid & independent" note inside the Pricing card */
+.lp-price-why{
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+  text-align:left;
+}
+.lp-price-why-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  font-size:14px;
+  line-height:20px;
+  font-weight:500;
+  color:var(--ink);
+}
+.lp-price-why-body{
+  margin:6px 0 0;
+  font-size:13.5px;
+  line-height:20px;
+  color:var(--muted);
+  text-wrap:pretty;
+}
+.lp-price-why-sig{
+  color:var(--ink);
+  font-weight:500;
+  white-space:nowrap;
+}
+
+/* Desktop copy-link helper in #download */
+.lp-copy-wrap{margin-top:16px}
+.lp-copy-btn{
+  border:1px solid var(--border);
+  background:var(--paper-card);
+  color:var(--ink);
+  border-radius:999px;
+  padding:7px 14px;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:border-color .18s,color .18s;
+}
+.lp-copy-btn:hover{border-color:var(--cobalt);color:var(--cobalt)}
+@media (max-width: 640px){.lp-copy-wrap{display:none}}
+</style></head><body>
+<main class="lp-root" data-lang="es" data-fixed-lang="es" data-base="../" style="position: relative; z-index: 0; width: 100%; background: var(--paper); font-family: Inter, system-ui, sans-serif; color: var(--ink); overflow-x: clip">
+
+<div class="lp-first-screen">
+<header class="lp-header">
+<a href="#" style="display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; flex: none"><img class="lp-brand-icon" src="../assets/app_icon.png" alt="" style="width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1px var(--border)"><span class="lp-brand-name" style="font-size: 19px; font-weight: 500">Socialess</span></a>
+<nav style="display: flex; align-items: center; gap: 20px"><span class="lp-links" style="display: flex; gap: 22px"><a href="#how" data-i18n="navHow" style="font-size: 15px; color: var(--ink); text-decoration: none">How it works</a><a href="#pricing" data-i18n="navPricing" style="font-size: 15px; color: var(--ink); text-decoration: none">Pricing</a><a href="#faq" data-i18n="navFaq" style="font-size: 15px; color: var(--ink); text-decoration: none">FAQ</a></span><div class="lp-lang-wrap"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div><a href="#pricing" class="lp-hdr-cta"><span class="lp-cta-full" data-i18n="cta">Try 7 days free</span><span class="lp-cta-short" data-i18n="ctaShort">7 days free</span></a></nav>
+</header>
+
+<section class="lp-hero">
+<div class="lp-hero-inner">
+<div class="lp-hero-copy">
+<h1 class="lp-hero-h1" data-i18n="heroH1">¿Recuerdas cuando las redes eran divertidas?</h1>
+<p class="lp-hero-lead" data-i18n="heroLead">Eran las fotos y mensajes de tus amigos, y luego terminaba. Socialess trae de vuelta ese Instagram: solo las personas que sigues, sin Reels, sin anuncios y con un feed que tiene fin.</p>
+<div class="lp-hero-cta"><a href="#pricing" class="lp-btn-primary" data-i18n="cta">Probar 7 días gratis</a><span data-i18n="platforms" style="font-size: 15px; line-height: 22px; color: var(--muted)">iPhone and Android</span></div>
+<p class="lp-hero-note" data-i18n="heroNote">Then $49 a year or $5.99 a month. Cancel anytime.</p>
+</div>
+
+<div class="lp-hero-phone-wrap">
+<div class="lp-phone-slot">
+<div class="lp-phone-scale">
+<div role="img" aria-label="Animated sample of the Socialess feed: posts from people you follow, a suggested post hidden by Socialess, then You’re all caught up" style="position: relative; width: 288px; height: 564px">
+<span aria-hidden="true" style="position: absolute; left: -2.5px; top: 94px; width: 3px; height: 20px; border-radius: 1.5px; background: #2E3242"></span>
+<span aria-hidden="true" style="position: absolute; left: -2.5px; top: 132px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span>
+<span aria-hidden="true" style="position: absolute; left: -2.5px; top: 178px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span>
+<span aria-hidden="true" style="position: absolute; right: -2.5px; top: 146px; width: 3px; height: 58px; border-radius: 1.5px; background: #2E3242"></span>
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 46px; background: var(--paper); overflow: hidden; box-shadow: 0 0 0 1px #3A3F51, var(--shadow-elevated)">
+<div style="position: absolute; left: 0; right: 0; top: 38px; height: 26px; padding: 0 18px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; background: var(--ink); font-size: 10.5px; color: rgba(251,246,234,.66); font-variant-numeric: tabular-nums; z-index: 2"><span><span data-i18n="timeToday">Time today</span> <b class="lp-t" style="font-weight: 500; color: var(--paper)"></b></span><span><span data-i18n="postsSeen">Posts seen</span> <b class="lp-n" style="font-weight: 500; color: var(--paper)"></b></span></div>
+<div style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow: hidden">
+<div class="lp-feed">
+<!-- Post 1: marcos (328px) -->
+<div style="height: 328px; overflow: hidden"><div style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 12px"><span style="width: 26px; height: 26px; border-radius: 13px; background: #EFE3CC; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 500; color: var(--ink)">M</span><span style="font-size: 12px; font-weight: 500">marcos</span><span style="font-size: 11px; color: var(--muted)">5h</span></div><img src="../assets/hero_town.webp" width="720" height="896" decoding="async" alt="" style="display: block; width: 274px; height: 230px; object-fit: cover; object-position: center 50%"><div style="display: flex; gap: 12px; padding: 8px 12px 4px"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></div><div style="padding: 0 12px; font-size: 11.5px; line-height: 16px"><b style="font-weight: 500">marcos</b> <span data-i18n="post1Cap">Back in the old town for the weekend.</span></div></div>
+<!-- Hidden suggested post (appears at ~4s, gets "Hidden by Socialess", folds cleanly away into julia.p; collapsed on static/first frame) -->
+<div class="lp-sug" style="position: relative; overflow: hidden"><div class="lp-sug-in"><div style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 12px"><span style="width: 26px; height: 26px; border-radius: 13px; background: #E7DDEF; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 500; color: var(--ink)">T</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 12px; line-height: 14px; font-weight: 500">travel.daily</span><span data-i18n="sugLabel" style="font-size: 10px; line-height: 12px; color: var(--muted)">Suggested for you</span></span><span data-i18n="follow" style="margin-right: 8px; font-size: 11.5px; font-weight: 500; color: var(--ink)">Follow</span></div><div style="position: relative; width: 274px; height: 230px; overflow: hidden"><img src="../assets/quiet_lagoon.webp" width="720" height="896" decoding="async" alt="" style="position: absolute; left: -150px; top: -395px; width: 524px; height: 652px"></div><div style="display: flex; gap: 12px; padding: 8px 12px 4px"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></div><div style="padding: 0 12px; font-size: 11.5px; line-height: 16px"><b style="font-weight: 500">travel.daily</b> <span data-i18n="sugCap">10 places you must see before you die</span></div></div><div class="lp-hide2" style="position: absolute; left: 0; right: 0; top: 136px; display: flex; justify-content: center"><span style="padding: 6px 12px; border: 1px solid var(--cobalt); border-radius: 20px; background: var(--paper); font-size: 11.5px; font-weight: 500; color: var(--cobalt)" data-i18n="hiddenPill">Hidden by Socialess</span></div></div>
+<!-- Post 2: julia.p (328px) -->
+<div style="height: 328px; overflow: hidden"><div style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 12px"><span style="width: 26px; height: 26px; border-radius: 13px; background: #E4E9DA; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 500; color: var(--ink)">J</span><span style="font-size: 12px; font-weight: 500">julia.p</span><span style="font-size: 11px; color: var(--muted)">1d</span></div><img src="../assets/lighthouse.webp" width="720" height="896" decoding="async" alt="" style="display: block; width: 274px; height: 230px; object-fit: cover; object-position: center 45%"><div style="display: flex; gap: 12px; padding: 8px 12px 4px"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></div><div style="padding: 0 12px; font-size: 11.5px; line-height: 16px"><b style="font-weight: 500">julia.p</b> <span data-i18n="post2Cap">Lighthouse walk before dinner.</span></div></div>
+<!-- Post 3: ana.lima (328px) — visible on first/static frame -->
+<div style="height: 328px; overflow: hidden"><div style="height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 12px"><span style="width: 26px; height: 26px; border-radius: 13px; background: #DCE3F6; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 500; color: var(--ink)">A</span><span style="font-size: 12px; font-weight: 500">ana.lima</span><span style="font-size: 11px; color: var(--muted)">2h</span></div><img src="../assets/quiet_lagoon.webp" width="720" height="896" decoding="async" alt="" style="display: block; width: 274px; height: 230px; object-fit: cover; object-position: center 72%"><div style="display: flex; gap: 12px; padding: 8px 12px 4px"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" style="fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></div><div style="padding: 0 12px; font-size: 11.5px; line-height: 16px"><b style="font-weight: 500">ana.lima</b> <span data-i18n="post3Cap">Sunday at the lagoon.</span></div></div>
+<!-- End-of-feed card (158px) — completes the first/static frame cleanly -->
+<div style="height: 158px; box-sizing: border-box; padding: 12px 20px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; border-top: 1px solid var(--border); background: var(--paper)">
+<div style="width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid var(--cobalt); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="fill: none; stroke: var(--cobalt); stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div style="margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-size: 23px; line-height: 25px; color: var(--ink)" data-i18n="caughtTitle">You’re all caught up</div>
+<div style="margin-top: 4px; font-size: 11.5px; line-height: 15px; color: var(--muted)" data-i18n="caughtSub">You’ve seen every new post from the people you follow.</div>
+<div style="margin-top: 9px; font-size: 9px; letter-spacing: 0.6px; font-weight: 500; color: var(--muted)" data-i18n="caughtFoot">NO REELS · NO ADS · NO ENDLESS SCROLL</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 38px; z-index: 5; pointer-events: none"><span style="position: absolute; left: 50%; top: 8px; width: 82px; height: 23px; margin-left: -41px; border-radius: 12px; background: #08090C"></span><span style="position: absolute; left: 50%; top: 16px; margin-left: -102px; display: flex; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span><span style="width: 14px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span></span><span style="position: absolute; right: 4px; width: 88px; top: 14px; display: flex; justify-content: center; align-items: center; gap: 4px; line-height: 0"><svg width="16" height="10" viewBox="0 0 16 10"><g fill="#1A1D2B"><rect x="0" y="6.6" width="2.8" height="3.4" rx=".8"/><rect x="4.4" y="4.6" width="2.8" height="5.4" rx=".8"/><rect x="8.8" y="2.4" width="2.8" height="7.6" rx=".8"/><rect x="13.2" y="0" width="2.8" height="10" rx=".8"/></g></svg><svg width="14" height="10" viewBox="0 0 14 10"><g fill="#1A1D2B"><path d="M7 10 4.8 7.7a3.1 3.1 0 0 1 4.4 0z"/><path d="M7 4.6c1.3 0 2.5.5 3.4 1.3l1.1-1.1A6.3 6.3 0 0 0 7 3a6.3 6.3 0 0 0-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3z"/><path d="M7 1.6c2.1 0 4.1.8 5.6 2.2L13.7 2.7A9.4 9.4 0 0 0 7 0 9.4 9.4 0 0 0 .3 2.7l1.1 1.1C2.9 2.4 4.9 1.6 7 1.6z"/></g></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20.5" height="10" rx="3" fill="none" stroke="#1A1D2B" stroke-opacity=".4"/><rect x="2.2" y="2.2" width="15" height="6.6" rx="1.6" fill="#1A1D2B"/><path d="M22.3 3.7v3.6a1.9 1.9 0 0 0 0-3.6z" fill="#1A1D2B" fill-opacity=".45"/></svg></span></div>
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 7px; width: 96px; height: 4px; margin-left: -48px; border-radius: 2px; background: var(--ink); opacity: .85; z-index: 5"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="lp-wf" aria-hidden="true">
+<picture>
+<source media="(max-width: 640px)" srcset="../assets/waterfront_mobile_780w.webp 780w, ../assets/waterfront_mobile_1280w.webp 1280w" sizes="100vw">
+<img src="../assets/waterfront_2880w.webp" srcset="../assets/waterfront_780w.webp 780w, ../assets/waterfront_1440w.webp 1440w, ../assets/waterfront_2880w.webp 2880w, ../assets/waterfront_3840w.webp 3840w" sizes="100vw" width="2880" height="702" fetchpriority="high" decoding="async" alt="">
+</picture>
+</div>
+</div>
+
+<section class="lp-tools">
+<div class="lp-tools-phone"><div class="lp-mob-tabs" role="tablist" aria-label="Preview Socialess screens"><button type="button" class="lp-mob-tab" aria-pressed="true" data-mob-pick="feed" data-i18n="tabFilters" style="background: #1F3FBF; color: #FBF6EA">Filters</button><button type="button" class="lp-mob-tab" aria-pressed="false" data-mob-pick="free" data-i18n="tabFree" style="background: transparent; color: #5C5850">Free time</button><button type="button" class="lp-mob-tab" aria-pressed="false" data-mob-pick="ins" data-i18n="tabInsights" style="background: transparent; color: #5C5850">Insights</button></div><div role="img" aria-label="Socialess app screen for the row you pick: the feed filters, the free time lock, or Insights" style="position: relative; flex: none; width: 288px; height: 576px"><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 96px; width: 3px; height: 20px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 134px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 180px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; right: -2.5px; top: 148px; width: 3px; height: 58px; border-radius: 1.5px; background: #2E3242"></span><div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 46px; background: var(--paper); overflow: hidden; box-shadow: 0 0 0 1px #3A3F51, var(--shadow-elevated)">
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; transition: opacity .35s ease" data-screen="free"><img src="../assets/quiet_lagoon.webp" width="720" height="896" loading="lazy" decoding="async" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 270px; object-fit: cover; object-position: center bottom">
+<div style="position: absolute; left: 20px; right: 20px; top: 52px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 10px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="ftEyebrow">FREE TIME</span><span data-i18n="sample" style="padding: 2px 7px; border: 1px solid var(--cobalt); border-radius: 20px; font-size: 9px; color: var(--cobalt)">Sample</span></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 162px; text-align: center"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 42px">1h 43m</div><div style="margin-top: 4px; font-size: 14px; color: var(--muted)" data-i18n="untilTime">until 23:00</div><div style="margin-top: 22px; font-size: 13px; color: var(--muted)"><span style="text-decoration: underline; text-decoration-color: rgba(26,29,43,.28); text-underline-offset: 3px" data-i18n="emUnlock">Emergency unlock</span></div></div></div>
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; transition: opacity .35s ease" data-screen="ins"><div style="position: absolute; left: 20px; right: 20px; top: 48px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500" data-i18n="insTitle">Insights</span><span data-i18n="sample" style="padding: 2px 7px; border: 1px solid var(--cobalt); border-radius: 20px; font-size: 9px; color: var(--cobalt)">Sample</span></div>
+<div style="display: flex; margin-top: 14px; font-size: 11px; font-weight: 500; text-align: center"><span style="flex: 1; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--muted)" data-i18n="insToday">Today</span><span style="flex: 1; padding-bottom: 6px; border-bottom: 1.5px solid var(--cobalt)" data-i18n="insWeek">This week</span><span style="flex: 1; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--muted)" data-i18n="insAll">All time</span></div>
+<div style="margin-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 42px">1h 20m</div><div style="font-size: 13px; color: var(--muted)" data-i18n="savedWeek">saved this week</div>
+<div style="display: flex; height: 64px; margin-top: 14px; border-bottom: 1px solid var(--border)"><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 34px; border-radius: 3px; background: rgba(31,63,191,.35)"></div></div><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 50px; border-radius: 3px; background: rgba(31,63,191,.35)"></div></div><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 24px; border-radius: 3px; background: rgba(31,63,191,.35)"></div></div><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 60px; border-radius: 3px; background: var(--cobalt)"></div></div><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 40px; border-radius: 3px; background: rgba(31,63,191,.35)"></div></div><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 18px; border-radius: 3px; background: rgba(31,63,191,.35)"></div></div><div style="flex: 1; display: flex; justify-content: center; align-items: flex-end"><div style="width: 6px; height: 2px; border-radius: 3px; background: rgba(31,63,191,.35)"></div></div></div>
+<div style="margin-top: 10px"><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mSponsored">Sponsored posts</span><span style="font-weight: 500">84</span></div><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mSuggested">Suggested posts</span><span style="font-weight: 500">40</span></div><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mStories">Stories trays</span><span style="font-weight: 500">8</span></div><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mReels">Reels opens blocked</span><span style="font-weight: 500">19</span></div><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mExplore">Explore visits blocked</span><span style="font-weight: 500">6</span></div><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mTimeIn">Time in Socialess</span><span style="font-weight: 500">25m</span></div></div>
+<div style="margin-top: 14px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="ftEyebrow">FREE TIME</div><div style="display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px"><span data-i18n="mProtected">Protected</span><span style="font-weight: 500">17h 2m</span></div>
+<div style="margin-top: 14px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="howCalc">HOW WE CALCULATE THIS</div>
+<div style="margin-top: 6px; font-size: 11px; line-height: 16px; color: var(--muted)" data-i18n="howCalcBody">Averages, not measurements. A hidden ad counts as a short glance.</div></div></div>
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 1; transition: opacity .35s ease" data-screen="feed"><div style="position: absolute; left: 20px; right: 20px; top: 48px; z-index: 2"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500" data-i18n="setTitle">Settings</span></div><div style="margin-top: 20px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="setFilters">FILTERS</div><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border)"><div style="flex: 1"><div style="font-size: 12.5px; line-height: 17px; font-weight: 500" data-i18n="fReels">Hide Reels</div><div style="font-size: 10.5px; line-height: 15px; color: var(--muted)" data-i18n="fReelsSub">The Reels tab stays out of the way.</div></div><span style="flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: 12px; background: var(--cobalt); display: flex; justify-content: flex-end; align-items: center; padding: 2px"><span style="width: 16px; height: 16px; border-radius: 8px; background: var(--paper)"></span></span></div><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border)"><div style="flex: 1"><div style="font-size: 12.5px; line-height: 17px; font-weight: 500" data-i18n="fStories">Hide Stories</div><div style="font-size: 10.5px; line-height: 15px; color: var(--muted)" data-i18n="fStoriesSub">The stories tray stays hidden.</div></div><span style="flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: 12px; background: var(--cobalt); display: flex; justify-content: flex-end; align-items: center; padding: 2px"><span style="width: 16px; height: 16px; border-radius: 8px; background: var(--paper)"></span></span></div><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border)"><div style="flex: 1"><div style="font-size: 12.5px; line-height: 17px; font-weight: 500" data-i18n="fSug">Hide suggested posts</div><div style="font-size: 10.5px; line-height: 15px; color: var(--muted)" data-i18n="fSugSub">Suggested and sponsored posts stay out.</div></div><span style="flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: 12px; background: var(--cobalt); display: flex; justify-content: flex-end; align-items: center; padding: 2px"><span style="width: 16px; height: 16px; border-radius: 8px; background: var(--paper)"></span></span></div><div style="margin-top: 18px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="setAbout">ABOUT</div><div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 12.5px"><span style="font-weight: 500" data-i18n="filtersUpd">Filters updated</span><span data-i18n="filtersDate" style="color: var(--muted)">1 Dec 2026</span></div><p style="margin: 10px 0 0; font-size: 11px; line-height: 16px; color: var(--muted)" data-i18n="setNote">Turn any of them off and that part of Instagram comes back, right away.</p></div><img src="../assets/settings_town.webp" width="640" height="384" loading="lazy" decoding="async" alt="" style="position: absolute; left: 0; bottom: 10px; width: 100%; height: auto; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 38px; z-index: 5; pointer-events: none"><span style="position: absolute; left: 50%; top: 8px; width: 82px; height: 23px; margin-left: -41px; border-radius: 12px; background: #08090C"></span><span style="position: absolute; left: 50%; top: 16px; margin-left: -102px; display: flex; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span><span style="width: 14px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span></span><span style="position: absolute; right: 4px; width: 88px; top: 14px; display: flex; justify-content: center; align-items: center; gap: 4px; line-height: 0"><svg width="16" height="10" viewBox="0 0 16 10"><g fill="#1A1D2B"><rect x="0" y="6.6" width="2.8" height="3.4" rx=".8"/><rect x="4.4" y="4.6" width="2.8" height="5.4" rx=".8"/><rect x="8.8" y="2.4" width="2.8" height="7.6" rx=".8"/><rect x="13.2" y="0" width="2.8" height="10" rx=".8"/></g></svg><svg width="14" height="10" viewBox="0 0 14 10"><g fill="#1A1D2B"><path d="M7 10 4.8 7.7a3.1 3.1 0 0 1 4.4 0z"/><path d="M7 4.6c1.3 0 2.5.5 3.4 1.3l1.1-1.1A6.3 6.3 0 0 0 7 3a6.3 6.3 0 0 0-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3z"/><path d="M7 1.6c2.1 0 4.1.8 5.6 2.2L13.7 2.7A9.4 9.4 0 0 0 7 0 9.4 9.4 0 0 0 .3 2.7l1.1 1.1C2.9 2.4 4.9 1.6 7 1.6z"/></g></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20.5" height="10" rx="3" fill="none" stroke="#1A1D2B" stroke-opacity=".4"/><rect x="2.2" y="2.2" width="15" height="6.6" rx="1.6" fill="#1A1D2B"/><path d="M22.3 3.7v3.6a1.9 1.9 0 0 0 0-3.6z" fill="#1A1D2B" fill-opacity=".45"/></svg></span></div><span aria-hidden="true" style="position: absolute; left: 50%; bottom: 7px; width: 96px; height: 4px; margin-left: -48px; border-radius: 2px; background: var(--ink); opacity: .85; z-index: 5"></span></div></div></div>
+<div class="lp-tools-copy">
+<h2 class="lp-h2 lp-tools-h2" data-i18n="toolsH2">Instagram changed. Your friends didn’t.</h2>
+<p class="lp-body" style="max-width: 560px; margin-top: 14px" data-i18n="toolsLead">Reels, suggested posts and ads now sit between you and the people you follow. Socialess takes them out, and helps you keep Instagram to the hours you choose.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 22px">
+<button type="button" class="lp-tool-btn" aria-pressed="true" data-pick="feed" style="background: #FFFDF6; border: 1px solid #E4D9C4; box-shadow: 0 2px 10px rgba(26,29,43,.04), 0 12px 32px rgba(26,29,43,.06)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="flex: none; margin-top: 1px; fill: none; stroke: #1F3FBF; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span style="display: block"><span style="display: block; font-size: 20px; line-height: 27px; font-weight: 500" data-i18n="t1Title">See only the people you follow</span><span style="display: block; margin-top: 4px; max-width: 540px; font-size: 16.5px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="t1Body">Socialess opens Instagram without Reels, Stories, suggested posts or ads—while keeping your DMs, likes, comments and posting. When you’ve seen what’s new, the feed ends. Want something back? Turn it on in Settings.</span></span></button>
+<button type="button" class="lp-tool-btn" aria-pressed="false" data-pick="free" style="background: transparent; border: 1px solid transparent; box-shadow: none"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="flex: none; margin-top: 1px; fill: none; stroke: #1A1D2B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span style="display: block"><span style="display: block; font-size: 20px; line-height: 27px; font-weight: 500" data-i18n="t2Title">Close Instagram for the hours you choose</span><span style="display: block; margin-top: 4px; max-width: 540px; font-size: 16.5px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="t2Body">Set free time for every night, for work hours, or for a focus session right now. Socialess locks, and a pause screen covers the Instagram app too. Emergency unlock opens it after a 30-second wait.</span></span></button>
+<button type="button" class="lp-tool-btn" aria-pressed="false" data-pick="ins" style="background: transparent; border: 1px solid transparent; box-shadow: none"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="flex: none; margin-top: 1px; fill: none; stroke: #1A1D2B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s"><path d="M6 3h12M6 21h12"/><path d="M8 3v3l4 6-4 6v3M16 3v3l-4 6 4 6v3"/></svg><span style="display: block"><span style="display: block; font-size: 20px; line-height: 27px; font-weight: 500" data-i18n="t3Title">See the time you got back</span><span style="display: block; margin-top: 4px; max-width: 540px; font-size: 16.5px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="t3Body">Insights shows roughly how much time you saved, and what Socialess kept out of your way: the ads, the suggested posts, the Reels you didn’t open.</span></span></button>
+</div>
+</div>
+</section>
+
+<section class="lp-calc-wrap" aria-labelledby="calc-h2">
+<div class="lp-calc-inner">
+<h2 id="calc-h2" class="lp-h2" style="font-size: clamp(32px, 3.5vw, 42px)" data-i18n="calcH2">How much of your year is Reels taking?</h2>
+<p style="margin: 10px auto 0; max-width: 500px; font-size: 16.5px; line-height: 25px; color: var(--muted)" data-i18n="calcLead">Pick your daily Instagram average to see what a calmer feed gives back.</p>
+<div class="lp-calc-pills" role="group" aria-label="Daily time on Instagram">
+<button type="button" class="lp-calc-pill" data-calc-min="30" aria-pressed="false" data-i18n="calcP30">30 min</button>
+<button type="button" class="lp-calc-pill" data-calc-min="45" aria-pressed="true" data-i18n="calcP45">45 min</button>
+<button type="button" class="lp-calc-pill" data-calc-min="60" aria-pressed="false" data-i18n="calcP60">1 hr</button>
+<button type="button" class="lp-calc-pill" data-calc-min="120" aria-pressed="false" data-i18n="calcP120">2 hrs</button>
+<button type="button" class="lp-calc-pill" data-calc-min="180" aria-pressed="false" data-i18n="calcP180">3 hrs</button>
+</div>
+<div class="lp-calc-stats">
+<div>
+<div class="lp-calc-num" id="lp-calc-spent">274h</div>
+<div class="lp-calc-lbl" data-i18n="calcSpentLbl">spent on Instagram each year</div>
+</div>
+<div>
+<div class="lp-calc-num lp-calc-num-accent" id="lp-calc-saved">137h · 8.6 days</div>
+<div class="lp-calc-lbl" data-i18n="calcSavedLbl">reclaimed by cutting half the scroll</div>
+</div>
+</div>
+<p style="margin: 16px auto 0; max-width: 500px; font-size: 13px; line-height: 19px; color: var(--muted)" data-i18n="calcNote">Honest estimate assuming a 16-hour waking day once Reels and suggested posts are gone.</p>
+</div>
+</section>
+
+<section id="how" class="lp-steps-band">
+<div style="max-width: 1140px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<img class="lp-steps-vignette" src="../assets/private_window_260w.webp" srcset="../assets/private_window_260w.webp 1x, ../assets/private_window_520w.webp 2x" width="260" height="344" loading="lazy" decoding="async" alt="">
+<h2 class="lp-h2 lp-how-h2" style="text-align: center; margin-top: 18px"><span data-i18n="howH2a" style="white-space: nowrap">Set up in two minutes.</span> <span data-i18n="howH2b" style="white-space: nowrap">Your data stays with you.</span></h2>
+<div class="lp-steps-grid">
+<div class="lp-step-card"><div class="lp-step-main"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 40px; color: var(--cobalt)">1</div><h3 style="margin: 16px 0 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="s1Title">Start your 7 days free</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="s1Body">Download Socialess for iPhone or Android.</p></div><div class="lp-step-privacy"><span class="lp-step-key" aria-hidden="true"></span><span data-i18n="s1Priv">No Socialess account.</span></div></div>
+<div class="lp-step-card"><div class="lp-step-main"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 40px; color: var(--cobalt)">2</div><h3 style="margin: 16px 0 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="s2Title">Sign in to Instagram</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="s2Body">Same account, same people, same messages.</p></div><div class="lp-step-privacy"><span class="lp-step-key" aria-hidden="true"></span><span data-i18n="s2Priv">On Instagram’s own page, never ours.</span></div></div>
+<div class="lp-step-card"><div class="lp-step-main"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 40px; color: var(--cobalt)">3</div><h3 style="margin: 16px 0 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="s3Title">Set your free time</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="s3Body">Every night, workdays, or a focus session that starts now. You can skip this and add it later.</p></div><div class="lp-step-privacy"><span class="lp-step-key" aria-hidden="true"></span><span data-i18n="s3Priv">Your feed, messages and counts stay on your phone.</span></div></div>
+</div>
+<p class="lp-steps-footnote" data-i18n="howFoot">No analytics, no ads, no tracking.</p>
+<div style="text-align: center"><a href="../updates/?lang=es" class="lp-live-link"><span class="lp-live-dot" aria-hidden="true"></span><span id="lp-live-status" data-i18n="liveStatus">Filters active · Verified 13 Dec 2026</span></a></div>
+</div>
+</section>
+
+<section id="pricing" class="lp-price">
+<div class="lp-price-inner">
+<div class="lp-price-card">
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(40px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.5px; color: var(--ink)" data-i18n="priceH2">7 days free</h2>
+<p style="margin: 10px 0 0; font-size: 17px; line-height: 25px; color: var(--muted); text-wrap: balance" data-i18n="priceSub">Everything included. Then pick a plan.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 26px; text-align: left">
+<button type="button" class="lp-plan-btn" aria-pressed="true" data-plan="yr" style="border: 1.5px solid var(--cobalt)"><div style="flex: 1; min-width: 0"><div style="font-size: 17.5px; line-height: 23px; font-weight: 500; display: flex; align-items: center; flex-wrap: wrap; gap: 8px"><span data-i18n="planYr">Yearly</span><span data-i18n="planSave" style="padding: 1px 8px; border: 1px solid var(--cobalt); border-radius: 20px; font-size: 11.5px; line-height: 17px; color: var(--cobalt)">Save 32%</span></div><div style="margin-top: 2px; font-size: 13.5px; line-height: 19px; color: var(--muted)" data-i18n="planYrSub">$4.08 a month, billed yearly</div></div><div data-i18n="planYrPrice" style="flex: none; font-size: 18px; font-weight: 500">$49</div></button>
+<button type="button" class="lp-plan-btn" aria-pressed="false" data-plan="mo" style="border: 1px solid var(--border)"><div style="flex: 1; min-width: 0"><div style="font-size: 17.5px; line-height: 23px; font-weight: 500" data-i18n="planMo">Monthly</div><div data-i18n="planMoSub" style="margin-top: 2px; font-size: 13.5px; line-height: 19px; color: var(--muted)">Billed each month</div></div><div data-i18n="planMoPrice" style="flex: none; font-size: 18px; font-weight: 500">$5.99</div></button>
+</div>
+<div style="margin-top: 24px"><a id="lp-price-cta" href="#download" class="lp-btn-primary" data-i18n="cta" style="width: 100%; max-width: 240px">Try 7 days free</a></div>
+<p id="lp-plan-chosen" style="margin: 12px 0 0; font-size: 13.5px; line-height: 19px; color: var(--cobalt); font-weight: 500" data-i18n="planChosenYr">Yearly selected · 7 days free, then $49/year in the app.</p>
+<p style="margin: 10px 0 0; font-size: 13.5px; line-height: 20px; color: var(--muted); text-wrap: balance" data-i18n="priceNote">Billed by the App Store or Google Play in your currency. Cancel before day 7 and you pay nothing.</p>
+<div class="lp-price-why">
+<h3 class="lp-price-why-title"><span class="lp-step-key" style="margin-top: 0" aria-hidden="true"></span><span data-i18n="founderTitle">Why Socialess is paid—and independent</span></h3>
+<p class="lp-price-why-body"><span data-i18n="founderBody">Free apps live on keeping you scrolling. Socialess is funded solely by subscribers—zero ads, zero tracking, and ongoing filter updates whenever Instagram changes.</span> <span class="lp-price-why-sig" data-i18n="founderSig">— Diego, Bahia</span></p>
+</div>
+</div>
+</div>
+<div class="lp-price-art" aria-hidden="true">
+<picture>
+<source media="(max-width: 720px)" srcset="../assets/lagoon_mobile_780w.webp 780w, ../assets/lagoon_mobile_1280w.webp 1280w" sizes="100vw">
+<img src="../assets/lagoon_2880w.webp" srcset="../assets/lagoon_780w.webp 780w, ../assets/lagoon_1440w.webp 1440w, ../assets/lagoon_2880w.webp 2880w, ../assets/lagoon_3840w.webp 3840w" sizes="100vw" width="2880" height="1376" loading="lazy" decoding="async" alt="">
+</picture>
+</div>
+</section>
+
+<section id="faq" class="lp-faq">
+<h2 class="lp-h2" data-i18n="faqH2">Questions</h2>
+<div style="margin-top: 28px">
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q0">Why not just delete Instagram or use Screen Time?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a0">Deleting cuts you off from friends’ photos, event invites, and DMs. Screen Time is all-or-nothing—the moment you open Instagram for two minutes to reply to a message, Reels still hijacks your attention. Socialess keeps your friends and removes the slot machine.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q1">Is Socialess made by Instagram?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a1">No. Socialess is an independent app. It opens Instagram’s own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn’t affiliated with Instagram or Meta.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q2">Is my Instagram login safe?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a2">You sign in on Instagram’s own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your feed.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q3">Will Instagram block or flag my account?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a3">Socialess loads Instagram’s official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no scraping.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q4">Do my DMs, comments and posting still work?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a4">Yes. You can message friends, like, comment, search profiles and post just like on Instagram’s mobile site—without Reels, ads or suggested posts pulling you away.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q5">Can I get Reels or Stories back?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a5">Yes. Each one has a switch in Settings. Turn a switch off and that part of Instagram comes back right away.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q6">Does free time close the Instagram app too?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a6">Yes. On Android a pause screen covers it, and on iPhone it uses Apple’s Screen Time shield. If you really need to get in, Emergency unlock opens it after a 30-second wait.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q7">What happens after the 7 days?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a7">Your plan starts: $49 a year or $5.99 a month, billed by the App Store or Google Play. Cancel before day 7 in your store subscriptions and you pay nothing.</p></div>
+</div>
+</section>
+
+<section id="download" class="lp-close">
+<div class="lp-close-inner">
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.7px; color: var(--ink)" data-i18n="closeH2">Get your evenings back.</h2>
+<p class="lp-body" style="text-align: center; margin: 14px auto 0; max-width: 520px; text-wrap: balance" data-i18n="closeSub">Stop the doomscrolling. Try Socialess free for 7 days.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px">
+<a class="lp-qr" href="../get/?lang=es&amp;src=qr" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 14px 12px; background: var(--paper-card); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none"><img src="../assets/qr_get.png" width="116" height="116" loading="lazy" alt="QR code to get Socialess on your phone" style="display: block; width: 116px; height: 116px; image-rendering: pixelated"><span style="font-size: 13px; line-height: 17px; font-weight: 500" data-i18n="qrLabel">Scan to get the app</span></a>
+<div class="lp-badges" style="display: flex; flex-direction: column; gap: 12px">
+<a href="../get/?lang=es&amp;src=ios_badge" style="display: block; flex: none; line-height: 0"><img src="../assets/app-store.svg" width="144" height="48" loading="lazy" alt="Download on the App Store" style="display: block; width: 144px; height: 48px"></a>
+<a href="https://play.google.com/store/apps/details?id=app.socialess" style="display: block; flex: none; line-height: 0"><img src="../assets/google-play.svg" width="144" height="48" loading="lazy" alt="Get it on Google Play" style="display: block; width: 144px; height: 48px"></a>
+</div>
+</div>
+<div class="lp-copy-wrap"><button type="button" id="lp-copy-btn" class="lp-copy-btn" data-i18n="copyLink">Copy download link for your phone</button></div>
+</div>
+<div class="lp-close-art" aria-hidden="true">
+<picture>
+<source media="(max-width: 720px)" srcset="../assets/lighthouse_mobile_780w.webp 780w, ../assets/lighthouse_mobile_1280w.webp 1280w" sizes="100vw">
+<img src="../assets/lighthouse_2880w.webp" srcset="../assets/lighthouse_780w.webp 780w, ../assets/lighthouse_1440w.webp 1440w, ../assets/lighthouse_2880w.webp 2880w, ../assets/lighthouse_3840w.webp 3840w" sizes="100vw" width="2880" height="1286" loading="lazy" decoding="async" alt="">
+</picture>
+</div>
+</section>
+
+<footer class="lp-footer">
+<div style="max-width: 1140px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 21px">
+<div><span style="color: var(--paper); font-weight: 500">Socialess</span> · socialess.app · © 2026</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><a id="lp-guide-link" href="../es/guias/instagram-sin-reels/" data-i18n="guidesLink" style="color: #C8C3B6">Guide</a><a href="../updates/?lang=es" data-i18n="updatesLink" style="color: #C8C3B6">Filter status</a><a href="../press/" data-i18n="pressLink" style="color: #C8C3B6">Press</a><a href="../terms/?lang=es" data-i18n="terms" style="color: #C8C3B6">Terms</a><a href="../privacy/?lang=es" data-i18n="privacy" style="color: #C8C3B6">Privacy</a><a href="mailto:hello@socialess.app" style="color: #C8C3B6">hello@socialess.app</a><div class="lp-lang-wrap lp-lang-wrap-up"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div></div>
+<p style="flex: 1 1 100%; margin: 8px 0 0; font-size: 13px; line-height: 20px; color: #A9A396" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
+<p style="flex: 1 1 100%; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(251,246,234,.10); display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 20px; color: #DDD7C8"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 24 16" style="flex: none; margin-top: 3px; border-radius: 2px; box-shadow: 0 0 0 0.6px rgba(251,246,234,.28)"><rect width="24" height="4" y="0" fill="#F5F1E6"/><rect width="24" height="4" y="4" fill="#C43B3B"/><rect width="24" height="4" y="8" fill="#F5F1E6"/><rect width="24" height="4" y="12" fill="#C43B3B"/><rect width="10" height="8" x="0" y="0" fill="#1F3FBF"/><polygon points="5,1.4 8.2,6.6 1.8,6.6" fill="#F5F1E6"/></svg><span data-i18n="bahiaNote">Made with care in Bahia, Brazil.</span></p>
+</div>
+</footer>
+</main>
+<script>
+(function(){
+  var I18N = {
+    "en": {
+      "htmlLang": "en",
+      "pageTitle": "Socialess · Remember when social media was fun?",
+      "navHow": "How it works", "navPricing": "Pricing", "navFaq": "FAQ",
+      "cta": "Try 7 days free", "ctaShort": "7 days free",
+      "heroH1": "Remember when social media was fun?",
+      "heroLead": "It was your friends’ photos and DMs, and then it ended. Socialess brings that Instagram back: only the people you follow, no Reels, no ads, and a feed you can\u00a0finish.",
+      "platforms": "iPhone and Android",
+      "heroNote": "Then {yr} a year or {mo} a month. Cancel\u00a0anytime.",
+      "timeToday": "Time today", "postsSeen": "Posts seen",
+      "post1Cap": "Back in the old town for the weekend.",
+      "sugLabel": "Suggested for you", "follow": "Follow",
+      "sugCap": "10 places you must see before you die",
+      "hiddenPill": "Hidden by Socialess",
+      "post2Cap": "Lighthouse walk before dinner.",
+      "post3Cap": "Sunday at the lagoon.",
+      "caughtTitle": "You’re all caught up",
+      "caughtSub": "You’ve seen every new post from the people you follow.",
+      "caughtFoot": "NO REELS · NO ADS · NO ENDLESS SCROLL",
+      "tabFilters": "Filters", "tabFree": "Free time", "tabInsights": "Insights",
+      "ftEyebrow": "FREE TIME", "sample": "Sample", "untilTime": "until 23:00",
+      "emUnlock": "Emergency unlock", "insTitle": "Insights",
+      "insToday": "Today", "insWeek": "This week", "insAll": "All time",
+      "savedWeek": "saved this week", "mSponsored": "Sponsored posts",
+      "mSuggested": "Suggested posts", "mStories": "Stories trays",
+      "mReels": "Reels opens blocked", "mExplore": "Explore visits blocked",
+      "mTimeIn": "Time in Socialess", "mProtected": "Protected",
+      "howCalc": "HOW WE CALCULATE THIS",
+      "howCalcBody": "Averages, not measurements. A hidden ad counts as a short glance.",
+      "setTitle": "Settings", "setFilters": "FILTERS",
+      "fReels": "Hide Reels", "fReelsSub": "The Reels tab stays out of the way.",
+      "fStories": "Hide Stories", "fStoriesSub": "The stories tray stays hidden.",
+      "fSug": "Hide suggested posts", "fSugSub": "Suggested and sponsored posts stay out.",
+      "setAbout": "ABOUT", "filtersUpd": "Filters updated", "filtersDate": "13 Dec 2026",
+      "setNote": "Turn any of them off and that part of Instagram comes back, right away.",
+      "toolsH2": "Instagram\u00a0changed. Your\u00a0friends\u00a0didn’t.",
+      "toolsLead": "Reels, suggested posts and ads now sit between you and the people you follow. Socialess takes them out, and helps you keep Instagram to the hours you choose.",
+      "t1Title": "See only the people you follow",
+      "t1Body": "Socialess opens Instagram without Reels, Stories, suggested posts or ads—while keeping your DMs, likes, comments and posting. When you’ve seen what’s new, the feed ends. Want something back? Turn it on in\u00a0Settings.",
+      "t2Title": "Close Instagram for the hours you choose",
+      "t2Body": "Set free time for every night, for work hours, or for a focus session right now. Socialess locks, and a pause screen covers the Instagram app too. Emergency unlock opens it after a 30-second\u00a0wait.",
+      "t3Title": "See the time you got back",
+      "t3Body": "Insights shows roughly how much time you saved, and what Socialess kept out of your way: the ads, the suggested posts, the Reels you didn’t\u00a0open.",
+      "cmpH2": "Why not just delete it, or set a timer?",
+      "cmp1Tag": "Option 1", "cmp1Title": "Delete Instagram",
+      "cmp1Body": "Quiet, until you miss friends’ updates, event invites, local spots, and the DMs everyone still uses.",
+      "cmp2Tag": "Option 2", "cmp2Title": "Use app timers",
+      "cmp2Body": "You open Instagram for two minutes to answer a DM, and Reels still hijacks your attention inside those minutes.",
+      "cmp3Tag": "Socialess", "cmp3Title": "Fix the feed itself",
+      "cmp3Body": "Keep your friends and DMs; remove Reels, ads, and endless scroll—so five minutes actually ends in five minutes.",
+      "howH2a": "Set up in two minutes.", "howH2b": "Your data stays with you.",
+      "s1Title": "Start your 7 days free", "s1Body": "Download Socialess for iPhone or\u00a0Android.", "s1Priv": "No Socialess account.",
+      "s2Title": "Sign in to Instagram", "s2Body": "Same account, same people, same\u00a0messages.", "s2Priv": "On Instagram’s own page, never\u00a0ours.",
+      "s3Title": "Set your free time", "s3Body": "Every night, workdays, or a focus session that starts now. You can skip this and add it\u00a0later.", "s3Priv": "Your feed, messages and counts stay on your\u00a0phone.",
+      "howFoot": "No analytics, no ads, no tracking.",
+      "liveStatus": "Filters active · Verified {date}",
+      "calcH2": "How much of your year is Reels taking?",
+      "calcLead": "Pick your daily Instagram average to see what a calmer feed gives back.",
+      "calcP30": "30 min", "calcP45": "45 min", "calcP60": "1 hr", "calcP120": "2 hrs", "calcP180": "3 hrs",
+      "calcSpentLbl": "spent on Instagram each year",
+      "calcSavedFmt": "{h}h · {d} days",
+      "calcSavedLbl": "reclaimed by cutting half the scroll",
+      "calcNote": "Honest estimate assuming a 16-hour waking day once Reels and suggested posts are gone.",
+      "priceH2": "7 days free", "priceSub": "Everything included. Then pick a\u00a0plan.",
+      "planYr": "Yearly", "planSave": "Save 32%",
+      "planYrSub": "{moYr} a month, billed\u00a0yearly", "planYrPrice": "{yr}",
+      "planMo": "Monthly", "planMoSub": "Billed each month", "planMoPrice": "{mo}",
+      "planChosenYr": "Yearly selected · 7 days free, then {yr}/year in the app.",
+      "planChosenMo": "Monthly selected · 7 days free, then {mo}/month in the app.",
+      "priceNote": "Billed by the App Store or Google Play in your currency. Cancel before day 7 and you pay\u00a0nothing.",
+      "faqH2": "Questions",
+      "q0": "Why not just delete Instagram or use Screen Time?", "a0": "Deleting cuts you off from friends’ photos, event invites, and DMs. Screen Time is all-or-nothing—the moment you open Instagram for two minutes to reply to a message, Reels still hijacks your attention. Socialess keeps your friends and removes the slot\u00a0machine.",
+      "q1": "Is Socialess made by Instagram?", "a1": "No. Socialess is an independent app. It opens Instagram’s own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn’t affiliated with Instagram or\u00a0Meta.",
+      "q2": "Is my Instagram login safe?", "a2": "You sign in on Instagram’s own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your\u00a0feed.",
+      "q3": "Will Instagram block or flag my account?", "a3": "Socialess loads Instagram’s official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no\u00a0scraping.",
+      "q4": "Do my DMs, comments and posting still work?", "a4": "Yes. You can message friends, like, comment, search profiles and post just like on Instagram’s mobile site—without Reels, ads or suggested posts pulling you\u00a0away.",
+      "q5": "Can I get Reels or Stories back?", "a5": "Yes. Each one has a switch in Settings. Turn a switch off and that part of Instagram comes back right\u00a0away.",
+      "q6": "Does free time close the Instagram app too?", "a6": "Yes. On Android a pause screen covers it, and on iPhone it uses Apple’s Screen Time shield. If you really need to get in, Emergency unlock opens it after a 30-second\u00a0wait.",
+      "q7": "What happens after the 7 days?", "a7": "Your plan starts: {yr} a year or {mo} a month, billed by the App Store or Google Play. Cancel before day 7 in your store subscriptions and you pay\u00a0nothing.",
+      "founderTitle": "Why Socialess is paid—and independent",
+      "founderBody": "Free apps live on keeping you scrolling. Socialess is funded solely by subscribers—zero ads, zero tracking, and ongoing filter updates whenever Instagram changes.",
+      "founderSig": "— Diego, Bahia",
+      "closeH2": "Get your evenings back.",
+      "closeSub": "Stop the doomscrolling. Try Socialess free for 7\u00a0days.",
+      "qrLabel": "Scan to get the app",
+      "copyLink": "Copy download link for your phone",
+      "copiedLink": "Link copied!",
+      "guidesLink": "Guide", "updatesLink": "Filter status", "pressLink": "Press",
+      "terms": "Terms", "privacy": "Privacy",
+      "bahiaNote": "Made with care in Bahia, Brazil.",
+      "disclaimer": "Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc."
+    },
+    "pt": {
+      "htmlLang": "pt-BR",
+      "pageTitle": "Socialess · Lembra quando redes sociais eram legais?",
+      "navHow": "Como funciona", "navPricing": "Preços", "navFaq": "Dúvidas",
+      "cta": "Testar 7 dias grátis", "ctaShort": "7 dias grátis",
+      "heroH1": "Lembra quando redes sociais eram legais?",
+      "heroLead": "Eram só as fotos e mensagens dos seus amigos — e aí acabava. O Socialess traz esse Instagram de volta: só quem você segue, sem Reels, sem anúncios e com um feed que tem\u00a0fim.",
+      "platforms": "iPhone e Android",
+      "heroNote": "Depois, {yr} por ano ou {mo} por mês. Cancele quando\u00a0quiser.",
+      "timeToday": "Tempo hoje", "postsSeen": "Posts vistos",
+      "post1Cap": "De volta ao centro histórico no fim de semana.",
+      "sugLabel": "Sugerido para você", "follow": "Seguir",
+      "sugCap": "10 lugares que você precisa conhecer",
+      "hiddenPill": "Ocultado pelo Socialess",
+      "post2Cap": "Caminhada até o farol antes do jantar.",
+      "post3Cap": "Domingo na lagoa.",
+      "caughtTitle": "Você viu tudo por aqui",
+      "caughtSub": "Você já viu todos os posts novos de quem segue.",
+      "caughtFoot": "SEM REELS · SEM ANÚNCIOS · FEED COM FIM",
+      "tabFilters": "Filtros", "tabFree": "Tempo livre", "tabInsights": "Resumo",
+      "ftEyebrow": "TEMPO LIVRE", "sample": "Exemplo", "untilTime": "até 23:00",
+      "emUnlock": "Desbloqueio de emergência", "insTitle": "Resumo",
+      "insToday": "Hoje", "insWeek": "Esta semana", "insAll": "Total",
+      "savedWeek": "economizados esta semana", "mSponsored": "Posts patrocinados",
+      "mSuggested": "Posts sugeridos", "mStories": "Barras de Stories",
+      "mReels": "Aberturas de Reels evitadas", "mExplore": "Visitas ao Explorar evitadas",
+      "mTimeIn": "Tempo no Socialess", "mProtected": "Protegido",
+      "howCalc": "COMO CALCULAMOS ISSO",
+      "howCalcBody": "São médias, não medições exatas. Um anúncio oculto conta como um rápido olhar.",
+      "setTitle": "Ajustes", "setFilters": "FILTROS",
+      "fReels": "Ocultar Reels", "fReelsSub": "A aba Reels fica fora do caminho.",
+      "fStories": "Ocultar Stories", "fStoriesSub": "A barra de Stories fica oculta.",
+      "fSug": "Ocultar posts sugeridos", "fSugSub": "Sugestões e anúncios ficam de fora.",
+      "setAbout": "SOBRE", "filtersUpd": "Filtros atualizados", "filtersDate": "13 dez 2026",
+      "setNote": "Desative qualquer opção e essa parte do Instagram volta na hora.",
+      "toolsH2": "O Instagram\u00a0mudou. Seus\u00a0amigos,\u00a0não.",
+      "toolsLead": "Reels, sugestões e anúncios hoje ficam entre você e as pessoas que você segue. O Socialess tira tudo isso do caminho e ajuda você a usar o Instagram só nos horários que\u00a0escolher.",
+      "t1Title": "Veja só quem você segue",
+      "t1Body": "O Socialess abre o Instagram sem Reels, Stories, posts sugeridos ou anúncios — mantendo suas mensagens, curtidas, comentários e publicações. Quando você vê as novidades, o feed termina. Quer algo de volta? É só ativar nos\u00a0Ajustes.",
+      "t2Title": "Feche o Instagram nos horários que escolher",
+      "t2Body": "Defina seu tempo livre para todas as noites, horário de trabalho ou uma sessão de foco agora. O Socialess bloqueia o acesso e exibe uma tela de pausa também no app do Instagram. Se precisar entrar, o desbloqueio de emergência abre após 30\u00a0segundos.",
+      "t3Title": "Veja o tempo que você recuperou",
+      "t3Body": "O Resumo mostra uma estimativa do tempo que você economizou e o que o Socialess manteve longe: anúncios, posts sugeridos e Reels que você deixou de\u00a0abrir.",
+      "cmpH2": "Por que não apenas excluir, ou usar um limite de tempo?",
+      "cmp1Tag": "Opção 1", "cmp1Title": "Excluir o Instagram",
+      "cmp1Body": "Traz silêncio, até você perder fotos de amigos, convites, lugares da cidade e as DMs que todo mundo usa.",
+      "cmp2Tag": "Opção 2", "cmp2Title": "Usar limites de tela",
+      "cmp2Body": "Você abre o app por dois minutos para responder uma DM e os Reels ainda roubam sua atenção nesses minutos.",
+      "cmp3Tag": "Socialess", "cmp3Title": "Consertar o próprio feed",
+      "cmp3Body": "Mantenha seus amigos e DMs; remova Reels, anúncios e rolagem infinita — para que cinco minutos acabem em cinco minutos.",
+      "howH2a": "Configure em dois minutos.", "howH2b": "Seus dados ficam com você.",
+      "s1Title": "Comece seus 7 dias grátis", "s1Body": "Baixe o Socialess para iPhone ou\u00a0Android.", "s1Priv": "Sem criar conta no Socialess.",
+      "s2Title": "Entre no seu Instagram", "s2Body": "A mesma conta, as mesmas pessoas, as mesmas\u00a0mensagens.", "s2Priv": "Na página oficial do Instagram, nunca na\u00a0nossa.",
+      "s3Title": "Defina seu tempo livre", "s3Body": "Todas as noites, dias úteis ou uma pausa agora. Você pode pular isso e configurar\u00a0depois.", "s3Priv": "Seu feed, mensagens e dados ficam só no seu\u00a0celular.",
+      "howFoot": "Sem rastreamento, sem anúncios, sem coleta de dados.",
+      "liveStatus": "Filtros ativos · Verificados em {date}",
+      "calcH2": "Quanto do seu ano os Reels estão levando?",
+      "calcLead": "Escolha sua média diária no Instagram para ver quanto tempo um feed calmo devolve.",
+      "calcP30": "30 min", "calcP45": "45 min", "calcP60": "1 hora", "calcP120": "2 horas", "calcP180": "3 horas",
+      "calcSpentLbl": "gastos no Instagram por ano",
+      "calcSavedFmt": "{h}h · {d} dias",
+      "calcSavedLbl": "recuperados cortando metade da rolagem",
+      "calcNote": "Estimativa honesta considerando dias de 16 horas acordado, sem Reels nem posts sugeridos.",
+      "priceH2": "7 dias grátis", "priceSub": "Tudo incluído. Depois, escolha um\u00a0plano.",
+      "planYr": "Anual", "planSave": "Economize 32%",
+      "planYrSub": "{moYr} por mês, cobrado\u00a0anualmente", "planYrPrice": "{yr}",
+      "planMo": "Mensal", "planMoSub": "Cobrado todo mês", "planMoPrice": "{mo}",
+      "planChosenYr": "Plano anual selecionado · 7 dias grátis, depois {yr}/ano no app.",
+      "planChosenMo": "Plano mensal selecionado · 7 dias grátis, depois {mo}/mês no app.",
+      "priceNote": "Cobrado pela App Store ou Google Play na sua moeda. Cancele antes do 7º dia e não pague\u00a0nada.",
+      "faqH2": "Perguntas frequentes",
+      "q0": "Por que não apenas excluir o Instagram ou usar limites de tela?", "a0": "Excluir tira você das fotos dos amigos, convites e DMs. Já os limites de tela são tudo ou nada — você abre por dois minutos para responder uma mensagem e os Reels ainda roubam sua atenção. O Socialess mantém seus amigos e tira o caça-níquel.",
+      "q1": "O Socialess é feito pelo Instagram?", "a1": "Não. O Socialess é um aplicativo independente. Ele abre o site oficial do Instagram para celular e oculta Reels, Stories, posts sugeridos e anúncios — e os filtros se atualizam automaticamente quando o Instagram muda o visual. Não temos vínculo com o Instagram nem com a\u00a0Meta.",
+      "q2": "Meu login do Instagram está seguro?", "a2": "Você faz login diretamente na página do Instagram, e a sessão fica salva apenas no seu celular. O Socialess não tem contas próprias nem servidores que acessem seu\u00a0feed.",
+      "q3": "O Instagram pode bloquear ou restringir minha conta?", "a3": "O Socialess carrega o site oficial do Instagram em um navegador no próprio aparelho e oculta as distrações localmente. Não usamos APIs não oficiais, automação nem coleta de\u00a0dados.",
+      "q4": "Minhas mensagens, comentários e posts continuam funcionando?", "a4": "Sim. Você pode responder DMs, curtir, comentar, buscar perfis e publicar normalmente, como no site do Instagram — sem Reels, anúncios ou sugestões tirando seu\u00a0foco.",
+      "q5": "Posso voltar a ver Reels ou Stories?", "a5": "Sim. Cada item tem uma chave nos Ajustes. É só desativar e essa parte do Instagram volta na\u00a0hora.",
+      "q6": "O tempo livre também bloqueia o app oficial do Instagram?", "a6": "Sim. No Android, uma tela de pausa cobre o aplicativo; no iPhone, usamos o bloqueio nativo do Tempo de Uso da Apple. Se precisar muito entrar, o desbloqueio de emergência libera após 30\u00a0segundos.",
+      "q7": "O que acontece depois dos 7 dias?", "a7": "Seu plano começa: {yr} por ano ou {mo} por mês, cobrados pela App Store ou Google Play. Cancele antes do 7º dia nas assinaturas da loja e você não paga\u00a0nada.",
+      "founderTitle": "Por que o Socialess é pago — e independente",
+      "founderBody": "Apps gratuitos lucram mantendo você rolando a tela. O Socialess é financiado apenas por assinantes — sem anúncios, sem rastreamento e com manutenção contínua dos filtros sempre que o Instagram muda.",
+      "founderSig": "— Diego, Bahia",
+      "closeH2": "Recupere suas noites.",
+      "closeSub": "Chega de rolar o feed sem fim. Teste o Socialess grátis por 7\u00a0dias.",
+      "qrLabel": "Escaneie para baixar",
+      "copyLink": "Copiar link para enviar ao celular",
+      "copiedLink": "Link copiado!",
+      "guidesLink": "Guia", "updatesLink": "Status dos filtros", "pressLink": "Imprensa",
+      "terms": "Termos", "privacy": "Privacidade",
+      "bahiaNote": "Feito com muito carinho na Bahia.",
+      "disclaimer": "O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc."
+    },
+    "es": {
+      "htmlLang": "es",
+      "pageTitle": "Socialess · ¿Recuerdas cuando las redes eran divertidas?",
+      "navHow": "Cómo funciona", "navPricing": "Precios", "navFaq": "Preguntas",
+      "cta": "Probar 7 días gratis", "ctaShort": "7 días gratis",
+      "heroH1": "¿Recuerdas cuando las redes eran divertidas?",
+      "heroLead": "Eran las fotos y mensajes de tus amigos, y luego terminaba. Socialess trae de vuelta ese Instagram: solo las personas que sigues, sin Reels, sin anuncios y con un feed que tiene\u00a0fin.",
+      "platforms": "iPhone y Android",
+      "heroNote": "Luego {yr} al año o {mo} al mes. Cancela cuando\u00a0quieras.",
+      "timeToday": "Tiempo hoy", "postsSeen": "Posts vistos",
+      "post1Cap": "De vuelta al casco antiguo este fin de semana.",
+      "sugLabel": "Sugerencia para ti", "follow": "Seguir",
+      "sugCap": "10 lugares que debes ver antes de morir",
+      "hiddenPill": "Ocultado por Socialess",
+      "post2Cap": "Paseo por el faro antes de cenar.",
+      "post3Cap": "Domingo en la laguna.",
+      "caughtTitle": "Estás al día",
+      "caughtSub": "Ya viste todas las publicaciones nuevas de quienes sigues.",
+      "caughtFoot": "SIN REELS · SIN ANUNCIOS · FEED CON FIN",
+      "tabFilters": "Filtros", "tabFree": "Tiempo libre", "tabInsights": "Resumen",
+      "ftEyebrow": "TIEMPO LIBRE", "sample": "Ejemplo", "untilTime": "hasta las 23:00",
+      "emUnlock": "Desbloqueo de emergencia", "insTitle": "Resumen",
+      "insToday": "Hoy", "insWeek": "Esta semana", "insAll": "Total",
+      "savedWeek": "ahorrados esta semana", "mSponsored": "Posts patrocinados",
+      "mSuggested": "Posts sugeridos", "mStories": "Barras de Stories",
+      "mReels": "Reels bloqueados", "mExplore": "Visitas a Explorar bloqueadas",
+      "mTimeIn": "Tiempo en Socialess", "mProtected": "Protegido",
+      "howCalc": "CÓMO LO CALCULAMOS",
+      "howCalcBody": "Son promedios, no mediciones exactas. Un anuncio oculto cuenta como un breve vistazo.",
+      "setTitle": "Ajustes", "setFilters": "FILTROS",
+      "fReels": "Ocultar Reels", "fReelsSub": "La pestaña de Reels no aparece.",
+      "fStories": "Ocultar Stories", "fStoriesSub": "La barra de Stories queda oculta.",
+      "fSug": "Ocultar posts sugeridos", "fSugSub": "Sugerencias y anuncios quedan fuera.",
+      "setAbout": "ACERCA DE", "filtersUpd": "Filtros actualizados", "filtersDate": "13 dic 2026",
+      "setNote": "Desactiva cualquiera y esa parte de Instagram vuelve al instante.",
+      "toolsH2": "Instagram\u00a0cambió. Tus\u00a0amigos,\u00a0no.",
+      "toolsLead": "Reels, sugerencias y anuncios hoy se interponen entre tú y las personas que sigues. Socialess los quita del medio y te ayuda a usar Instagram solo en los horarios que\u00a0elijas.",
+      "t1Title": "Ve solo a las personas que sigues",
+      "t1Body": "Socialess abre Instagram sin Reels, Stories, publicaciones sugeridas ni anuncios, manteniendo tus mensajes, me gusta, comentarios y publicaciones. Cuando ves lo nuevo, el feed termina. ¿Quieres algo de vuelta? Actívalo en\u00a0Ajustes.",
+      "t2Title": "Cierra Instagram en los horarios que elijas",
+      "t2Body": "Configura tu tiempo libre para cada noche, tu horario laboral o una sesión de enfoque ahora mismo. Socialess se bloquea y una pantalla de pausa cubre también la app de Instagram. El desbloqueo de emergencia lo abre tras esperar 30\u00a0segundos.",
+      "t3Title": "Mira el tiempo que recuperaste",
+      "t3Body": "Resumen muestra cuánto tiempo ahorraste aproximadamente y todo lo que Socialess mantuvo fuera de tu camino: los anuncios, las sugerencias y los Reels que no\u00a0abriste.",
+      "cmpH2": "¿Por qué no simplemente borrarlo o poner un temporizador?",
+      "cmp1Tag": "Opción 1", "cmp1Title": "Borrar Instagram",
+      "cmp1Body": "Trae silencio, hasta que te pierdes fotos de amigos, invitaciones, planes locales y los mensajes directos que todos usan.",
+      "cmp2Tag": "Opción 2", "cmp2Title": "Usar temporizadores",
+      "cmp2Body": "Abres Instagram dos minutos para responder un mensaje, y Reels igualmente secuestra tu atención en esos minutos.",
+      "cmp3Tag": "Socialess", "cmp3Title": "Arreglar el feed",
+      "cmp3Body": "Conserva a tus amigos y mensajes; quita Reels, anuncios y desplazamiento infinito para que cinco minutos terminen en cinco minutos.",
+      "howH2a": "Listo en dos minutos.", "howH2b": "Tus datos se quedan contigo.",
+      "s1Title": "Empieza tus 7 días gratis", "s1Body": "Descarga Socialess para iPhone o\u00a0Android.", "s1Priv": "Sin crear cuenta en Socialess.",
+      "s2Title": "Inicia sesión en Instagram", "s2Body": "La misma cuenta, las mismas personas, los mismos\u00a0mensajes.", "s2Priv": "En la página oficial de Instagram, nunca en la\u00a0nuestra.",
+      "s3Title": "Configura tu tiempo libre", "s3Body": "Todas las noches, días laborales o una sesión ahora. Puedes omitirlo y añadirlo\u00a0después.", "s3Priv": "Tu feed, mensajes y métricas se quedan en tu\u00a0teléfono.",
+      "howFoot": "Sin analíticas, sin anuncios, sin rastreo.",
+      "liveStatus": "Filtros activos · Verificados {date}",
+      "calcH2": "¿Cuánto de tu año se llevan los Reels?",
+      "calcLead": "Elige tu promedio diario en Instagram para ver cuánto tiempo te devuelve un feed tranquilo.",
+      "calcP30": "30 min", "calcP45": "45 min", "calcP60": "1 hora", "calcP120": "2 horas", "calcP180": "3 horas",
+      "calcSpentLbl": "al año dentro de Instagram",
+      "calcSavedFmt": "{h}h · {d} días",
+      "calcSavedLbl": "recuperados al cortar la mitad del scroll",
+      "calcNote": "Estimación honesta con días de 16 horas despierto sin Reels ni sugerencias.",
+      "priceH2": "7 días gratis", "priceSub": "Todo incluido. Luego elige tu\u00a0plan.",
+      "planYr": "Anual", "planSave": "Ahorra 32%",
+      "planYrSub": "{moYr} al mes, facturado\u00a0anualmente", "planYrPrice": "{yr}",
+      "planMo": "Mensual", "planMoSub": "Facturado cada mes", "planMoPrice": "{mo}",
+      "planChosenYr": "Plan anual elegido · 7 días gratis, luego {yr}/año en la app.",
+      "planChosenMo": "Plan mensual elegido · 7 días gratis, luego {mo}/mes en la app.",
+      "priceNote": "Cobrado por App Store o Google Play en tu moneda local. Cancela antes del día 7 y no pagas\u00a0nada.",
+      "faqH2": "Preguntas frecuentes",
+      "q0": "¿Por qué no simplemente borrar Instagram o usar temporizadores?", "a0": "Borrarlo te desconecta de las fotos de tus amigos, invitaciones y DMs. Los temporizadores son todo o nada: abres Instagram dos minutos para responder un mensaje y los Reels igualmente secuestran tu atención. Socialess conserva a tus amigos y quita la tragamonedas.",
+      "q1": "¿Socialess está hecho por Instagram?", "a1": "No. Socialess es una app independiente. Abre el sitio móvil oficial de Instagram y oculta Reels, Stories, publicaciones sugeridas y anuncios; además, los filtros se actualizan automáticamente cuando Instagram cambia su diseño. No está afiliada a Instagram ni a\u00a0Meta.",
+      "q2": "¿Es seguro iniciar sesión con mi cuenta?", "a2": "Inicias sesión en la propia página de Instagram y la sesión se queda en tu teléfono. Socialess no tiene cuentas propias ni ningún servidor que vea tu\u00a0feed.",
+      "q3": "¿Instagram puede bloquear o restringir mi cuenta?", "a3": "Socialess carga el sitio móvil oficial de Instagram en un navegador local en tu teléfono y oculta las distracciones allí mismo. No usa APIs no oficiales, ni automatización, ni extracción de\u00a0datos.",
+      "q4": "¿Mis mensajes, comentarios y publicaciones siguen funcionando?", "a4": "Sí. Puedes enviar mensajes, dar me gusta, comentar, buscar perfiles y publicar igual que en el sitio móvil de Instagram, sin Reels, anuncios ni sugerencias que te\u00a0distraigan.",
+      "q5": "¿Puedo volver a ver Reels o Stories?", "a5": "Sí. Cada opción tiene un interruptor en Ajustes. Desactívalo y esa parte de Instagram vuelve de\u00a0inmediato.",
+      "q6": "¿El tiempo libre también cierra la app oficial de Instagram?", "a6": "Sí. En Android una pantalla de pausa la cubre, y en iPhone utiliza el bloqueo de Tiempo en Pantalla de Apple. Si realmente necesitas entrar, el desbloqueo de emergencia la abre tras 30\u00a0segundos.",
+      "q7": "¿Qué pasa después de los 7 días?", "a7": "Tu plan comienza: {yr} al año o {mo} al mes, cobrados por App Store o Google Play. Cancela antes del día 7 en tus suscripciones de la tienda y no pagas\u00a0nada.",
+      "founderTitle": "Por qué Socialess es de pago e independiente",
+      "founderBody": "Las apps gratuitas viven de mantenerte deslizando. Socialess se financia únicamente con suscriptores: sin anuncios, sin rastreo y con filtros actualizados cada vez que Instagram cambia.",
+      "founderSig": "— Diego, Bahía",
+      "closeH2": "Recupera tus noches.",
+      "closeSub": "Basta de deslizar sin fin. Prueba Socialess gratis por 7\u00a0días.",
+      "qrLabel": "Escanea para descargar",
+      "copyLink": "Copiar enlace para tu teléfono",
+      "copiedLink": "¡Enlace copiado!",
+      "guidesLink": "Guía", "updatesLink": "Estado de filtros", "pressLink": "Prensa",
+      "terms": "Términos", "privacy": "Privacidad",
+      "bahiaNote": "Hecho con mucho cariño en Bahía, Brasil.",
+      "disclaimer": "Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc."
+    }
+  };
+  var root = document.querySelector('.lp-root');
+  var basePrefix = (root && root.getAttribute('data-base')) || '';
+  var activeLang = 'en';
+  var activePlan = 'yr';
+  var rulesDateIso = '2026-12-13';
+
+  var CURR_SYM = { USD: '$', BRL: 'R$\u00a0', EUR: '€', GBP: '£', CHF: 'CHF\u00a0' };
+  var BR_TZS = {
+    'America/Sao_Paulo':1,'America/Bahia':1,'America/Fortaleza':1,'America/Recife':1,
+    'America/Manaus':1,'America/Belem':1,'America/Cuiaba':1,'America/Boa_Vista':1,
+    'America/Campo_Grande':1,'America/Porto_Velho':1,'America/Rio_Branco':1,
+    'America/Maceio':1,'America/Araguaina':1,'America/Santarem':1,'America/Noronha':1
+  };
+  var EU_TZS = {
+    'Europe/Madrid':1,'Atlantic/Canary':1,'Europe/Lisbon':1,'Atlantic/Azores':1,'Atlantic/Madeira':1,
+    'Europe/Paris':1,'Europe/Berlin':1,'Europe/Rome':1,'Europe/Amsterdam':1,'Europe/Brussels':1,
+    'Europe/Vienna':1,'Europe/Dublin':1,'Europe/Helsinki':1,'Europe/Athens':1,'Europe/Luxembourg':1,
+    'Europe/Bratislava':1,'Europe/Ljubljana':1,'Europe/Tallinn':1,'Europe/Riga':1,'Europe/Vilnius':1,
+    'Europe/Malta':1,'Asia/Nicosia':1,'Europe/Zagreb':1
+  };
+  var EU_REG = { ES:1,PT:1,FR:1,DE:1,IT:1,NL:1,BE:1,AT:1,IE:1,FI:1,GR:1,SK:1,SI:1,EE:1,LV:1,LT:1,LU:1,MT:1,CY:1,HR:1 };
+
+  function detectCurrency(){
+    try {
+      var q = new URLSearchParams(window.location.search).get('currency');
+      if (q && CURR_SYM[q.toUpperCase()]) return CURR_SYM[q.toUpperCase()];
+    } catch (e) {}
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (BR_TZS[tz]) return CURR_SYM.BRL;
+      if (tz === 'Europe/London') return CURR_SYM.GBP;
+      if (tz === 'Europe/Zurich') return CURR_SYM.CHF;
+      if (EU_TZS[tz]) return CURR_SYM.EUR;
+    } catch (e) {}
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var parts = String(langs[i] || '').split(/[-_]/);
+      var reg = parts.length > 1 ? parts[parts.length - 1].toUpperCase() : '';
+      if (reg === 'BR') return CURR_SYM.BRL;
+      if (reg === 'GB') return CURR_SYM.GBP;
+      if (reg === 'CH') return CURR_SYM.CHF;
+      if (EU_REG[reg]) return CURR_SYM.EUR;
+      if (reg === 'US' || reg === 'CA' || reg === 'MX' || reg === 'AR' || reg === 'CO' || reg === 'CL' || reg === 'UY' || reg === 'AU' || reg === 'NZ') return CURR_SYM.USD;
+    }
+    return CURR_SYM.USD;
+  }
+
+  var activeSym = detectCurrency();
+
+  function formatDate(iso, lang){
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return iso;
+    var months = {
+      en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      pt: ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],
+      es: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+    };
+    var list = months[lang] || months.en;
+    var idx = Math.max(0, Math.min(11, parseInt(m[2], 10) - 1));
+    return parseInt(m[3], 10) + ' ' + list[idx] + ' ' + m[1];
+  }
+
+  function formatPrices(str, lang){
+    var sep = lang === 'en' ? '.' : ',';
+    return str
+      .replace(/\{yr\}/g, activeSym + '49')
+      .replace(/\{mo\}/g, activeSym + '5' + sep + '99')
+      .replace(/\{moYr\}/g, activeSym + '4' + sep + '08')
+      .replace(/\{date\}/g, formatDate(rulesDateIso, lang));
+  }
+
+  function detectLang(){
+    var fixed = root && root.getAttribute('data-fixed-lang');
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q && I18N[q.toLowerCase()]) return q.toLowerCase();
+    } catch (e) {}
+    if (fixed && I18N[fixed]) return fixed;
+    try {
+      var saved = localStorage.getItem('socialess_lang');
+      if (saved && I18N[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase();
+    if (nav.indexOf('pt') === 0) return 'pt';
+    if (nav.indexOf('es') === 0) return 'es';
+    return 'en';
+  }
+
+  var langWraps = Array.prototype.slice.call(document.querySelectorAll('.lp-lang-wrap'));
+
+  function closeAllMenus(){
+    langWraps.forEach(function(w){
+      var t = w.querySelector('[data-lang-toggle]');
+      var m = w.querySelector('[data-lang-menu]');
+      if (t) t.setAttribute('aria-expanded', 'false');
+      if (m) m.style.display = 'none';
+    });
+  }
+
+  langWraps.forEach(function(w){
+    var t = w.querySelector('[data-lang-toggle]');
+    var m = w.querySelector('[data-lang-menu]');
+    if (!t || !m) return;
+    t.addEventListener('click', function(e){
+      e.stopPropagation();
+      var willOpen = t.getAttribute('aria-expanded') !== 'true';
+      closeAllMenus();
+      if (willOpen) {
+        t.setAttribute('aria-expanded', 'true');
+        m.style.display = 'flex';
+      }
+    });
+  });
+  document.addEventListener('click', function(e){
+    if (!langWraps.some(function(w){ return w.contains(e.target); })) closeAllMenus();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAllMenus();
+  });
+
+  function updatePlanSummary(){
+    var el = document.getElementById('lp-plan-chosen');
+    if (!el) return;
+    var key = activePlan === 'mo' ? 'planChosenMo' : 'planChosenYr';
+    el.setAttribute('data-i18n', key);
+    el.textContent = formatPrices(I18N[activeLang][key], activeLang);
+  }
+
+  var activeCalcMin = 45;
+  function updateCalc(){
+    var yrHours = Math.round((activeCalcMin * 365) / 60);
+    var savedHours = Math.round(yrHours * 0.5);
+    var savedDays = (savedHours / 16).toFixed(1);
+    if (activeLang !== 'en') savedDays = savedDays.replace('.', ',');
+    var dict = I18N[activeLang];
+    var spentEl = document.getElementById('lp-calc-spent');
+    var savedEl = document.getElementById('lp-calc-saved');
+    if (spentEl) spentEl.textContent = yrHours + 'h';
+    if (savedEl) savedEl.textContent = dict.calcSavedFmt.replace('{h}', savedHours).replace('{d}', savedDays);
+    document.querySelectorAll('[data-calc-min]').forEach(function(btn){
+      btn.setAttribute('aria-pressed', parseInt(btn.getAttribute('data-calc-min'), 10) === activeCalcMin ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-calc-min]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activeCalcMin = parseInt(btn.getAttribute('data-calc-min'), 10) || 45;
+      updateCalc();
+    });
+  });
+
+  var GUIDE_PATHS = {
+    en: 'guides/instagram-without-reels/',
+    pt: 'pt/guias/instagram-sem-reels/',
+    es: 'es/guias/instagram-sin-reels/'
+  };
+
+  function setLang(code, persist){
+    if (!I18N[code]) code = 'en';
+    activeLang = code;
+    var dict = I18N[code];
+    document.documentElement.lang = dict.htmlLang;
+    document.title = dict.pageTitle;
+    if (root) root.setAttribute('data-lang', code);
+    document.querySelectorAll('[data-lang-code]').forEach(function(el){ el.textContent = code.toUpperCase(); });
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (Object.prototype.hasOwnProperty.call(dict, k)) el.textContent = formatPrices(dict[k], code);
+    });
+    var guideEl = document.getElementById('lp-guide-link');
+    if (guideEl) guideEl.setAttribute('href', basePrefix + GUIDE_PATHS[code]);
+    document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+      var on = btn.getAttribute('data-set-lang') === code;
+      if (btn.hasAttribute('aria-checked')) btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updatePlanSummary();
+    updateCalc();
+    closeAllMenus();
+    if (persist) {
+      try { localStorage.setItem('socialess_lang', code); } catch (e) {}
+      try {
+        var u = new URL(window.location.href);
+        if ((u.protocol === 'http:' || u.protocol === 'https:') && !(root && root.getAttribute('data-fixed-lang'))) {
+          u.searchParams.set('lang', code);
+          window.history.replaceState(null, '', u.toString());
+        }
+      } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-set-lang'), true); });
+  });
+  setLang(detectLang(), false);
+
+  /* Mobile-smart pricing CTA: jump straight to /get/ OS router on iPhone/Android to cut extra scroll */
+  var ua = navigator.userAgent || '';
+  var isMobileOS = /Android|iPhone|iPad|iPod/i.test(ua);
+  var priceCta = document.getElementById('lp-price-cta');
+  if (isMobileOS && priceCta) {
+    priceCta.setAttribute('href', basePrefix + 'get/?src=pricing');
+  }
+
+  /* Live filter verification date from rules.json */
+  fetch(basePrefix + 'rules.json', { cache: 'no-cache' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (j && j.updatedAt) {
+        rulesDateIso = j.updatedAt;
+        var liveEl = document.getElementById('lp-live-status');
+        if (liveEl) liveEl.textContent = formatPrices(I18N[activeLang].liveStatus, activeLang);
+        var mockDate = document.querySelector('[data-i18n="filtersDate"]');
+        if (mockDate) mockDate.textContent = formatDate(rulesDateIso, activeLang);
+      }
+    }).catch(function(){});
+
+  /* Desktop copy-link button */
+  var copyBtn = document.getElementById('lp-copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var url = 'https://www.socialess.app/get/';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          copyBtn.textContent = I18N[activeLang].copiedLink;
+          setTimeout(function(){ copyBtn.textContent = I18N[activeLang].copyLink; }, 2200);
+        });
+      }
+    });
+  }
+
+  var keys = ['feed', 'free', 'ins'];
+  function pick(t){
+    keys.forEach(function(k){
+      var on = k === t;
+      document.querySelectorAll('[data-pick="' + k + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.style.background = on ? '#FFFDF6' : 'transparent';
+        b.style.borderColor = on ? '#E4D9C4' : 'transparent';
+        b.style.boxShadow = on ? '0 2px 10px rgba(26,29,43,.04), 0 12px 32px rgba(26,29,43,.06)' : 'none';
+        var svg = b.querySelector('svg');
+        if (svg) svg.style.stroke = on ? '#1F3FBF' : '#1A1D2B';
+      });
+      document.querySelectorAll('[data-mob-pick="' + k + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.style.background = on ? '#1F3FBF' : 'transparent';
+        b.style.color = on ? '#FBF6EA' : '#5C5850';
+      });
+    });
+    document.querySelectorAll('[data-screen]').forEach(function(el){
+      el.style.opacity = el.getAttribute('data-screen') === t ? '1' : '0';
+    });
+  }
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    ['mouseenter', 'focus', 'click'].forEach(function(ev){
+      b.addEventListener(ev, function(){ pick(b.getAttribute('data-pick')); });
+    });
+  });
+  document.querySelectorAll('[data-mob-pick]').forEach(function(b){
+    b.addEventListener('click', function(){ pick(b.getAttribute('data-mob-pick')); });
+  });
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    b.addEventListener('click', function(){
+      activePlan = b.getAttribute('data-plan');
+      document.querySelectorAll('[data-plan]').forEach(function(el){
+        var on = el.getAttribute('data-plan') === activePlan;
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        el.style.border = on ? '1.5px solid var(--cobalt)' : '1px solid var(--border)';
+      });
+      updatePlanSummary();
+    });
+  });
+})();
+</script>
+</body></html>
