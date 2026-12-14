@@ -170,7 +170,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 .lp-hero-note{margin:12px 0 0;font-size:14px;line-height:21px;color:var(--muted)}
 .lp-hero-phone-wrap{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
 
-/* Scaled phone slot reserves exact visual height (base 288x564; confident >=300px on large desktop, >=248px on mobile) */
+/* Scaled phone slot reserves exact visual height (consistent across Hero and Features on mobile) */
 .lp-phone-slot{
   --ps:1.08;
   width:calc(288px * var(--ps));
@@ -183,6 +183,15 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   height:564px;
   transform:scale(var(--ps));
   transform-origin:top left;
+}
+.lp-phone-slot-tools{
+  --ps:1;
+  width:calc(288px * var(--ps));
+  height:calc(576px * var(--ps));
+}
+.lp-phone-scale-tools{
+  width:288px;
+  height:576px;
 }
 
 /* Waterfront baseline flush on hero bottom */
@@ -241,32 +250,32 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-wf{margin-top:-82px}
 }
 
-/* Mobile hero: confident ~245px phone with full "You're all caught up" visible above the fold on 390x844 */
+/* Mobile hero & consistent phone scale */
 @media (max-width: 899px){
-  .lp-first-screen{min-height:100svh}
+  .lp-first-screen{min-height:0;justify-content:flex-start}
   .lp-header{height:56px}
-  .lp-hero{align-items:flex-start}
+  .lp-hero{flex:none;align-items:flex-start}
   .lp-hero-inner{
     flex-direction:column;
-    align-items:stretch;
+    align-items:center;
     justify-content:flex-start;
-    gap:18px;
-    padding:8px 24px 20px;
+    gap:24px;
+    padding:12px 24px 0;
   }
-  .lp-hero-copy{flex:none}
-  .lp-hero-h1{max-width:none;font-size:clamp(38px, 10vw, 48px);line-height:1.0;letter-spacing:-0.6px}
-  .lp-hero-lead{margin-top:10px;font-size:15.5px;line-height:23px}
-  .lp-hero-cta{margin-top:16px;gap:12px}
+  .lp-hero-copy{flex:none;width:100%;max-width:520px}
+  .lp-hero-h1{max-width:none;font-size:clamp(38px, 9.5vw, 48px);line-height:1.02;letter-spacing:-0.6px}
+  .lp-hero-lead{margin-top:12px;font-size:15.5px;line-height:24px}
+  .lp-hero-cta{margin-top:18px;gap:12px}
   .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
-  .lp-hero-note{margin-top:8px;font-size:13px;line-height:19px}
-  .lp-phone-slot{--ps:.85}
-  .lp-tools{gap:36px !important}
+  .lp-hero-note{margin-top:10px;font-size:13px;line-height:19px}
+  .lp-phone-slot,.lp-phone-slot-tools{--ps:.85}
+  .lp-wf{margin-top:clamp(-36px, -5vw, -16px)}
   .lp-tools-phone{order:2;flex-direction:column;align-items:center;gap:16px}
   .lp-mob-tabs{display:flex !important}
 }
 @media (max-width: 375px){
   .lp-hero-h1{font-size:36px}
-  .lp-phone-slot{--ps:.80}
+  .lp-phone-slot,.lp-phone-slot-tools{--ps:.80}
 }
 @media (max-width: 640px){
   .lp-links{display:none !important}
@@ -419,7 +428,8 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 }
 @media (max-width: 899px){
   .lp-price{display:block}
-  .lp-price-inner{padding:var(--sp) 24px 20px}
+  .lp-price-inner{padding:48px 24px 0;position:relative;z-index:2}
+  .lp-price-art{position:relative;z-index:1;margin-top:clamp(-72px, -9vw, -32px)}
   .lp-price-card{padding:28px 22px}
 }
 
@@ -463,7 +473,8 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 }
 @media (max-width: 899px){
   .lp-close{display:block}
-  .lp-close-inner{padding:var(--sp-half) 24px 12px}
+  .lp-close-inner{padding:28px 24px 0;position:relative;z-index:2}
+  .lp-close-art{position:relative;z-index:1;margin-top:clamp(-28px, -3.5vw, -10px)}
 }
 
 /* Deliberate beach-to-footer transition: fine cobalt-ink shore hairline into dark navy colophon */
@@ -707,6 +718,17 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 }
 .lp-copy-btn:hover{border-color:var(--cobalt);color:var(--cobalt)}
 @media (max-width: 640px){.lp-copy-wrap{display:none}}
+@media (max-width: 899px){
+  .lp-tools{padding:44px 24px 48px;gap:28px !important}
+  .lp-tools-copy{width:100%;max-width:560px;margin:0 auto}
+  .lp-tool-btn{padding:14px 16px;gap:14px}
+  .lp-calc-wrap{padding:0 24px 48px}
+  .lp-calc-inner{padding-top:40px}
+  .lp-steps-band{padding:48px 0}
+  .lp-steps-grid{margin-top:28px;row-gap:14px}
+  .lp-steps-footnote{margin-top:24px}
+  .lp-faq{padding:48px 24px 28px}
+}
 </style></head><body>
 <main class="lp-root" data-lang="pt" data-fixed-lang="pt" data-base="../" style="position: relative; z-index: 0; width: 100%; background: var(--paper); font-family: Inter, system-ui, sans-serif; color: var(--ink); overflow-x: clip">
 
@@ -767,14 +789,14 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 
 <div class="lp-wf" aria-hidden="true">
 <picture>
-<source media="(max-width: 640px)" srcset="../assets/waterfront_mobile_780w.webp 780w, ../assets/waterfront_mobile_1280w.webp 1280w" sizes="100vw">
+<source media="(max-width: 899px)" srcset="../assets/waterfront_mobile_780w.webp 780w, ../assets/waterfront_mobile_1280w.webp 1280w" sizes="100vw">
 <img src="../assets/waterfront_2880w.webp" srcset="../assets/waterfront_780w.webp 780w, ../assets/waterfront_1440w.webp 1440w, ../assets/waterfront_2880w.webp 2880w, ../assets/waterfront_3840w.webp 3840w" sizes="100vw" width="2880" height="702" fetchpriority="high" decoding="async" alt="">
 </picture>
 </div>
 </div>
 
 <section class="lp-tools">
-<div class="lp-tools-phone"><div class="lp-mob-tabs" role="tablist" aria-label="Preview Socialess screens"><button type="button" class="lp-mob-tab" aria-pressed="true" data-mob-pick="feed" data-i18n="tabFilters" style="background: #1F3FBF; color: #FBF6EA">Filters</button><button type="button" class="lp-mob-tab" aria-pressed="false" data-mob-pick="free" data-i18n="tabFree" style="background: transparent; color: #5C5850">Free time</button><button type="button" class="lp-mob-tab" aria-pressed="false" data-mob-pick="ins" data-i18n="tabInsights" style="background: transparent; color: #5C5850">Insights</button></div><div role="img" aria-label="Socialess app screen for the row you pick: the feed filters, the free time lock, or Insights" style="position: relative; flex: none; width: 288px; height: 576px"><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 96px; width: 3px; height: 20px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 134px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 180px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; right: -2.5px; top: 148px; width: 3px; height: 58px; border-radius: 1.5px; background: #2E3242"></span><div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 46px; background: var(--paper); overflow: hidden; box-shadow: 0 0 0 1px #3A3F51, var(--shadow-elevated)">
+<div class="lp-tools-phone"><div class="lp-mob-tabs" role="tablist" aria-label="Preview Socialess screens"><button type="button" class="lp-mob-tab" aria-pressed="true" data-mob-pick="feed" data-i18n="tabFilters" style="background: #1F3FBF; color: #FBF6EA">Filters</button><button type="button" class="lp-mob-tab" aria-pressed="false" data-mob-pick="free" data-i18n="tabFree" style="background: transparent; color: #5C5850">Free time</button><button type="button" class="lp-mob-tab" aria-pressed="false" data-mob-pick="ins" data-i18n="tabInsights" style="background: transparent; color: #5C5850">Insights</button></div><div class="lp-phone-slot lp-phone-slot-tools"><div class="lp-phone-scale lp-phone-scale-tools"><div role="img" aria-label="Socialess app screen for the row you pick: the feed filters, the free time lock, or Insights" style="position: relative; flex: none; width: 288px; height: 576px"><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 96px; width: 3px; height: 20px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 134px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; left: -2.5px; top: 180px; width: 3px; height: 38px; border-radius: 1.5px; background: #2E3242"></span><span aria-hidden="true" style="position: absolute; right: -2.5px; top: 148px; width: 3px; height: 58px; border-radius: 1.5px; background: #2E3242"></span><div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 7px solid var(--ink); border-radius: 46px; background: var(--paper); overflow: hidden; box-shadow: 0 0 0 1px #3A3F51, var(--shadow-elevated)">
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; transition: opacity .35s ease" data-screen="free"><img src="../assets/quiet_lagoon.webp" width="720" height="896" loading="lazy" decoding="async" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 270px; object-fit: cover; object-position: center bottom">
 <div style="position: absolute; left: 20px; right: 20px; top: 52px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 10px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="ftEyebrow">FREE TIME</span><span data-i18n="sample" style="padding: 2px 7px; border: 1px solid var(--cobalt); border-radius: 20px; font-size: 9px; color: var(--cobalt)">Sample</span></div>
 <div style="position: absolute; left: 20px; right: 20px; top: 162px; text-align: center"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 42px">1h 43m</div><div style="margin-top: 4px; font-size: 14px; color: var(--muted)" data-i18n="untilTime">until 23:00</div><div style="margin-top: 22px; font-size: 13px; color: var(--muted)"><span style="text-decoration: underline; text-decoration-color: rgba(26,29,43,.28); text-underline-offset: 3px" data-i18n="emUnlock">Emergency unlock</span></div></div></div>
@@ -788,7 +810,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <div style="margin-top: 14px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="howCalc">HOW WE CALCULATE THIS</div>
 <div style="margin-top: 6px; font-size: 11px; line-height: 16px; color: var(--muted)" data-i18n="howCalcBody">Averages, not measurements. A hidden ad counts as a short glance.</div></div></div>
 <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 1; transition: opacity .35s ease" data-screen="feed"><div style="position: absolute; left: 20px; right: 20px; top: 48px; z-index: 2"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; font-weight: 500" data-i18n="setTitle">Settings</span></div><div style="margin-top: 20px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="setFilters">FILTERS</div><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border)"><div style="flex: 1"><div style="font-size: 12.5px; line-height: 17px; font-weight: 500" data-i18n="fReels">Hide Reels</div><div style="font-size: 10.5px; line-height: 15px; color: var(--muted)" data-i18n="fReelsSub">The Reels tab stays out of the way.</div></div><span style="flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: 12px; background: var(--cobalt); display: flex; justify-content: flex-end; align-items: center; padding: 2px"><span style="width: 16px; height: 16px; border-radius: 8px; background: var(--paper)"></span></span></div><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border)"><div style="flex: 1"><div style="font-size: 12.5px; line-height: 17px; font-weight: 500" data-i18n="fStories">Hide Stories</div><div style="font-size: 10.5px; line-height: 15px; color: var(--muted)" data-i18n="fStoriesSub">The stories tray stays hidden.</div></div><span style="flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: 12px; background: var(--cobalt); display: flex; justify-content: flex-end; align-items: center; padding: 2px"><span style="width: 16px; height: 16px; border-radius: 8px; background: var(--paper)"></span></span></div><div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border)"><div style="flex: 1"><div style="font-size: 12.5px; line-height: 17px; font-weight: 500" data-i18n="fSug">Hide suggested posts</div><div style="font-size: 10.5px; line-height: 15px; color: var(--muted)" data-i18n="fSugSub">Suggested and sponsored posts stay out.</div></div><span style="flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: 12px; background: var(--cobalt); display: flex; justify-content: flex-end; align-items: center; padding: 2px"><span style="width: 16px; height: 16px; border-radius: 8px; background: var(--paper)"></span></span></div><div style="margin-top: 18px; font-size: 9px; letter-spacing: 1.2px; font-weight: 500; color: var(--muted)" data-i18n="setAbout">ABOUT</div><div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 12.5px"><span style="font-weight: 500" data-i18n="filtersUpd">Filters updated</span><span data-i18n="filtersDate" style="color: var(--muted)">1 Dec 2026</span></div><p style="margin: 10px 0 0; font-size: 11px; line-height: 16px; color: var(--muted)" data-i18n="setNote">Turn any of them off and that part of Instagram comes back, right away.</p></div><img src="../assets/settings_town.webp" width="640" height="384" loading="lazy" decoding="async" alt="" style="position: absolute; left: 0; bottom: 10px; width: 100%; height: auto; pointer-events: none"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 38px; z-index: 5; pointer-events: none"><span style="position: absolute; left: 50%; top: 8px; width: 82px; height: 23px; margin-left: -41px; border-radius: 12px; background: #08090C"></span><span style="position: absolute; left: 50%; top: 16px; margin-left: -102px; display: flex; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span><span style="width: 14px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span></span><span style="position: absolute; right: 4px; width: 88px; top: 14px; display: flex; justify-content: center; align-items: center; gap: 4px; line-height: 0"><svg width="16" height="10" viewBox="0 0 16 10"><g fill="#1A1D2B"><rect x="0" y="6.6" width="2.8" height="3.4" rx=".8"/><rect x="4.4" y="4.6" width="2.8" height="5.4" rx=".8"/><rect x="8.8" y="2.4" width="2.8" height="7.6" rx=".8"/><rect x="13.2" y="0" width="2.8" height="10" rx=".8"/></g></svg><svg width="14" height="10" viewBox="0 0 14 10"><g fill="#1A1D2B"><path d="M7 10 4.8 7.7a3.1 3.1 0 0 1 4.4 0z"/><path d="M7 4.6c1.3 0 2.5.5 3.4 1.3l1.1-1.1A6.3 6.3 0 0 0 7 3a6.3 6.3 0 0 0-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3z"/><path d="M7 1.6c2.1 0 4.1.8 5.6 2.2L13.7 2.7A9.4 9.4 0 0 0 7 0 9.4 9.4 0 0 0 .3 2.7l1.1 1.1C2.9 2.4 4.9 1.6 7 1.6z"/></g></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20.5" height="10" rx="3" fill="none" stroke="#1A1D2B" stroke-opacity=".4"/><rect x="2.2" y="2.2" width="15" height="6.6" rx="1.6" fill="#1A1D2B"/><path d="M22.3 3.7v3.6a1.9 1.9 0 0 0 0-3.6z" fill="#1A1D2B" fill-opacity=".45"/></svg></span></div><span aria-hidden="true" style="position: absolute; left: 50%; bottom: 7px; width: 96px; height: 4px; margin-left: -48px; border-radius: 2px; background: var(--ink); opacity: .85; z-index: 5"></span></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 38px; z-index: 5; pointer-events: none"><span style="position: absolute; left: 50%; top: 8px; width: 82px; height: 23px; margin-left: -41px; border-radius: 12px; background: #08090C"></span><span style="position: absolute; left: 50%; top: 16px; margin-left: -102px; display: flex; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span><span style="width: 14px; height: 7px; border-radius: 1.5px; background: var(--ink)"></span></span><span style="position: absolute; right: 4px; width: 88px; top: 14px; display: flex; justify-content: center; align-items: center; gap: 4px; line-height: 0"><svg width="16" height="10" viewBox="0 0 16 10"><g fill="#1A1D2B"><rect x="0" y="6.6" width="2.8" height="3.4" rx=".8"/><rect x="4.4" y="4.6" width="2.8" height="5.4" rx=".8"/><rect x="8.8" y="2.4" width="2.8" height="7.6" rx=".8"/><rect x="13.2" y="0" width="2.8" height="10" rx=".8"/></g></svg><svg width="14" height="10" viewBox="0 0 14 10"><g fill="#1A1D2B"><path d="M7 10 4.8 7.7a3.1 3.1 0 0 1 4.4 0z"/><path d="M7 4.6c1.3 0 2.5.5 3.4 1.3l1.1-1.1A6.3 6.3 0 0 0 7 3a6.3 6.3 0 0 0-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3z"/><path d="M7 1.6c2.1 0 4.1.8 5.6 2.2L13.7 2.7A9.4 9.4 0 0 0 7 0 9.4 9.4 0 0 0 .3 2.7l1.1 1.1C2.9 2.4 4.9 1.6 7 1.6z"/></g></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20.5" height="10" rx="3" fill="none" stroke="#1A1D2B" stroke-opacity=".4"/><rect x="2.2" y="2.2" width="15" height="6.6" rx="1.6" fill="#1A1D2B"/><path d="M22.3 3.7v3.6a1.9 1.9 0 0 0 0-3.6z" fill="#1A1D2B" fill-opacity=".45"/></svg></span></div><span aria-hidden="true" style="position: absolute; left: 50%; bottom: 7px; width: 96px; height: 4px; margin-left: -48px; border-radius: 2px; background: var(--ink); opacity: .85; z-index: 5"></span></div></div></div></div></div>
 <div class="lp-tools-copy">
 <h2 class="lp-h2 lp-tools-h2" data-i18n="toolsH2">Instagram changed. Your friends didn’t.</h2>
 <p class="lp-body" style="max-width: 560px; margin-top: 14px" data-i18n="toolsLead">Reels, suggested posts and ads now sit between you and the people you follow. Socialess takes them out, and helps you keep Instagram to the hours you choose.</p>
@@ -859,7 +881,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 </div>
 <div class="lp-price-art" aria-hidden="true">
 <picture>
-<source media="(max-width: 720px)" srcset="../assets/lagoon_mobile_780w.webp 780w, ../assets/lagoon_mobile_1280w.webp 1280w" sizes="100vw">
+<source media="(max-width: 899px)" srcset="../assets/lagoon_mobile_780w.webp 780w, ../assets/lagoon_mobile_1280w.webp 1280w" sizes="100vw">
 <img src="../assets/lagoon_2880w.webp" srcset="../assets/lagoon_780w.webp 780w, ../assets/lagoon_1440w.webp 1440w, ../assets/lagoon_2880w.webp 2880w, ../assets/lagoon_3840w.webp 3840w" sizes="100vw" width="2880" height="1376" loading="lazy" decoding="async" alt="">
 </picture>
 </div>
@@ -894,7 +916,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 </div>
 <div class="lp-close-art" aria-hidden="true">
 <picture>
-<source media="(max-width: 720px)" srcset="../assets/lighthouse_mobile_780w.webp 780w, ../assets/lighthouse_mobile_1280w.webp 1280w" sizes="100vw">
+<source media="(max-width: 899px)" srcset="../assets/lighthouse_mobile_780w.webp 780w, ../assets/lighthouse_mobile_1280w.webp 1280w" sizes="100vw">
 <img src="../assets/lighthouse_2880w.webp" srcset="../assets/lighthouse_780w.webp 780w, ../assets/lighthouse_1440w.webp 1440w, ../assets/lighthouse_2880w.webp 2880w, ../assets/lighthouse_3840w.webp 3840w" sizes="100vw" width="2880" height="1286" loading="lazy" decoding="async" alt="">
 </picture>
 </div>
