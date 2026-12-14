@@ -1,11 +1,22 @@
 {
-  "version": 3,
+  "version": 7,
   "schema": 1,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-13",
-  "notes": "Attribute and structure selectors only; Instagram class names are not stable. Phrases are matched exactly on short labels and as substrings of a post header. /reels is blocked while hideReels is on. /explore is blocked while hideSuggested is on, because Explore is Instagram's suggested-content tab, but hashtag (/explore/tags), location (/explore/locations), and search (/explore/search) pages stay open, and links to them are not hidden. /stories is blocked while hideStories is on. The live copy is https://socialess-app.github.io/rules.json, published from the socialess-app.github.io repository. The app also bundles this file and ignores a downloaded copy with a lower version.",
+  "updatedAt": "2026-12-14",
+  "notes": "Attribute and structure selectors only; Instagram class names are not stable. Phrases are matched case-insensitively on short labels and as substrings of a post header. Posts whose header shows an exact Follow / Seguir CTA (not Following / Seguindo) are treated as suggested. While hideReels is on, /reels and /reel/<id> are blocked (prefix match keeps them distinct), the Reels tab/entry selectors are hidden, and in-feed reel posts matched by article:has(a[href*=\"/reel/\"]) (and the same for [role=article]) are hidden — tune those selectors here. /explore (the suggested grid) is blocked while hideSuggested is on, but the bottom-nav Explore control is retargeted in the page script to /explore/search/ so search stays reachable; the app counter bar also exposes a Search control that opens /explore/search/. Hashtag (/explore/tags) and location (/explore/locations) pages stay open. /stories is blocked while hideStories is on. alwaysHide removes Instagram chrome such as the Use the app open-in-app bar (selectors always apply; exact short phrases mark a fixed/sticky host). Sponsored labels include Paid partnership / Parceria paga collab ads, not only Sponsored / Patrocinado. The live copy is https://socialess-app.github.io/rules.json, published from the socialess-app.github.io repository. The app also bundles this file and ignores a downloaded copy with a lower version.",
   "homeUrl": "https://www.instagram.com/",
   "scanDebounceMs": 160,
+  "alwaysHide": {
+    "selectors": [],
+    "phrases": [
+      "Use the app",
+      "Open Instagram",
+      "Get the app",
+      "Usar o aplicativo",
+      "Abrir o Instagram",
+      "Baixar o app"
+    ]
+  },
   "timeSaved": {
     "sponsoredPostSeconds": 8,
     "suggestedPostSeconds": 6,
@@ -23,10 +34,13 @@
       "selectors": [
         "a[href=\"/reels/\"]",
         "a[href^=\"/reels/\"]",
+        "a[href^=\"/reel/\"]",
         "[aria-label=\"Reels\"]",
-        "svg[aria-label=\"Reels\"]"
+        "svg[aria-label=\"Reels\"]",
+        "article:has(a[href*=\"/reel/\"])",
+        "[role=\"article\"]:has(a[href*=\"/reel/\"])"
       ],
-      "blockedPathPrefixes": ["/reels"]
+      "blockedPathPrefixes": ["/reels", "/reel"]
     },
     "hideStories": {
       "selectors": [
@@ -41,7 +55,6 @@
     },
     "hideSuggested": {
       "selectors": [
-        "a[href=\"/explore/\"]",
         "a[href^=\"/explore/people/\"]"
       ],
       "blockedPathPrefixes": ["/explore"],
@@ -51,12 +64,23 @@
         "Patrocinado",
         "Patrocinada",
         "Conteúdo patrocinado",
+        "Paid partnership",
+        "Parceria paga",
         "Publicidad",
-        "Contenido patrocinado"
+        "Contenido patrocinado",
+        "Partnered with",
+        "Parceria com"
+      ],
+      "followPhrases": [
+        "Follow",
+        "Seguir",
+        "Follow back",
+        "Seguir de volta"
       ],
       "phrases": [
         "Suggested for you",
         "Suggested posts",
+        "Suggested Posts",
         "Sponsored",
         "Sugestões para você",
         "Sugestão para você",
@@ -64,11 +88,15 @@
         "Patrocinado",
         "Patrocinada",
         "Conteúdo patrocinado",
+        "Paid partnership",
+        "Parceria paga",
         "Sugerencia para ti",
         "Sugerencias para ti",
         "Publicaciones sugeridas",
         "Publicidad",
-        "Contenido patrocinado"
+        "Contenido patrocinado",
+        "Partnered with",
+        "Parceria com"
       ]
     }
   }
