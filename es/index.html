@@ -225,28 +225,26 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   height:auto;
 }
 
-/* Responsive desktop height adaptation: uncropped waterfront + equal spacing around phone */
-@media (min-width: 900px){
-  .lp-first-screen{height:100svh;min-height:680px}
-  .lp-wf img{max-height:31svh;object-fit:contain;object-position:center bottom}
-}
+/* Responsive desktop height adaptation: full-width waterfront + balanced spacing around phone */
 @media (min-width: 900px) and (max-height: 1120px){
-  .lp-phone-slot{--ps:.86}
+  .lp-phone-slot{--ps:.84}
   .lp-header{height:72px}
-  .lp-hero-inner{padding:16px 24px}
+  .lp-hero-inner{padding:24px 24px 12px}
+  .lp-wf{margin-top:-52px}
 }
 @media (min-width: 900px) and (max-height: 940px){
-  .lp-phone-slot{--ps:.79}
+  .lp-phone-slot{--ps:.78}
   .lp-header{height:68px}
-  .lp-hero-inner{padding:14px 24px}
+  .lp-hero-inner{padding:22px 24px 10px}
   .lp-hero-h1{font-size:clamp(52px, 4.9vw, 72px);max-width:15.5ch}
   .lp-hero-cta{margin-top:26px}
+  .lp-wf{margin-top:-48px}
 }
 @media (min-width: 900px) and (max-height: 800px){
   .lp-phone-slot{--ps:.70}
   .lp-header{height:62px}
   .lp-hero{align-items:center;padding-top:0}
-  .lp-hero-inner{padding:12px 24px}
+  .lp-hero-inner{padding:18px 24px 8px}
   .lp-hero-copy{padding-top:0}
   .lp-hero-h1{font-size:58px;max-width:15.5ch}
   .lp-hero-lead{margin-top:14px;font-size:16.5px;line-height:25px;max-width:480px}
@@ -254,12 +252,13 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-btn-primary{height:48px;padding:0 24px;font-size:16px}
   .lp-btn-secondary{height:48px;padding:0 18px;font-size:15px}
   .lp-hero-note{margin-top:10px;font-size:13.5px}
+  .lp-wf{margin-top:-54px}
 }
 @media (min-width: 900px) and (max-height: 735px){
   .lp-phone-slot{--ps:.64}
   .lp-header{height:58px}
   .lp-hero{align-items:center;padding-top:0}
-  .lp-hero-inner{padding:10px 24px}
+  .lp-hero-inner{padding:14px 24px 6px}
   .lp-hero-copy{padding-top:0}
   .lp-hero-h1{font-size:54px;max-width:15.5ch}
   .lp-hero-lead{margin-top:12px;font-size:16px;line-height:24px;max-width:450px}
@@ -267,6 +266,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
   .lp-btn-secondary{height:46px;padding:0 16px;font-size:14.5px}
   .lp-hero-note{margin-top:9px;font-size:13.5px;max-width:360px}
+  .lp-wf{margin-top:-60px}
 }
 
 /* Mobile hero & consistent phone scale */
