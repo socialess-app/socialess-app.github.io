@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socialess for Chrome · A quieter Instagram, free</title>
+<meta name="description" content="Install the free Socialess Chrome extension to hide Instagram Reels, Stories, ads, and suggested posts—with local Insights and Free Time schedules. Also available for iPhone and Android.">
+<meta name="theme-color" content="#FBF6EA">
+<link rel="canonical" href="https://www.socialess.app/chrome/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.socialess.app/chrome/">
+<meta property="og:title" content="Socialess for Chrome · A quieter Instagram, free">
+<meta property="og:description" content="Hide Reels, Stories, ads, and suggested posts on desktop Chrome for free—no account, no tracking. Bring the same calm to iPhone &amp; Android.">
+<meta property="og:image" content="https://www.socialess.app/assets/og-socialess.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+<style>
+.pin-card{margin:32px 0 0;padding:26px 28px}
+.pin-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}
+.pin-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14.5px;color:var(--ink)}
+.pin-steps li{display:flex;align-items:center;gap:9px}
+.pin-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--cobalt);color:var(--paper);font-size:11.5px;font-weight:600;flex:none}
+.pin-svg{display:block;width:100%;height:auto;border-radius:12px}
+.svg-pin-bg{fill:#F3ECDC;animation:pinBg 4.4s ease-in-out infinite}
+.svg-pin-glyph{fill:#5C5850;animation:pinGlyph 4.4s ease-in-out infinite}
+.svg-pin-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:pinRipple 4.4s ease-out infinite}
+.svg-pinned-slot{transform-box:fill-box;transform-origin:center;animation:pinnedSlot 4.4s ease-in-out infinite}
+.svg-pin-arc,.svg-pin-label{animation:pinCallout 4.4s ease-in-out infinite}
+@keyframes pinBg{0%,30%{fill:#F3ECDC}36%,86%{fill:#1F3FBF}94%,100%{fill:#F3ECDC}}
+@keyframes pinGlyph{0%,30%{fill:#5C5850}36%,86%{fill:#FBF6EA}94%,100%{fill:#5C5850}}
+@keyframes pinRipple{0%,30%{opacity:0;transform:scale(.75)}34%{opacity:.75;transform:scale(.95)}50%{opacity:0;transform:scale(1.65)}100%{opacity:0;transform:scale(1.65)}}
+@keyframes pinnedSlot{0%,34%{opacity:.14;transform:scale(.84)}44%,86%{opacity:1;transform:scale(1)}94%,100%{opacity:.14;transform:scale(.84)}}
+@keyframes pinCallout{0%,38%{opacity:0}48%,84%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .svg-pin-bg,.svg-pin-glyph,.svg-pin-ripple,.svg-pinned-slot,.svg-pin-arc,.svg-pin-label{animation:none}
+  .svg-pin-bg{fill:#1F3FBF}.svg-pin-glyph{fill:#FBF6EA}.svg-pinned-slot,.svg-pin-arc,.svg-pin-label{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="pg-header">
+  <a class="pg-brand" href="../">
+    <img src="../assets/app_icon.png" alt="">
+    <span>Socialess</span>
+  </a>
+  <nav class="pg-nav">
+    <div class="pg-nav-links">
+      <a href="../#how" data-i18n="navHow">How it works</a>
+      <a href="../#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="../updates/" data-i18n="navUpdates">Filter status</a>
+    </div>
+    <div class="pg-lang-pills" role="group" aria-label="Language">
+      <button type="button" class="pg-lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <a class="pg-hdr-cta" href="../get/?src=site_chrome_hdr" data-i18n="ctaMobile">Get mobile app</a>
+  </nav>
+</header>
+
+<main class="pg-main pg-main-wide">
+  <p class="pg-eyebrow" data-i18n="eyebrow">Chrome Extension · Free forever</p>
+  <h1 class="pg-h1" data-i18n="h1">A quieter Instagram on Chrome, completely free.</h1>
+  <p class="pg-lead" data-i18n="lead">Hide Reels, Stories, ads, and suggested posts in one click—keeping only the people you follow and your DMs. No Socialess account, no tracking, everything stays in your browser.</p>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px">
+    <a id="btn-chrome-store" class="pg-btn-primary" href="#chrome-review" data-i18n="addChrome">Add to Chrome — It’s free</a>
+    <a class="pg-btn-secondary" href="../get/?src=site_chrome_hero" data-i18n="getPhone">Get for iPhone &amp; Android (7 days free)</a>
+  </div>
+
+  <div id="chrome-soon" hidden class="pg-card pg-card-band" style="margin-top:20px;padding:18px 20px">
+    <strong data-i18n="soonTitle">Chrome Web Store review in progress</strong>
+    <p style="margin:6px 0 0;font-size:15px;line-height:23px;color:var(--muted)">
+      <span data-i18n="soonBody">The Chrome Web Store listing is currently finalizing review. Email</span>
+      <a href="mailto:hello@socialess.app?subject=Chrome%20extension%20release">hello@socialess.app</a>
+      <span data-i18n="soonTail">and we’ll send you the direct Chrome Web Store link the moment it goes live.</span>
+    </p>
+  </div>
+
+  <section class="pg-card pin-card" aria-label="How to pin Socialess to your Chrome toolbar">
+    <div class="pin-head">
+      <div>
+        <p class="pg-eyebrow" style="margin-bottom:8px" data-i18n="pinEyebrow">Pin to toolbar · 2 clicks</p>
+        <h2 style="margin:0 0 6px;padding:0;border:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1" data-i18n="pinTitle">Keep Socialess on your Chrome bar.</h2>
+        <p style="margin:0;max-width:44ch;font-size:15px;line-height:23px;color:var(--muted)" data-i18n="pinSub">After installing, pin the Socialess icon so filter switches, your daily counter, and Free Time focus blocks stay one click away.</p>
+      </div>
+      <ol class="pin-steps">
+        <li><span class="pin-badge">1</span><span data-i18n="pinStep1">Click the Extensions puzzle icon</span></li>
+        <li><span class="pin-badge">2</span><span data-i18n="pinStep2">Click the Pin next to Socialess</span></li>
+      </ol>
+    </div>
+
+    <div role="img" aria-label="Illustration of Chrome's top bar showing how to click the Extensions puzzle icon and pin Socialess to the toolbar">
+      <svg viewBox="0 0 620 248" width="620" height="248" class="pin-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="extShadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1A1D2B" flood-opacity="0.10" />
+          </filter>
+        </defs>
+        <rect x="8" y="8" width="604" height="232" rx="16" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1.25" />
+        <path d="M9 24a15 15 0 0 1 15-15h572a15 15 0 0 1 15 15v22H9V24z" fill="#F3ECDC" />
+        <circle cx="28" cy="27" r="4.5" fill="#E4D9C4" />
+        <circle cx="43" cy="27" r="4.5" fill="#E4D9C4" />
+        <circle cx="58" cy="27" r="4.5" fill="#E4D9C4" />
+        <path d="M78 46V24a8 8 0 0 1 8-8h134a8 8 0 0 1 8 8v22H78z" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1" />
+        <rect x="79" y="44" width="148" height="4" fill="#FFFDF6" />
+        <circle cx="96" cy="31" r="4" fill="#1F3FBF" opacity="0.22" />
+        <text x="108" y="34.5" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1A1D2B">Instagram</text>
+        <text x="246" y="34.5" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#8C867B" data-i18n="svgTab">New Tab</text>
+
+        <rect x="9" y="46" width="602" height="46" fill="#FFFDF6" />
+        <line x1="9" y1="92" x2="611" y2="92" stroke="#E4D9C4" stroke-width="1" />
+        <path d="M29 69h-9m0 0l4-4m-4 4l4 4" fill="none" stroke="#8C867B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M46 69h9m0 0l-4-4m4 4l-4 4" fill="none" stroke="#C9BFA9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M73 66a5 5 0 1 0 1.4 4.5" fill="none" stroke="#8C867B" stroke-width="1.5" stroke-linecap="round" />
+
+        <rect x="92" y="55" width="352" height="28" rx="14" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+        <rect x="106" y="65" width="7" height="6" rx="1.5" fill="none" stroke="#8C867B" stroke-width="1.2" />
+        <path d="M107.7 65v-1.7a1.8 1.8 0 0 1 3.6 0V65" fill="none" stroke="#8C867B" stroke-width="1.2" />
+        <text x="122" y="73" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5C5850">instagram.com</text>
+
+        <g class="svg-pinned-slot">
+          <rect x="462" y="56" width="26" height="26" rx="7" fill="#FBF6EA" stroke="#1F3FBF" stroke-width="1.4" />
+          <text x="475" y="74.5" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="18" fill="#1F3FBF">S</text>
+        </g>
+
+        <g>
+          <rect x="498" y="55" width="28" height="28" rx="14" fill="#EEF2FD" stroke="#1F3FBF" stroke-width="1.35" />
+          <path d="M510 62.5a1.8 1.8 0 1 1 3.6 0v1.1h2.7a1.2 1.2 0 0 1 1.2 1.2v2.7h1.1a1.8 1.8 0 1 1 0 3.6h-1.1v2.7a1.2 1.2 0 0 1-1.2 1.2h-2.5v-1a1.9 1.9 0 0 0-3.8 0v1h-2.5a1.2 1.2 0 0 1-1.2-1.2v-2.5h1a1.9 1.9 0 0 0 0-3.8h-1v-2.7a1.2 1.2 0 0 1 1.2-1.2h2.5v-1.1z" fill="#1F3FBF" />
+        </g>
+        <circle cx="526" cy="54" r="9" fill="#1F3FBF" />
+        <text x="526" y="57.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FBF6EA">1</text>
+
+        <line x1="538" y1="60" x2="538" y2="78" stroke="#E4D9C4" stroke-width="1" />
+        <circle cx="557" cy="69" r="10.5" fill="#EFE7D5" stroke="#E4D9C4" stroke-width="1" />
+        <circle cx="557" cy="66.5" r="3.2" fill="#8C867B" />
+        <path d="M551.5 75.5a5.8 5.8 0 0 1 11 0" fill="#8C867B" />
+        <circle cx="585" cy="63" r="1.4" fill="#5C5850" />
+        <circle cx="585" cy="69" r="1.4" fill="#5C5850" />
+        <circle cx="585" cy="75" r="1.4" fill="#5C5850" />
+
+        <g opacity="0.58">
+          <rect x="28" y="108" width="234" height="114" rx="12" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1" />
+          <rect x="29" y="109" width="232" height="18" rx="11" fill="#1A1D2B" />
+          <text x="40" y="121" font-family="Inter, system-ui, sans-serif" font-size="8.5" fill="#FBF6EA" opacity="0.85" data-i18n="svgBar">Time today 2m 14s · Posts 4</text>
+          <circle cx="48" cy="144" r="9" fill="#EFE3CC" />
+          <rect x="64" y="138" width="68" height="6" rx="3" fill="#1A1D2B" opacity="0.22" />
+          <rect x="64" y="148" width="42" height="5" rx="2.5" fill="#5C5850" opacity="0.18" />
+          <rect x="40" y="162" width="210" height="48" rx="8" fill="#F3ECDC" />
+        </g>
+
+        <g class="svg-pin-label">
+          <rect x="415" y="16" width="120" height="22" rx="11" fill="#1F3FBF" />
+          <text x="475" y="30.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#FBF6EA" data-i18n="svgPinned">Pinned right here</text>
+          <path d="M475 38v13m0 0l-3.5-3.5m3.5 3.5l3.5-3.5" fill="none" stroke="#1F3FBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g filter="url(#extShadow)">
+          <rect x="336" y="96" width="256" height="128" rx="14" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1.2" />
+          <text x="354" y="119" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1A1D2B" data-i18n="svgExt">Extensions</text>
+          <text x="354" y="134" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5C5850" data-i18n="svgAccess">Active on instagram.com</text>
+          <line x1="337" y1="144" x2="591" y2="144" stroke="#E4D9C4" stroke-width="1" />
+
+          <rect x="344" y="150" width="240" height="38" rx="10" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+          <rect x="354" y="158" width="22" height="22" rx="6" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+          <text x="365" y="174" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="15" fill="#1F3FBF">S</text>
+          <text x="386" y="173" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#1A1D2B">Socialess</text>
+
+          <circle cx="536" cy="169" r="14" fill="none" stroke="#1F3FBF" stroke-width="1.6" class="svg-pin-ripple" />
+          <g>
+            <circle cx="536" cy="169" r="12" class="svg-pin-bg" />
+            <path d="M533.5 163.5h5l-.6 4.2 2.1 2.1v1.2h-3.4v4.2l-.6.8-.6-.8V171h-3.4v-1.2l2.1-2.1-.6-4.2z" class="svg-pin-glyph" />
+          </g>
+          <circle cx="556" cy="154" r="9" fill="#1F3FBF" />
+          <text x="556" y="157.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FBF6EA">2</text>
+
+          <circle cx="570" cy="164" r="1.2" fill="#8C867B" />
+          <circle cx="570" cy="169" r="1.2" fill="#8C867B" />
+          <circle cx="570" cy="174" r="1.2" fill="#8C867B" />
+
+          <rect x="354" y="198" width="18" height="14" rx="4" fill="#EFE7D5" />
+          <rect x="382" y="202" width="84" height="6" rx="3" fill="#E4D9C4" />
+          <circle cx="536" cy="205" r="4" fill="#E4D9C4" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="pg-grid-2" style="margin-top:36px">
+    <section class="pg-card" style="margin:0">
+      <p class="pg-eyebrow" style="margin-bottom:8px" data-i18n="freeTag">Free · Desktop Chrome</p>
+      <h2 style="margin:0;padding:0;border:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px" data-i18n="freeTitle">Socialess for Chrome</h2>
+      <p style="margin:8px 0 16px;font-size:15px;line-height:23px;color:var(--muted)" data-i18n="freeDesc">Try the quiet feed on your laptop in ten seconds—no sign-up, no credit card.</p>
+      <ul style="margin:0;padding-left:20px;color:var(--muted);font-size:15px;line-height:26px">
+        <li data-i18n="f1">Hides Reels, Stories, ads, and suggested posts before they flash</li>
+        <li data-i18n="f2">Keeps Search, DMs, likes, comments, and posting intact</li>
+        <li data-i18n="f3">Slim ink counter bar (Time today &amp; Posts seen)</li>
+        <li data-i18n="f4">Local-only Insights and browser Free Time focus schedules</li>
+        <li data-i18n="f5">Automatic filter updates when Instagram changes its layout</li>
+      </ul>
+    </section>
+
+    <section class="pg-card" style="margin:0;border-color:var(--cobalt)">
+      <p class="pg-eyebrow" style="margin-bottom:8px" data-i18n="paidTag">7 days free · iPhone &amp; Android</p>
+      <h2 style="margin:0;padding:0;border:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px" data-i18n="paidTitle">Socialess Mobile App</h2>
+      <p style="margin:8px 0 16px;font-size:15px;line-height:23px;color:var(--muted)" data-i18n="paidDesc">Most doomscrolling happens on your phone. Take the same calm feed everywhere.</p>
+      <ul style="margin:0;padding-left:20px;color:var(--muted);font-size:15px;line-height:26px">
+        <li data-i18n="m1">Everything in Chrome—built natively for your phone’s feed</li>
+        <li data-i18n="m2">Free Time schedules that pause the official Instagram app</li>
+        <li data-i18n="m3">30-second Emergency unlock to break autopilot opens</li>
+        <li data-i18n="m4">Optional Sunday summary notification, 100% on-device</li>
+        <li data-i18n="m5">7-day free trial, then $49/year or $5.99/month (R$49/ano in Brazil)</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="pg-card pg-card-band" style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:20px;flex:1 1 360px">
+      <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;background:var(--paper);border:1px solid var(--border);border-radius:14px">
+        <img src="../assets/qr_get.png" width="104" height="104" alt="QR code to get Socialess on your phone" style="display:block;width:104px;height:104px;image-rendering:pixelated">
+        <span style="font-size:11.5px;font-weight:500;color:var(--ink)" data-i18n="qrLabel">Scan with your phone</span>
+      </div>
+      <div>
+        <p class="pg-eyebrow" style="margin-bottom:6px" data-i18n="qrEyebrow">Desktop + Mobile</p>
+        <h2 style="margin:0 0 6px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:28px;line-height:1.12;color:var(--ink)" data-i18n="qrTitle">Most scrolling happens on your phone.</h2>
+        <p style="margin:0;font-size:15px;line-height:23px;color:var(--muted)" data-i18n="qrBody">Start free on Chrome right now, then scan to start your 7-day free trial on iPhone or Android.</p>
+      </div>
+    </div>
+    <a class="pg-btn-primary" href="../get/?src=site_chrome_qr" data-i18n="qrCta">Download mobile app</a>
+  </section>
+</main>
+
+<footer class="pg-footer">
+  <div class="pg-footer-inner">
+    <div><span style="color:var(--paper);font-weight:500">Socialess</span> · socialess.app · © 2026</div>
+    <div class="pg-footer-links">
+      <a href="../" data-i18n="home">Home</a>
+      <a href="../get/?src=site_chrome_foot" data-i18n="mobile">iPhone &amp; Android</a>
+      <a href="../terms/" data-i18n="terms">Terms</a>
+      <a href="../privacy/" data-i18n="privacy">Privacy</a>
+      <a href="../updates/" data-i18n="navUpdates">Filter status</a>
+      <a href="../press/" data-i18n="press">Press</a>
+      <a href="mailto:hello@socialess.app">hello@socialess.app</a>
+    </div>
+    <p class="pg-footer-disc" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
+    <p class="pg-footer-bahia"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 24 16" style="flex:none;margin-top:3px;border-radius:2px;box-shadow:0 0 0 0.6px rgba(251,246,234,.28)"><rect width="24" height="4" y="0" fill="#F5F1E6"/><rect width="24" height="4" y="4" fill="#C43B3B"/><rect width="24" height="4" y="8" fill="#F5F1E6"/><rect width="24" height="4" y="12" fill="#C43B3B"/><rect width="10" height="8" x="0" y="0" fill="#1F3FBF"/><polygon points="5,1.4 8.2,6.6 1.8,6.6" fill="#F5F1E6"/></svg><span data-i18n="bahiaNote">Made with care in Bahia, Brazil.</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Paste your live Chrome Web Store listing URL here once approved. */
+  var CONFIG = {
+    CHROME_STORE_URL: ''
+  };
+
+  var btnChrome = document.getElementById('btn-chrome-store');
+  var soonBox = document.getElementById('chrome-soon');
+  if (btnChrome) {
+    if (CONFIG.CHROME_STORE_URL) {
+      btnChrome.href = CONFIG.CHROME_STORE_URL;
+      btnChrome.target = '_blank';
+      btnChrome.rel = 'noopener noreferrer';
+    } else {
+      btnChrome.addEventListener('click', function(e){
+        e.preventDefault();
+        if (soonBox) soonBox.hidden = false;
+      });
+    }
+  }
+
+  var T = {
+    en:{lang:'en',title:'Socialess for Chrome · A quieter Instagram, free',navHow:'How it works',navPricing:'Pricing',navUpdates:'Filter status',ctaMobile:'Get mobile app',eyebrow:'Chrome Extension · Free forever',h1:'A quieter Instagram on Chrome, completely free.',lead:'Hide Reels, Stories, ads, and suggested posts in one click—keeping only the people you follow and your DMs. No Socialess account, no tracking, everything stays in your browser.',addChrome:'Add to Chrome — It’s free',getPhone:'Get for iPhone & Android (7 days free)',soonTitle:'Chrome Web Store review in progress',soonBody:'The Chrome Web Store listing is currently finalizing review. Email',soonTail:'and we’ll send you the direct Chrome Web Store link the moment it goes live.',pinEyebrow:'Pin to toolbar · 2 clicks',pinTitle:'Keep Socialess on your Chrome bar.',pinSub:'After installing, pin the Socialess icon so filter switches, your daily counter, and Free Time focus blocks stay one click away.',pinStep1:'Click the Extensions puzzle icon',pinStep2:'Click the Pin next to Socialess',svgTab:'New Tab',svgBar:'Time today 2m 14s · Posts 4',svgPinned:'Pinned right here',svgExt:'Extensions',svgAccess:'Active on instagram.com',freeTag:'Free · Desktop Chrome',freeTitle:'Socialess for Chrome',freeDesc:'Try the quiet feed on your laptop in ten seconds—no sign-up, no credit card.',f1:'Hides Reels, Stories, ads, and suggested posts before they flash',f2:'Keeps Search, DMs, likes, comments, and posting intact',f3:'Slim ink counter bar (Time today & Posts seen)',f4:'Local-only Insights and browser Free Time focus schedules',f5:'Automatic filter updates when Instagram changes its layout',paidTag:'7 days free · iPhone & Android',paidTitle:'Socialess Mobile App',paidDesc:'Most doomscrolling happens on your phone. Take the same calm feed everywhere.',m1:'Everything in Chrome—built natively for your phone’s feed',m2:'Free Time schedules that pause the official Instagram app',m3:'30-second Emergency unlock to break autopilot opens',m4:'Optional Sunday summary notification, 100% on-device',m5:'7-day free trial, then $49/year or $5.99/month (localized by store)',qrLabel:'Scan with your phone',qrEyebrow:'Desktop + Mobile',qrTitle:'Most scrolling happens on your phone.',qrBody:'Start free on Chrome right now, then scan to start your 7-day free trial on iPhone or Android.',qrCta:'Download mobile app',home:'Home',mobile:'iPhone & Android',terms:'Terms',privacy:'Privacy',press:'Press',disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.',bahiaNote:'Made with care in Bahia, Brazil.'},
+    pt:{lang:'pt-BR',title:'Socialess para Chrome · Um Instagram mais calmo, grátis',navHow:'Como funciona',navPricing:'Preços',navUpdates:'Status dos filtros',ctaMobile:'Baixar no celular',eyebrow:'Extensão para Chrome · Grátis para sempre',h1:'Um Instagram mais calmo no Chrome, totalmente grátis.',lead:'Oculte Reels, Stories, anúncios e posts sugeridos em um clique — deixando só quem você segue e suas DMs. Sem conta no Socialess, sem rastreamento, tudo fica no seu navegador.',addChrome:'Adicionar ao Chrome — Grátis',getPhone:'Baixar para iPhone e Android (7 dias grátis)',soonTitle:'Extensão em revisão na Chrome Web Store',soonBody:'A página na Chrome Web Store está finalizando a revisão. Escreva para',soonTail:'e enviamos o link direto assim que for publicada.',pinEyebrow:'Fixe na barra · 2 cliques',pinTitle:'Deixe o Socialess na barra do Chrome.',pinSub:'Depois de instalar, fixe o ícone do Socialess para ter os filtros, o contador diário e o Tempo Livre a um clique.',pinStep1:'Clique no ícone de quebra-cabeça (Extensões)',pinStep2:'Clique no alfinete ao lado do Socialess',svgTab:'Nova guia',svgBar:'Tempo hoje 2m 14s · Posts 4',svgPinned:'Fixado aqui',svgExt:'Extensões',svgAccess:'Ativa em instagram.com',freeTag:'Grátis · Chrome no computador',freeTitle:'Socialess para Chrome',freeDesc:'Experimente o feed calmo no computador em dez segundos — sem cadastro e sem cartão.',f1:'Oculta Reels, Stories, anúncios e sugestões sem piscar na tela',f2:'Mantém Busca, DMs, curtidas, comentários e postagens funcionando',f3:'Barra discreta no topo (Tempo hoje e Posts vistos)',f4:'Resumo local e horários de Tempo Livre para bloquear o Instagram no navegador',f5:'Filtros atualizados automaticamente quando o Instagram muda o layout',paidTag:'7 dias grátis · iPhone e Android',paidTitle:'App Socialess para celular',paidDesc:'Quase toda a rolagem infinita acontece no celular. Leve a mesma calma no bolso.',m1:'Tudo o que existe no Chrome — feito para o feed do celular',m2:'Horários de Tempo Livre que pausam o app oficial do Instagram',m3:'Desbloqueio de emergência de 30s para quebrar o piloto automático',m4:'Resumo semanal opcional aos domingos, 100% no aparelho',m5:'7 dias grátis; depois R$49/ano ou R$5,99/mês',qrLabel:'Escaneie com o celular',qrEyebrow:'Computador + Celular',qrTitle:'A maior parte do tempo no Instagram acontece no celular.',qrBody:'Comece grátis no Chrome agora e escaneie para testar 7 dias grátis no iPhone ou Android.',qrCta:'Baixar app para celular',home:'Início',mobile:'iPhone e Android',terms:'Termos',privacy:'Privacidade',press:'Imprensa',disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.',bahiaNote:'Feito com muito carinho na Bahia.'},
+    es:{lang:'es',title:'Socialess para Chrome · Un Instagram más tranquilo, gratis',navHow:'Cómo funciona',navPricing:'Precios',navUpdates:'Estado de filtros',ctaMobile:'App móvil',eyebrow:'Extensión para Chrome · Gratis para siempre',h1:'Un Instagram más tranquilo en Chrome, completamente gratis.',lead:'Oculta Reels, Stories, anuncios y publicaciones sugeridas en un clic — dejando solo a las personas que sigues y tus DMs. Sin cuenta en Socialess, sin rastreo, todo se queda en tu navegador.',addChrome:'Añadir a Chrome — Es gratis',getPhone:'Obtener para iPhone y Android (7 días gratis)',soonTitle:'Revisión en Chrome Web Store en curso',soonBody:'La ficha de Chrome Web Store está finalizando la revisión. Escribe a',soonTail:'y te enviaremos el enlace directo en cuanto se publique.',pinEyebrow:'Fija en la barra · 2 clics',pinTitle:'Deja Socialess en tu barra de Chrome.',pinSub:'Después de instalar, fija el icono de Socialess para tener filtros, contador diario y bloques de Tiempo Libre a un clic.',pinStep1:'Haz clic en el icono de rompecabezas (Extensiones)',pinStep2:'Haz clic en el pin junto a Socialess',svgTab:'Nueva pestaña',svgBar:'Tiempo hoy 2m 14s · Posts 4',svgPinned:'Fijado aquí',svgExt:'Extensiones',svgAccess:'Activa en instagram.com',freeTag:'Gratis · Chrome de escritorio',freeTitle:'Socialess para Chrome',freeDesc:'Prueba el feed tranquilo en tu computadora en diez segundos — sin registro ni tarjeta.',f1:'Oculta Reels, Stories, anuncios y sugerencias antes de mostrarse',f2:'Mantiene Búsqueda, DMs, me gusta, comentarios y publicaciones',f3:'Barra discreta superior (Tiempo hoy y Posts vistos)',f4:'Resumen local y horarios de Tiempo Libre en el navegador',f5:'Filtros actualizados automáticamente si Instagram cambia su diseño',paidTag:'7 días gratis · iPhone y Android',paidTitle:'App móvil Socialess',paidDesc:'La mayor parte del scroll infinito ocurre en el teléfono. Lleva la misma calma contigo.',m1:'Todo lo de Chrome — diseñado para el feed de tu teléfono',m2:'Horarios de Tiempo Libre que pausan la app oficial de Instagram',m3:'Desbloqueo de emergencia de 30 s para frenar el piloto automático',m4:'Resumen semanal opcional los domingos, 100% en tu dispositivo',m5:'7 días gratis, luego US$49/año o US$5.99/mes (precio local en tienda)',qrLabel:'Escanea con tu teléfono',qrEyebrow:'Escritorio + Móvil',qrTitle:'La mayor parte del scroll ocurre en tu teléfono.',qrBody:'Empieza gratis en Chrome hoy y escanea para probar 7 días gratis en iPhone o Android.',qrCta:'Descargar app móvil',home:'Inicio',mobile:'iPhone y Android',terms:'Términos',privacy:'Privacidad',press:'Prensa',disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.',bahiaNote:'Hecho con mucho cariño en Bahía, Brasil.'}
+  };
+  function detect(){
+    try{var q=new URLSearchParams(location.search).get('lang');if(q&&T[q.toLowerCase()])return q.toLowerCase();}catch(e){}
+    try{var s=localStorage.getItem('socialess_lang');if(s&&T[s])return s;}catch(e){}
+    var n=(navigator.language||'').toLowerCase();
+    if(n.indexOf('pt')===0)return 'pt';
+    if(n.indexOf('es')===0)return 'es';
+    return 'en';
+  }
+  function apply(code,save){
+    var d=T[code]||T.en;
+    document.documentElement.lang=d.lang;
+    document.title=d.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===code?'true':'false');});
+    if(save){try{localStorage.setItem('socialess_lang',code);}catch(e){}}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-set-lang'),true);});});
+  apply(detect(),false);
+})();
+</script>
+</body>
+</html>

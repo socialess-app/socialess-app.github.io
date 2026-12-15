@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.socialess.app/assets/og-socialess.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Socialess","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","url":"https://www.socialess.app/","description":"Bring back the calm Instagram of friends' photos and DMs: only the people you follow, no Reels, no ads, no suggested posts, and a feed you can finish.","offers":[{"@type":"Offer","name":"Yearly","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly","price":"5.99","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Socialess made by Instagram?","acceptedAnswer":{"@type":"Answer","text":"No. Socialess is an independent app. It opens Instagram's own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn't affiliated with Instagram or Meta."}},{"@type":"Question","name":"Is my Instagram login safe?","acceptedAnswer":{"@type":"Answer","text":"You sign in on Instagram's own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your feed."}},{"@type":"Question","name":"Will Instagram block or flag my account?","acceptedAnswer":{"@type":"Answer","text":"Socialess loads Instagram's official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no scraping."}},{"@type":"Question","name":"Do my DMs, comments and posting still work?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can message friends, like, comment, search profiles and post just like on Instagram's mobile site—without Reels, ads or suggested posts pulling you away."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Socialess","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, Chrome","url":"https://www.socialess.app/","description":"Bring back the calm Instagram of friends' photos and DMs: only the people you follow, no Reels, no ads, no suggested posts, and a feed you can finish.","offers":[{"@type":"Offer","name":"Yearly","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Monthly","price":"5.99","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Socialess made by Instagram?","acceptedAnswer":{"@type":"Answer","text":"No. Socialess is an independent app. It opens Instagram's own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn't affiliated with Instagram or Meta."}},{"@type":"Question","name":"Is my Instagram login safe?","acceptedAnswer":{"@type":"Answer","text":"You sign in on Instagram's own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your feed."}},{"@type":"Question","name":"Will Instagram block or flag my account?","acceptedAnswer":{"@type":"Answer","text":"Socialess loads Instagram's official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no scraping."}},{"@type":"Question","name":"Do my DMs, comments and posting still work?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can message friends, like, comment, search profiles and post just like on Instagram's mobile site—without Reels, ads or suggested posts pulling you away."}}]}]}
 </script>
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
@@ -157,6 +157,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  gap:8px;
   height:52px;
   padding:0 26px;
   border-radius:var(--radius-inner);
@@ -167,6 +168,23 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   text-decoration:none;
 }
 .lp-btn-primary:hover{color:var(--paper);opacity:.94}
+.lp-btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-sizing:border-box;
+  height:52px;
+  padding:0 20px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-inner);
+  background:var(--paper-card);
+  color:var(--ink);
+  font-size:15.5px;
+  font-weight:500;
+  text-decoration:none;
+}
+.lp-btn-secondary:hover{border-color:var(--cobalt);color:var(--cobalt)}
 .lp-hero-note{margin:12px 0 0;font-size:14px;line-height:21px;color:var(--muted)}
 .lp-hero-phone-wrap{flex:0 0 auto;display:flex;justify-content:center;align-items:center}
 
@@ -234,6 +252,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-hero-lead{margin-top:14px;font-size:16.5px;line-height:25px;max-width:480px}
   .lp-hero-cta{margin-top:20px}
   .lp-btn-primary{height:48px;padding:0 24px;font-size:16px}
+  .lp-btn-secondary{height:48px;padding:0 18px;font-size:15px}
   .lp-hero-note{margin-top:10px;font-size:13.5px}
   .lp-wf{margin-top:-78px}
 }
@@ -246,6 +265,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-hero-lead{margin-top:12px;font-size:16px;line-height:24px;max-width:450px}
   .lp-hero-cta{margin-top:16px}
   .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
+  .lp-btn-secondary{height:46px;padding:0 16px;font-size:14.5px}
   .lp-hero-note{margin-top:9px;font-size:13.5px;max-width:360px}
   .lp-wf{margin-top:-82px}
 }
@@ -267,6 +287,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-hero-lead{margin-top:12px;font-size:15.5px;line-height:24px}
   .lp-hero-cta{margin-top:18px;gap:12px}
   .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
+  .lp-btn-secondary{height:46px;padding:0 16px;font-size:14.5px}
   .lp-hero-note{margin-top:10px;font-size:13px;line-height:19px}
   .lp-phone-slot,.lp-phone-slot-tools{--ps:.85}
   .lp-wf{margin-top:clamp(-36px, -5vw, -16px)}
@@ -743,8 +764,8 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <div class="lp-hero-copy">
 <h1 class="lp-hero-h1" data-i18n="heroH1">¿Recuerdas cuando las redes eran divertidas?</h1>
 <p class="lp-hero-lead" data-i18n="heroLead">Eran las fotos y mensajes de tus amigos, y luego terminaba. Socialess trae de vuelta ese Instagram: solo las personas que sigues, sin Reels, sin anuncios y con un feed que tiene fin.</p>
-<div class="lp-hero-cta"><a href="#pricing" class="lp-btn-primary" data-i18n="cta">Probar 7 días gratis</a><span data-i18n="platforms" style="font-size: 15px; line-height: 22px; color: var(--muted)">iPhone and Android</span></div>
-<p class="lp-hero-note" data-i18n="heroNote">Then $49 a year or $5.99 a month. Cancel anytime.</p>
+<div class="lp-hero-cta"><a href="#pricing" class="lp-btn-primary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><line x1="10.5" y1="18" x2="13.5" y2="18"/></svg><span data-i18n="ctaHero">Probar en iPhone y Android</span></a><a href="../chrome/?lang=es" class="lp-btn-secondary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="ctaChrome">Gratis en Chrome</span></a></div>
+<p class="lp-hero-note" data-i18n="heroNote">Gratis para siempre en Chrome · iPhone y Android $49/año tras 7 días gratis. Cancela cuando quieras.</p>
 </div>
 
 <div class="lp-hero-phone-wrap">
@@ -877,6 +898,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <h3 class="lp-price-why-title"><span class="lp-step-key" style="margin-top: 0" aria-hidden="true"></span><span data-i18n="founderTitle">Why Socialess is paid—and independent</span></h3>
 <p class="lp-price-why-body"><span data-i18n="founderBody">Free apps live on keeping you scrolling. Socialess is funded solely by subscribers—zero ads, zero tracking, and ongoing filter updates whenever Instagram changes.</span> <span class="lp-price-why-sig" data-i18n="founderSig">— Diego, Bahia</span></p>
 </div>
+<p style="margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13.5px; line-height: 20px; color: var(--muted)"><span data-i18n="priceChromePrompt">¿Prefieres probar en computadora primero?</span> <a href="../chrome/?lang=es" data-i18n="priceChromeLink" style="font-weight: 500; text-decoration: none">Socialess para Chrome es gratis →</a></p>
 </div>
 </div>
 <div class="lp-price-art" aria-hidden="true">
@@ -925,7 +947,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <footer class="lp-footer">
 <div style="max-width: 1140px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 21px">
 <div><span style="color: var(--paper); font-weight: 500">Socialess</span> · socialess.app · © 2026</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><a id="lp-guide-link" href="../es/guias/instagram-sin-reels/" data-i18n="guidesLink" style="color: #C8C3B6">Guide</a><a href="../updates/?lang=es" data-i18n="updatesLink" style="color: #C8C3B6">Filter status</a><a href="../press/" data-i18n="pressLink" style="color: #C8C3B6">Press</a><a href="../terms/?lang=es" data-i18n="terms" style="color: #C8C3B6">Terms</a><a href="../privacy/?lang=es" data-i18n="privacy" style="color: #C8C3B6">Privacy</a><a href="mailto:hello@socialess.app" style="color: #C8C3B6">hello@socialess.app</a><div class="lp-lang-wrap lp-lang-wrap-up"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><a href="../chrome/?lang=es" data-i18n="chromeLink" style="color: #C8C3B6">Chrome</a><a id="lp-guide-link" href="../es/guias/instagram-sin-reels/" data-i18n="guidesLink" style="color: #C8C3B6">Guide</a><a href="../updates/?lang=es" data-i18n="updatesLink" style="color: #C8C3B6">Filter status</a><a href="../press/" data-i18n="pressLink" style="color: #C8C3B6">Press</a><a href="../terms/?lang=es" data-i18n="terms" style="color: #C8C3B6">Terms</a><a href="../privacy/?lang=es" data-i18n="privacy" style="color: #C8C3B6">Privacy</a><a href="mailto:hello@socialess.app" style="color: #C8C3B6">hello@socialess.app</a><div class="lp-lang-wrap lp-lang-wrap-up"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div></div>
 <p style="flex: 1 1 100%; margin: 8px 0 0; font-size: 13px; line-height: 20px; color: #A9A396" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
 <p style="flex: 1 1 100%; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(251,246,234,.10); display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 20px; color: #DDD7C8"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 24 16" style="flex: none; margin-top: 3px; border-radius: 2px; box-shadow: 0 0 0 0.6px rgba(251,246,234,.28)"><rect width="24" height="4" y="0" fill="#F5F1E6"/><rect width="24" height="4" y="4" fill="#C43B3B"/><rect width="24" height="4" y="8" fill="#F5F1E6"/><rect width="24" height="4" y="12" fill="#C43B3B"/><rect width="10" height="8" x="0" y="0" fill="#1F3FBF"/><polygon points="5,1.4 8.2,6.6 1.8,6.6" fill="#F5F1E6"/></svg><span data-i18n="bahiaNote">Made with care in Bahia, Brazil.</span></p>
 </div>
@@ -938,11 +960,11 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "en",
       "pageTitle": "Socialess · Remember when social media was fun?",
       "navHow": "How it works", "navPricing": "Pricing", "navFaq": "FAQ",
-      "cta": "Try 7 days free", "ctaShort": "7 days free",
+      "cta": "Try 7 days free", "ctaShort": "7 days free", "ctaHero": "Try on iPhone & Android", "ctaChrome": "Free on Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Want to try on desktop first?", "priceChromeLink": "Socialess for Chrome is free →",
       "heroH1": "Remember when social media was fun?",
       "heroLead": "It was your friends’ photos and DMs, and then it ended. Socialess brings that Instagram back: only the people you follow, no Reels, no ads, and a feed you can\u00a0finish.",
       "platforms": "iPhone and Android",
-      "heroNote": "Then {yr} a year or {mo} a month. Cancel\u00a0anytime.",
+      "heroNote": "Free forever on Chrome · iPhone & Android {yr}/year after 7 days free. Cancel\u00a0anytime.",
       "timeToday": "Time today", "postsSeen": "Posts seen",
       "post1Cap": "Back in the old town for the weekend.",
       "sugLabel": "Suggested for you", "follow": "Follow",
@@ -1030,11 +1052,11 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "pt-BR",
       "pageTitle": "Socialess · Lembra quando redes sociais eram legais?",
       "navHow": "Como funciona", "navPricing": "Preços", "navFaq": "Dúvidas",
-      "cta": "Testar 7 dias grátis", "ctaShort": "7 dias grátis",
+      "cta": "Testar 7 dias grátis", "ctaShort": "7 dias grátis", "ctaHero": "Testar no iPhone e Android", "ctaChrome": "Grátis no Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Prefere testar no computador primeiro?", "priceChromeLink": "Socialess para Chrome é grátis →",
       "heroH1": "Lembra quando redes sociais eram legais?",
       "heroLead": "Eram só as fotos e mensagens dos seus amigos — e aí acabava. O Socialess traz esse Instagram de volta: só quem você segue, sem Reels, sem anúncios e com um feed que tem\u00a0fim.",
       "platforms": "iPhone e Android",
-      "heroNote": "Depois, {yr} por ano ou {mo} por mês. Cancele quando\u00a0quiser.",
+      "heroNote": "Grátis para sempre no Chrome · iPhone e Android {yr}/ano após 7 dias grátis. Cancele quando\u00a0quiser.",
       "timeToday": "Tempo hoje", "postsSeen": "Posts vistos",
       "post1Cap": "De volta ao centro histórico no fim de semana.",
       "sugLabel": "Sugerido para você", "follow": "Seguir",
@@ -1122,11 +1144,11 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "es",
       "pageTitle": "Socialess · ¿Recuerdas cuando las redes eran divertidas?",
       "navHow": "Cómo funciona", "navPricing": "Precios", "navFaq": "Preguntas",
-      "cta": "Probar 7 días gratis", "ctaShort": "7 días gratis",
+      "cta": "Probar 7 días gratis", "ctaShort": "7 días gratis", "ctaHero": "Probar en iPhone y Android", "ctaChrome": "Gratis en Chrome", "chromeLink": "Chrome", "priceChromePrompt": "¿Prefieres probar en computadora primero?", "priceChromeLink": "Socialess para Chrome es gratis →",
       "heroH1": "¿Recuerdas cuando las redes eran divertidas?",
       "heroLead": "Eran las fotos y mensajes de tus amigos, y luego terminaba. Socialess trae de vuelta ese Instagram: solo las personas que sigues, sin Reels, sin anuncios y con un feed que tiene\u00a0fin.",
       "platforms": "iPhone y Android",
-      "heroNote": "Luego {yr} al año o {mo} al mes. Cancela cuando\u00a0quieras.",
+      "heroNote": "Gratis para siempre en Chrome · iPhone y Android {yr}/año tras 7 días gratis. Cancela cuando\u00a0quieras.",
       "timeToday": "Tiempo hoy", "postsSeen": "Posts vistos",
       "post1Cap": "De vuelta al casco antiguo este fin de semana.",
       "sugLabel": "Sugerencia para ti", "follow": "Seguir",
