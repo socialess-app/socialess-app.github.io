@@ -118,7 +118,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   max-width:1140px;
   width:100%;
   margin:0 auto;
-  padding:20px 24px 12px;
+  padding:28px 24px 28px;
   box-sizing:border-box;
   display:flex;
   align-items:center;
@@ -190,7 +190,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 
 /* Scaled phone slot reserves exact visual height (consistent across Hero and Features on mobile) */
 .lp-phone-slot{
-  --ps:1.08;
+  --ps:1.02;
   width:calc(288px * var(--ps));
   height:calc(564px * var(--ps));
   position:relative;
@@ -227,47 +227,48 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   height:auto;
 }
 
-/* Responsive desktop height adaptation: confident phone + clear space under header + 2-line headline + uncropped waterfront */
+/* Responsive desktop height adaptation: balanced phone spacing between navbar and waterfront */
 @media (min-width: 900px) and (max-height: 1120px){
-  .lp-phone-slot{--ps:1.00}
+  .lp-phone-slot{--ps:.92}
   .lp-header{height:72px}
-  .lp-hero-inner{padding:14px 24px 0}
-  .lp-wf{margin-top:-44px}
+  .lp-hero-inner{padding:26px 24px 26px}
+  .lp-wf{margin-top:-18px}
 }
 @media (min-width: 900px) and (max-height: 940px){
-  .lp-phone-slot{--ps:.91}
-  .lp-header{height:70px}
-  .lp-hero-inner{padding:14px 24px 0}
+  .lp-phone-slot{--ps:.84}
+  .lp-header{height:68px}
+  .lp-hero-inner{padding:24px 24px 24px}
   .lp-hero-h1{font-size:clamp(52px, 4.9vw, 72px);max-width:15.5ch}
   .lp-hero-cta{margin-top:26px}
-  .lp-wf{margin-top:-56px}
+  .lp-wf{margin-top:-22px}
 }
 @media (min-width: 900px) and (max-height: 800px){
-  .lp-phone-slot{--ps:.76}
+  .lp-phone-slot{--ps:.72}
   .lp-header{height:62px}
-  .lp-hero{align-items:flex-start;padding-top:16px}
-  .lp-hero-inner{padding:0 24px}
-  .lp-hero-copy{padding-top:16px}
+  .lp-hero{align-items:center;padding-top:0}
+  .lp-hero-inner{padding:20px 24px 20px}
+  .lp-hero-copy{padding-top:0}
   .lp-hero-h1{font-size:58px;max-width:15.5ch}
   .lp-hero-lead{margin-top:14px;font-size:16.5px;line-height:25px;max-width:480px}
   .lp-hero-cta{margin-top:20px}
   .lp-btn-primary{height:48px;padding:0 24px;font-size:16px}
   .lp-btn-secondary{height:48px;padding:0 18px;font-size:15px}
   .lp-hero-note{margin-top:10px;font-size:13.5px}
-  .lp-wf{margin-top:-78px}
+  .lp-wf{margin-top:-36px}
 }
 @media (min-width: 900px) and (max-height: 735px){
-  .lp-phone-slot{--ps:.72}
+  .lp-phone-slot{--ps:.67}
   .lp-header{height:58px}
-  .lp-hero{align-items:flex-start;padding-top:12px}
-  .lp-hero-copy{padding-top:10px}
+  .lp-hero{align-items:center;padding-top:0}
+  .lp-hero-inner{padding:16px 24px 16px}
+  .lp-hero-copy{padding-top:0}
   .lp-hero-h1{font-size:54px;max-width:15.5ch}
   .lp-hero-lead{margin-top:12px;font-size:16px;line-height:24px;max-width:450px}
   .lp-hero-cta{margin-top:16px}
   .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
   .lp-btn-secondary{height:46px;padding:0 16px;font-size:14.5px}
   .lp-hero-note{margin-top:9px;font-size:13.5px;max-width:360px}
-  .lp-wf{margin-top:-82px}
+  .lp-wf{margin-top:-44px}
 }
 
 /* Mobile hero & consistent phone scale */
