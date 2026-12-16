@@ -1654,7 +1654,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   setLang(detectLang(), false);
 
   /* Unified mobile waitlist (Android + iPhone) — paste your Google Apps Script Web App URL in WAITLIST_ENDPOINT */
-  var WAITLIST_ENDPOINT = '';
+  var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxZp8ZM_dGVRkrNmtDjkpAPmcKRXrFbxUwkxjs7-bYvnQLbjnOuHE2S7w6n5ijV8fa4/exec';
   var ua = navigator.userAgent || '';
   var selectedPlatform = /Android/i.test(ua) ? 'Android' : 'iPhone';
   var urlSrc = '';
@@ -1690,7 +1690,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
         bodyData.append('platform', selectedPlatform);
         bodyData.append('lang', activeLang);
         bodyData.append('src', urlSrc || 'home');
-        fetch(WAITLIST_ENDPOINT, { method: 'POST', body: bodyData })
+        fetch(WAITLIST_ENDPOINT, { method: 'POST', mode: 'no-cors', body: bodyData })
           .then(function(res){
             if (res.type !== 'opaque' && !res.ok) throw new Error('status ' + res.status);
             wlStatus.textContent = d.wlSaved;
