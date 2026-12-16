@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Socialess · Installed on Chrome</title>
+<meta name="description" content="Thanks for installing Socialess for Chrome. Pin it to your toolbar and join the early-access waitlist for iPhone and Android.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FBF6EA">
+<link rel="canonical" href="https://www.socialess.app/welcome/">
+<link rel="icon" type="image/png" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+<style>
+.wl-cue-wrap{
+  display:flex;
+  justify-content:flex-end;
+  padding:12px 20px 0;
+}
+.wl-cue-wrap[hidden]{display:none}
+.wl-cue{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 12px 8px 14px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:12.5px;
+  line-height:1.25;
+  box-shadow:0 8px 22px rgba(26,29,43,.16);
+  animation:cueFloat 2.4s ease-in-out infinite;
+}
+.wl-cue-dot{width:7px;height:7px;border-radius:50%;background:#6B8CFF;flex:none}
+.wl-cue-close{border:0;background:transparent;color:rgba(251,246,234,.72);font-size:17px;line-height:1;padding:0 2px;cursor:pointer}
+.wl-cue-close:hover{color:var(--paper)}
+@keyframes cueFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (max-width: 760px){.wl-cue-wrap{display:none}}
+
+.wl-hero{text-align:center;max-width:640px;margin:0 auto}
+.wl-pill{display:inline-block;padding:4px 12px;border-radius:999px;background:#E8EEFC;color:var(--cobalt);font-size:11.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px}
+.wl-sub{margin:12px auto 0;max-width:54ch;font-size:16.5px;line-height:25px;color:var(--muted);text-wrap:balance}
+.wl-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+
+.wl-card{
+  max-width:520px;
+  margin:36px auto 0;
+  padding:34px 36px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--paper-card);
+  box-shadow:0 4px 18px rgba(26,29,43,.06), 0 20px 48px rgba(26,29,43,.08);
+  text-align:center;
+  box-sizing:border-box;
+}
+.wl-card h2{
+  margin:0;
+  padding:0;
+  border:0;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-weight:400;
+  font-size:clamp(32px, 3.6vw, 42px);
+  line-height:1.06;
+  letter-spacing:-.4px;
+  color:var(--ink);
+}
+.wl-devices{display:inline-flex;align-items:center;gap:2px;margin-top:20px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--paper-band)}
+.wl-dev{height:30px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:color .15s,background .15s,box-shadow .15s}
+.wl-dev:hover{color:var(--ink)}
+.wl-dev[aria-pressed="true"]{background:var(--paper-card);color:var(--cobalt);box-shadow:0 1px 4px rgba(26,29,43,.08)}
+.wl-form{display:flex;align-items:center;gap:8px;margin-top:14px;padding:5px 5px 5px 18px;border:1.5px solid var(--border);border-radius:999px;background:var(--paper);transition:border-color .15s,background .15s;box-sizing:border-box}
+.wl-form:focus-within{border-color:var(--cobalt);background:var(--paper-card)}
+.wl-input{flex:1 1 auto;min-width:0;height:42px;padding:0;border:0;background:transparent;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px}
+.wl-input:focus{outline:none}
+.wl-input::placeholder{color:#8C867B}
+.wl-submit{flex:0 0 auto;height:42px;padding:0 22px;border:0;border-radius:999px;background:var(--cobalt);color:var(--paper);font-family:Inter,system-ui,sans-serif;font-size:14.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.wl-submit:hover{opacity:.94}
+.wl-submit:disabled{opacity:.65;cursor:default}
+.wl-status{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--paper-band);font-size:13.5px;line-height:20px;color:var(--ink);text-align:left}
+.wl-status[hidden]{display:none}
+@media (max-width: 480px){
+  .wl-card{padding:26px 20px}
+  .wl-form{flex-direction:column;align-items:stretch;padding:0;border:0;background:transparent;gap:10px;border-radius:0}
+  .wl-form:focus-within{background:transparent}
+  .wl-input{height:46px;padding:0 16px;border:1.5px solid var(--border);border-radius:999px;background:var(--paper)}
+  .wl-input:focus{border-color:var(--cobalt);background:var(--paper-card)}
+  .wl-submit{width:100%;height:46px}
+}
+
+.pin-card{max-width:720px;margin:32px auto 0;padding:24px 26px 26px}
+.pin-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-bottom:18px}
+.pin-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px;color:var(--ink)}
+.pin-steps li{display:flex;align-items:center;gap:8px}
+.pin-badge{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:999px;background:var(--cobalt);color:var(--paper);font-size:11px;font-weight:600;flex:none}
+.pin-svg{display:block;width:100%;height:auto;border-radius:12px}
+.svg-pin-bg{fill:#F3ECDC;animation:pinBg 4.4s ease-in-out infinite}
+.svg-pin-glyph{fill:#5C5850;animation:pinGlyph 4.4s ease-in-out infinite}
+.svg-pin-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:pinRipple 4.4s ease-out infinite}
+.svg-pinned-slot{transform-box:fill-box;transform-origin:center;animation:pinnedSlot 4.4s ease-in-out infinite}
+.svg-pin-label{animation:pinCallout 4.4s ease-in-out infinite}
+@keyframes pinBg{0%,30%{fill:#F3ECDC}36%,86%{fill:#1F3FBF}94%,100%{fill:#F3ECDC}}
+@keyframes pinGlyph{0%,30%{fill:#5C5850}36%,86%{fill:#FBF6EA}94%,100%{fill:#5C5850}}
+@keyframes pinRipple{0%,30%{opacity:0;transform:scale(.75)}34%{opacity:.75;transform:scale(.95)}50%{opacity:0;transform:scale(1.65)}100%{opacity:0;transform:scale(1.65)}}
+@keyframes pinnedSlot{0%,34%{opacity:.14;transform:scale(.84)}44%,86%{opacity:1;transform:scale(1)}94%,100%{opacity:.14;transform:scale(.84)}}
+@keyframes pinCallout{0%,38%{opacity:0}48%,84%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .wl-cue,.svg-pin-bg,.svg-pin-glyph,.svg-pin-ripple,.svg-pinned-slot,.svg-pin-label{animation:none}
+  .svg-pin-bg{fill:#1F3FBF}.svg-pin-glyph{fill:#FBF6EA}.svg-pinned-slot,.svg-pin-label{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="wl-cue-wrap" id="wl-cue">
+<aside class="wl-cue" aria-label="Pin Socialess tip">
+  <span class="wl-cue-dot" aria-hidden="true"></span>
+  <span data-i18n="cueText">Click the puzzle icon up here to pin Socialess</span>
+  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex:none">
+    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <button type="button" id="wl-cue-close" class="wl-cue-close" aria-label="Dismiss tip">×</button>
+</aside>
+</div>
+
+<header class="pg-header">
+  <a class="pg-brand" href="../">
+    <img src="../assets/app_icon.png" alt="">
+    <span>Socialess</span>
+  </a>
+  <nav class="pg-nav">
+    <div class="pg-lang-pills" role="group" aria-label="Language">
+      <button type="button" class="pg-lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" class="pg-lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <a class="pg-hdr-cta" href="https://www.instagram.com/" data-i18n="openIg">Open Instagram</a>
+  </nav>
+</header>
+
+<main class="pg-main pg-main-wide">
+  <section class="wl-hero">
+    <span class="wl-pill" data-i18n="eyebrow">Installed on Chrome · Free forever</span>
+    <h1 class="pg-h1" style="margin-top:0" data-i18n="h1">Thanks for installing Socialess.</h1>
+    <p class="wl-sub" data-i18n="lead">Reels, Stories, ads, and suggested posts are now hidden automatically on Instagram—leaving only the people you follow and your DMs.</p>
+    <div class="wl-hero-actions">
+      <a class="pg-btn-primary" href="https://www.instagram.com/" data-i18n="openIgCta">Open Instagram now →</a>
+    </div>
+  </section>
+
+  <section class="wl-card" aria-label="iPhone and Android early-access waitlist">
+    <span class="wl-pill" data-i18n="wlPill">iPhone &amp; Android · Waitlist</span>
+    <h2 data-i18n="wlH2">Want Socialess on your phone too?</h2>
+    <p class="wl-sub" style="max-width:38ch;margin-top:10px" data-i18n="wlSub">Leave your email below and we’ll let you know first when our iPhone &amp; Android apps open for early access.</p>
+    <div class="wl-devices" role="group" aria-label="Phone platform">
+      <button type="button" class="wl-dev" data-wl-dev="iPhone" aria-pressed="true">iPhone</button>
+      <button type="button" class="wl-dev" data-wl-dev="Android" aria-pressed="false">Android</button>
+    </div>
+    <form id="wl-form" class="wl-form">
+      <input id="wl-email" class="wl-input" type="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email for early access">
+      <button id="wl-submit" type="submit" class="wl-submit" data-i18n="wlBtn">Join waitlist</button>
+    </form>
+    <div id="wl-status" class="wl-status" hidden></div>
+    <p style="margin:14px 0 0;font-size:13px;line-height:19px;color:var(--muted)" data-i18n="wlNote">One email when early access opens. Zero spam.</p>
+  </section>
+
+  <section class="pg-card pin-card" aria-label="How to pin Socialess to your Chrome toolbar">
+    <div class="pin-head">
+      <div>
+        <p class="pg-eyebrow" style="margin-bottom:6px" data-i18n="pinEyebrow">Quick tip · 2 clicks</p>
+        <h2 style="margin:0;padding:0;border:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:28px;line-height:1.1" data-i18n="pinTitle">Pin Socialess to your Chrome bar.</h2>
+      </div>
+      <ol class="pin-steps">
+        <li><span class="pin-badge">1</span><span data-i18n="pinStep1">Click the Extensions puzzle icon</span></li>
+        <li><span class="pin-badge">2</span><span data-i18n="pinStep2">Click the Pin next to Socialess</span></li>
+      </ol>
+    </div>
+
+    <div role="img" aria-label="Animated illustration of Chrome’s toolbar showing how to pin Socialess">
+      <svg viewBox="0 0 620 248" width="620" height="248" class="pin-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="extShadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1A1D2B" flood-opacity="0.10" />
+          </filter>
+        </defs>
+        <rect x="8" y="8" width="604" height="232" rx="16" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1.25" />
+        <path d="M9 24a15 15 0 0 1 15-15h572a15 15 0 0 1 15 15v22H9V24z" fill="#F3ECDC" />
+        <circle cx="28" cy="27" r="4.5" fill="#E4D9C4" />
+        <circle cx="43" cy="27" r="4.5" fill="#E4D9C4" />
+        <circle cx="58" cy="27" r="4.5" fill="#E4D9C4" />
+        <path d="M78 46V24a8 8 0 0 1 8-8h134a8 8 0 0 1 8 8v22H78z" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1" />
+        <rect x="79" y="44" width="148" height="4" fill="#FFFDF6" />
+        <circle cx="96" cy="31" r="4" fill="#1F3FBF" opacity="0.22" />
+        <text x="108" y="34.5" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1A1D2B">Instagram</text>
+        <text x="246" y="34.5" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#8C867B" data-i18n="svgTab">New Tab</text>
+
+        <rect x="9" y="46" width="602" height="46" fill="#FFFDF6" />
+        <line x1="9" y1="92" x2="611" y2="92" stroke="#E4D9C4" stroke-width="1" />
+        <path d="M29 69h-9m0 0l4-4m-4 4l4 4" fill="none" stroke="#8C867B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M46 69h9m0 0l-4-4m4 4l-4 4" fill="none" stroke="#C9BFA9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M73 66a5 5 0 1 0 1.4 4.5" fill="none" stroke="#8C867B" stroke-width="1.5" stroke-linecap="round" />
+
+        <rect x="92" y="55" width="352" height="28" rx="14" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+        <rect x="106" y="65" width="7" height="6" rx="1.5" fill="none" stroke="#8C867B" stroke-width="1.2" />
+        <path d="M107.7 65v-1.7a1.8 1.8 0 0 1 3.6 0V65" fill="none" stroke="#8C867B" stroke-width="1.2" />
+        <text x="122" y="73" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5C5850">instagram.com</text>
+
+        <g class="svg-pinned-slot">
+          <rect x="462" y="56" width="26" height="26" rx="7" fill="#FBF6EA" stroke="#1F3FBF" stroke-width="1.4" />
+          <text x="475" y="74.5" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="18" fill="#1F3FBF">S</text>
+        </g>
+
+        <g>
+          <rect x="498" y="55" width="28" height="28" rx="14" fill="#EEF2FD" stroke="#1F3FBF" stroke-width="1.35" />
+          <path d="M510 62.5a1.8 1.8 0 1 1 3.6 0v1.1h2.7a1.2 1.2 0 0 1 1.2 1.2v2.7h1.1a1.8 1.8 0 1 1 0 3.6h-1.1v2.7a1.2 1.2 0 0 1-1.2 1.2h-2.5v-1a1.9 1.9 0 0 0-3.8 0v1h-2.5a1.2 1.2 0 0 1-1.2-1.2v-2.5h1a1.9 1.9 0 0 0 0-3.8h-1v-2.7a1.2 1.2 0 0 1 1.2-1.2h2.5v-1.1z" fill="#1F3FBF" />
+        </g>
+        <circle cx="526" cy="54" r="9" fill="#1F3FBF" />
+        <text x="526" y="57.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FBF6EA">1</text>
+
+        <line x1="538" y1="60" x2="538" y2="78" stroke="#E4D9C4" stroke-width="1" />
+        <circle cx="557" cy="69" r="10.5" fill="#EFE7D5" stroke="#E4D9C4" stroke-width="1" />
+        <circle cx="557" cy="66.5" r="3.2" fill="#8C867B" />
+        <path d="M551.5 75.5a5.8 5.8 0 0 1 11 0" fill="#8C867B" />
+        <circle cx="585" cy="63" r="1.4" fill="#5C5850" />
+        <circle cx="585" cy="69" r="1.4" fill="#5C5850" />
+        <circle cx="585" cy="75" r="1.4" fill="#5C5850" />
+
+        <g opacity="0.58">
+          <rect x="28" y="108" width="234" height="114" rx="12" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1" />
+          <rect x="29" y="109" width="232" height="18" rx="11" fill="#1A1D2B" />
+          <text x="40" y="121" font-family="Inter, system-ui, sans-serif" font-size="8.5" fill="#FBF6EA" opacity="0.85" data-i18n="svgBar">Time today 2m 14s · Posts 4</text>
+          <circle cx="48" cy="144" r="9" fill="#EFE3CC" />
+          <rect x="64" y="138" width="68" height="6" rx="3" fill="#1A1D2B" opacity="0.22" />
+          <rect x="64" y="148" width="42" height="5" rx="2.5" fill="#5C5850" opacity="0.18" />
+          <rect x="40" y="162" width="210" height="48" rx="8" fill="#F3ECDC" />
+        </g>
+
+        <g class="svg-pin-label">
+          <rect x="415" y="16" width="120" height="22" rx="11" fill="#1F3FBF" />
+          <text x="475" y="30.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#FBF6EA" data-i18n="svgPinned">Pinned right here</text>
+          <path d="M475 38v13m0 0l-3.5-3.5m3.5 3.5l3.5-3.5" fill="none" stroke="#1F3FBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g filter="url(#extShadow)">
+          <rect x="336" y="96" width="256" height="128" rx="14" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1.2" />
+          <text x="354" y="119" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1A1D2B" data-i18n="svgExt">Extensions</text>
+          <text x="354" y="134" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5C5850" data-i18n="svgAccess">Active on instagram.com</text>
+          <line x1="337" y1="144" x2="591" y2="144" stroke="#E4D9C4" stroke-width="1" />
+
+          <rect x="344" y="150" width="240" height="38" rx="10" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+          <rect x="354" y="158" width="22" height="22" rx="6" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+          <text x="365" y="174" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="15" fill="#1F3FBF">S</text>
+          <text x="386" y="173" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#1A1D2B">Socialess</text>
+
+          <circle cx="536" cy="169" r="14" fill="none" stroke="#1F3FBF" stroke-width="1.6" class="svg-pin-ripple" />
+          <g>
+            <circle cx="536" cy="169" r="12" class="svg-pin-bg" />
+            <path d="M533.5 163.5h5l-.6 4.2 2.1 2.1v1.2h-3.4v4.2l-.6.8-.6-.8V171h-3.4v-1.2l2.1-2.1-.6-4.2z" class="svg-pin-glyph" />
+          </g>
+          <circle cx="556" cy="154" r="9" fill="#1F3FBF" />
+          <text x="556" y="157.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FBF6EA">2</text>
+
+          <circle cx="570" cy="164" r="1.2" fill="#8C867B" />
+          <circle cx="570" cy="169" r="1.2" fill="#8C867B" />
+          <circle cx="570" cy="174" r="1.2" fill="#8C867B" />
+
+          <rect x="354" y="198" width="18" height="14" rx="4" fill="#EFE7D5" />
+          <rect x="382" y="202" width="84" height="6" rx="3" fill="#E4D9C4" />
+          <circle cx="536" cy="205" r="4" fill="#E4D9C4" />
+        </g>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="pg-footer">
+  <div class="pg-footer-inner">
+    <div><span style="color:var(--paper);font-weight:500">Socialess</span> · socialess.app · © 2026</div>
+    <div class="pg-footer-links">
+      <a href="../" data-i18n="home">Home</a>
+      <a href="../terms/" data-i18n="terms">Terms</a>
+      <a href="../privacy/" data-i18n="privacy">Privacy</a>
+      <a href="../updates/" data-i18n="updates">Filter status</a>
+      <a href="mailto:hello@socialess.app">hello@socialess.app</a>
+    </div>
+    <p class="pg-footer-disc" data-i18n="disclaimer">Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.</p>
+    <p class="pg-footer-bahia"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 24 16" style="flex:none;margin-top:3px;border-radius:2px;box-shadow:0 0 0 0.6px rgba(251,246,234,.28)"><rect width="24" height="4" y="0" fill="#F5F1E6"/><rect width="24" height="4" y="4" fill="#C43B3B"/><rect width="24" height="4" y="8" fill="#F5F1E6"/><rect width="24" height="4" y="12" fill="#C43B3B"/><rect width="10" height="8" x="0" y="0" fill="#1F3FBF"/><polygon points="5,1.4 8.2,6.6 1.8,6.6" fill="#F5F1E6"/></svg><span data-i18n="bahiaNote">Made with love in Bahia.</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Paste your Google Apps Script Web App URL here once deployed */
+  var WAITLIST_ENDPOINT = '';
+
+  var T = {
+    en:{
+      lang:'en',title:'Welcome to Socialess · Installed on Chrome',
+      cueText:'Click the puzzle icon up here to pin Socialess',
+      openIg:'Open Instagram',openIgCta:'Open Instagram now →',
+      eyebrow:'Installed on Chrome · Free forever',
+      h1:'Thanks for installing Socialess.',
+      lead:'Reels, Stories, ads, and suggested posts are now hidden automatically on Instagram—leaving only the people you follow and your DMs.',
+      wlPill:'iPhone & Android · Waitlist',
+      wlH2:'Want Socialess on your phone too?',
+      wlSub:'Leave your email below and we’ll let you know first when our iPhone & Android apps open for early access.',
+      wlPlaceholder:'you@email.com',wlAria:'Your email for early access',
+      wlBtn:'Join waitlist',wlSending:'Saving your spot…',
+      wlSaved:'You’re on the early-access waitlist! We’ll email you first as soon as mobile opens.',
+      wlMailto:'Almost there! Send the pre-filled email to hello@socialess.app to lock in your spot ({email}).',
+      wlError:'Could not submit automatically — email hello@socialess.app directly to lock in your spot.',
+      wlNote:'One email when early access opens. Zero spam.',
+      pinEyebrow:'Quick tip · 2 clicks',pinTitle:'Pin Socialess to your Chrome bar.',
+      pinStep1:'Click the Extensions puzzle icon',pinStep2:'Click the Pin next to Socialess',
+      svgTab:'New Tab',svgBar:'Time today 2m 14s · Posts 4',svgPinned:'Pinned right here',svgExt:'Extensions',svgAccess:'Active on instagram.com',
+      home:'Home',terms:'Terms',privacy:'Privacy',updates:'Filter status',
+      disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.',
+      bahiaNote:'Made with love in Bahia.'
+    },
+    pt:{
+      lang:'pt-BR',title:'Bem-vindo ao Socialess · Instalado no Chrome',
+      cueText:'Clique no ícone de quebra-cabeça aqui em cima para fixar o Socialess',
+      openIg:'Abrir Instagram',openIgCta:'Abrir o Instagram agora →',
+      eyebrow:'Instalado no Chrome · Grátis para sempre',
+      h1:'Obrigado por instalar o Socialess.',
+      lead:'Reels, Stories, anúncios e posts sugeridos agora ficam ocultos automaticamente no Instagram — deixando só quem você segue e suas DMs.',
+      wlPill:'iPhone e Android · Fila de espera',
+      wlH2:'Quer o Socialess no celular também?',
+      wlSub:'Deixe seu e-mail de contato abaixo para te avisarmos primeiro quando os apps para iPhone e Android estiverem disponíveis.',
+      wlPlaceholder:'seu@email.com',wlAria:'Seu e-mail para entrar na fila de espera',
+      wlBtn:'Entrar na fila',wlSending:'Garantindo seu lugar…',
+      wlSaved:'Você está na fila de espera! Avisaremos você primeiro assim que o acesso antecipado abrir.',
+      wlMailto:'Quase lá! Envie o e-mail pré-preenchido para hello@socialess.app para confirmar sua vaga ({email}).',
+      wlError:'Não foi possível enviar automaticamente — escreva direto para hello@socialess.app para garantir sua vaga.',
+      wlNote:'Apenas um aviso quando abrir. Zero spam.',
+      pinEyebrow:'Dica rápida · 2 cliques',pinTitle:'Fixe o Socialess na barra do Chrome.',
+      pinStep1:'Clique no ícone de quebra-cabeça (Extensões)',pinStep2:'Clique no alfinete ao lado do Socialess',
+      svgTab:'Nova guia',svgBar:'Tempo hoje 2m 14s · Posts 4',svgPinned:'Fixado aqui',svgExt:'Extensões',svgAccess:'Ativa em instagram.com',
+      home:'Início',terms:'Termos',privacy:'Privacidade',updates:'Status dos filtros',
+      disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.',
+      bahiaNote:'Feito com amor na Bahia.'
+    },
+    es:{
+      lang:'es',title:'Bienvenido a Socialess · Instalado en Chrome',
+      cueText:'Haz clic en el icono de rompecabezas aquí arriba para fijar Socialess',
+      openIg:'Abrir Instagram',openIgCta:'Abrir Instagram ahora →',
+      eyebrow:'Instalado en Chrome · Gratis para siempre',
+      h1:'Gracias por instalar Socialess.',
+      lead:'Reels, Stories, anuncios y publicaciones sugeridas ahora quedan ocultos automáticamente en Instagram — dejando solo a quienes sigues y tus DMs.',
+      wlPill:'iPhone y Android · Lista de espera',
+      wlH2:'¿Quieres Socialess también en tu teléfono?',
+      wlSub:'Deja tu correo abajo para avisarte primero cuando las apps para iPhone y Android estén disponibles.',
+      wlPlaceholder:'tu@correo.com',wlAria:'Tu correo para la lista de espera',
+      wlBtn:'Unirme a la lista',wlSending:'Reservando tu lugar…',
+      wlSaved:'¡Ya estás en la lista de espera! Te avisaremos primero en cuanto se abra el acceso anticipado.',
+      wlMailto:'¡Casi listo! Envía el correo prellenado a hello@socialess.app para confirmar tu lugar ({email}).',
+      wlError:'No pudimos enviarlo automáticamente — escribe directamente a hello@socialess.app para reservar tu lugar.',
+      wlNote:'Solo un aviso al abrir. Cero spam.',
+      pinEyebrow:'Consejo rápido · 2 clics',pinTitle:'Fija Socialess en tu barra de Chrome.',
+      pinStep1:'Haz clic en el icono de rompecabezas (Extensiones)',pinStep2:'Haz clic en el pin junto a Socialess',
+      svgTab:'Nueva pestaña',svgBar:'Tiempo hoy 2m 14s · Posts 4',svgPinned:'Fijado aquí',svgExt:'Extensiones',svgAccess:'Activa en instagram.com',
+      home:'Inicio',terms:'Términos',privacy:'Privacidad',updates:'Estado de filtros',
+      disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.',
+      bahiaNote:'Hecho con amor en Bahía.'
+    }
+  };
+
+  var activeLang = 'en';
+  var selectedPlatform = /Android/i.test(navigator.userAgent || '') ? 'Android' : 'iPhone';
+  var urlSrc = '';
+  try {
+    urlSrc = (new URLSearchParams(location.search).get('src') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+  } catch (e) {}
+
+  function detect(){
+    try{var q=new URLSearchParams(location.search).get('lang');if(q&&T[q.toLowerCase()])return q.toLowerCase();}catch(e){}
+    try{var s=localStorage.getItem('socialess_lang');if(s&&T[s])return s;}catch(e){}
+    var n=(navigator.language||'').toLowerCase();
+    if(n.indexOf('pt')===0)return 'pt';
+    if(n.indexOf('es')===0)return 'es';
+    return 'en';
+  }
+  function apply(code,save){
+    activeLang = T[code] ? code : 'en';
+    var d = T[activeLang];
+    document.documentElement.lang = d.lang;
+    document.title = d.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (d[k]) el.textContent = d[k];
+    });
+    var emailEl = document.getElementById('wl-email');
+    if (emailEl) {
+      emailEl.placeholder = d.wlPlaceholder;
+      emailEl.setAttribute('aria-label', d.wlAria);
+    }
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === activeLang ? 'true' : 'false');
+    });
+    if (save) { try { localStorage.setItem('socialess_lang', activeLang); } catch (e) {} }
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-set-lang'), true); });
+  });
+  apply(detect(), false);
+
+  function setPlatform(p){
+    selectedPlatform = p === 'Android' ? 'Android' : 'iPhone';
+    document.querySelectorAll('[data-wl-dev]').forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-wl-dev') === selectedPlatform ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-wl-dev]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setPlatform(btn.getAttribute('data-wl-dev')); });
+  });
+  setPlatform(selectedPlatform);
+
+  var cue = document.getElementById('wl-cue');
+  var cueClose = document.getElementById('wl-cue-close');
+  if (cue && cueClose) {
+    cueClose.addEventListener('click', function(){ cue.hidden = true; });
+  }
+
+  var form = document.getElementById('wl-form');
+  var emailInput = document.getElementById('wl-email');
+  var submitBtn = document.getElementById('wl-submit');
+  var statusEl = document.getElementById('wl-status');
+  if (form && emailInput && statusEl) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = (emailInput.value || '').trim();
+      if (!email) return;
+      var d = T[activeLang] || T.en;
+      if (WAITLIST_ENDPOINT) {
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = d.wlSending; }
+        var bodyData = new URLSearchParams();
+        bodyData.append('email', email);
+        bodyData.append('platform', selectedPlatform);
+        bodyData.append('lang', activeLang);
+        bodyData.append('src', urlSrc || 'chrome_install');
+        fetch(WAITLIST_ENDPOINT, { method: 'POST', body: bodyData })
+          .then(function(res){
+            if (res.type !== 'opaque' && !res.ok) throw new Error('status ' + res.status);
+            statusEl.textContent = d.wlSaved;
+            statusEl.hidden = false;
+            form.reset();
+          })
+          .catch(function(){
+            statusEl.textContent = d.wlError;
+            statusEl.hidden = false;
+          })
+          .finally(function(){
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = d.wlBtn; }
+          });
+        return;
+      }
+      var subject = encodeURIComponent('Socialess Early-Access Waitlist (' + selectedPlatform + ')');
+      var body = encodeURIComponent('Hi Diego,\n\nPlease add me to the Socialess early-access waitlist:\n\nEmail: ' + email + '\nPlatform: ' + selectedPlatform + '\nLanguage: ' + activeLang + '\nSource: ' + (urlSrc || 'chrome_install') + '\n');
+      statusEl.textContent = d.wlMailto.replace('{email}', email);
+      statusEl.hidden = false;
+      window.location.href = 'mailto:hello@socialess.app?subject=' + subject + '&body=' + body;
+    });
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81c32f5af3d54e5fa4894fa9e77bf899"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
