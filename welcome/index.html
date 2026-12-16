@@ -292,8 +292,8 @@
 
 <script>
 (function(){
-  /* Paste your Google Apps Script Web App URL here once deployed */
-  var WAITLIST_ENDPOINT = '';
+  /* Google Apps Script Web App URL for Socialess Mobile Waitlist */
+  var WAITLIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxZp8ZM_dGVRkrNmtDjkpAPmcKRXrFbxUwkxjs7-bYvnQLbjnOuHE2S7w6n5ijV8fa4/exec';
 
   var T = {
     en:{
@@ -440,7 +440,7 @@
         bodyData.append('platform', selectedPlatform);
         bodyData.append('lang', activeLang);
         bodyData.append('src', urlSrc || 'chrome_install');
-        fetch(WAITLIST_ENDPOINT, { method: 'POST', body: bodyData })
+        fetch(WAITLIST_ENDPOINT, { method: 'POST', mode: 'no-cors', body: bodyData })
           .then(function(res){
             if (res.type !== 'opaque' && !res.ok) throw new Error('status ' + res.status);
             statusEl.textContent = d.wlSaved;
