@@ -130,7 +130,8 @@
   /*
    * Configure live URLs here:
    * - PLAY_STORE_URL: live Google Play listing (auto-forwards Android visitors with privacy-safe ?referrer=).
-   * - WAITLIST_ENDPOINT: optional Formspree / Web3Forms JSON POST endpoint (e.g. 'https://formspree.io/f/xxxxxx').
+   * - WAITLIST_ENDPOINT: Google Apps Script Web App URL ('https://script.google.com/macros/s/.../exec')
+   *   connected to your "Socialess — Fila de Espera iPhone" spreadsheet (uses FormData POST so no CORS preflight).
    *   While empty, submitting opens a pre-filled early-access email to hello@socialess.app and shows instant confirmation.
    * - APP_STORE_URL: leave empty while iPhone is "Coming soon"; once live, paste the App Store URL here.
    */
@@ -325,12 +326,15 @@
 
       if (CONFIG.WAITLIST_ENDPOINT) {
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = d.waitlistSending; }
+        var bodyData = new URLSearchParams();
+        bodyData.append('email', email);
+        bodyData.append('lang', activeLang);
+        bodyData.append('src', src || 'get');
         fetch(CONFIG.WAITLIST_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email: email, platform: 'ios', lang: activeLang, src: src || 'get' })
+          body: bodyData
         }).then(function(res){
-          if (!res.ok) throw new Error('status ' + res.status);
+          if (res.type !== 'opaque' && !res.ok) throw new Error('status ' + res.status);
           waitlistStatus.textContent = d.waitlistSaved;
           waitlistStatus.hidden = false;
           form.reset();
