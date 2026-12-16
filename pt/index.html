@@ -431,8 +431,9 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   max-width:1140px;
   width:100%;
   margin:0 auto;
-  padding:var(--sp) 24px clamp(72px, 8vw, 128px);
+  padding:var(--sp) 24px clamp(110px, 12vw, 180px);
   box-sizing:border-box;
+  text-align:center;
 }
 .lp-price-card{
   max-width:468px;
@@ -487,7 +488,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   max-width:1140px;
   width:100%;
   margin:0 auto;
-  padding:var(--sp-half) 24px clamp(210px, 22vw, 340px);
+  padding:var(--sp-half) 24px clamp(120px, 14vw, 220px);
   box-sizing:border-box;
 }
 .lp-pin-card{
@@ -954,49 +955,9 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 </div>
 </section>
 
-<section id="waitlist" class="lp-price">
-<span id="pricing" style="position: relative; top: -40px" aria-hidden="true"></span>
+<section id="chrome" class="lp-price">
+<span id="download" style="position: relative; top: -40px" aria-hidden="true"></span>
 <div class="lp-price-inner">
-<div class="lp-price-card">
-<span class="lp-wl-pill" data-i18n="wlPill">iPhone &amp; Android · Waitlist</span>
-<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4vw, 50px); line-height: 1.06; letter-spacing: -0.5px; color: var(--ink)" data-i18n="wlH2">Be first on your phone.</h2>
-<p style="margin: 10px auto 0; max-width: 34ch; font-size: 16px; line-height: 24px; color: var(--muted); text-wrap: balance" data-i18n="wlSub">We’re building Socialess for iPhone &amp; Android. Leave your email to get early access first.</p>
-<div class="lp-wl-devices" role="group" aria-label="Phone platform">
-<button type="button" class="lp-wl-dev" data-wl-dev="Android" aria-pressed="true">Android</button>
-<button type="button" class="lp-wl-dev" data-wl-dev="iPhone" aria-pressed="false">iPhone</button>
-</div>
-<form id="lp-waitlist-form" class="lp-wl-form">
-<input id="lp-wl-email" class="lp-wl-input" type="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email for early access">
-<button id="lp-wl-submit" type="submit" class="lp-wl-submit" data-i18n="wlBtn">Join the waitlist</button>
-</form>
-<div id="lp-wl-status" class="lp-wl-status" hidden></div>
-<p style="margin: 14px 0 0; font-size: 13px; line-height: 19px; color: var(--muted)" data-i18n="wlNote">One email when early access opens. Zero spam.</p>
-</div>
-</div>
-<div class="lp-price-art" aria-hidden="true">
-<picture>
-<source media="(max-width: 899px)" srcset="../assets/lagoon_mobile_780w.webp 780w, ../assets/lagoon_mobile_1280w.webp 1280w" sizes="100vw">
-<img src="../assets/lagoon_2880w.webp" srcset="../assets/lagoon_780w.webp 780w, ../assets/lagoon_1440w.webp 1440w, ../assets/lagoon_2880w.webp 2880w, ../assets/lagoon_3840w.webp 3840w" sizes="100vw" width="2880" height="1376" loading="lazy" decoding="async" alt="">
-</picture>
-</div>
-</section>
-
-<section id="faq" class="lp-faq">
-<h2 class="lp-h2" data-i18n="faqH2">Questions</h2>
-<div style="margin-top: 28px">
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q0">Why not just delete Instagram or use Screen Time?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a0">Deleting cuts you off from friends’ photos, event invites, and DMs. Screen Time is all-or-nothing—the moment you open Instagram for two minutes to reply to a message, Reels still hijacks your attention. Socialess keeps your friends and removes the slot machine.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q1">Is Socialess made by Instagram?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a1">No. Socialess is an independent app. It opens Instagram’s own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn’t affiliated with Instagram or Meta.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q2">Is my Instagram login safe?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a2">You sign in on Instagram’s own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your feed.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q3">Will Instagram block or flag my account?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a3">Socialess loads Instagram’s official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no scraping.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q4">Do my DMs, comments and posting still work?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a4">Yes. You can message friends, like, comment, search profiles and post just like on Instagram’s mobile site—without Reels, ads or suggested posts pulling you away.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q5">Can I get Reels or Stories back?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a5">Yes. Each one has a switch in Settings. Turn a switch off and that part of Instagram comes back right away.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q6">Does free time close the Instagram app too?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a6">Yes. On Android a pause screen covers it, and on iPhone it uses Apple’s Screen Time shield. If you really need to get in, Emergency unlock opens it after a 30-second wait.</p></div>
-<div style="padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q7">When does the mobile app launch and what will it cost?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a7">iPhone and Android are launching soon — people on the waitlist get invited first. Mobile will include a 7-day free trial, then $49/year or $5.99/month (cancel anytime). The Chrome extension is free forever.</p></div>
-</div>
-</section>
-
-<section id="download" class="lp-close">
-<div class="lp-close-inner">
 <span class="lp-wl-pill" data-i18n="closePill">Chrome Extension · Free forever</span>
 <h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.6px; color: var(--ink)" data-i18n="closeH2">Use it today on Chrome, free.</h2>
 <p style="text-align: center; margin: 12px auto 0; max-width: 520px; font-size: 16.5px; line-height: 25px; color: var(--muted); text-wrap: balance" data-i18n="closeSub">Install the free Chrome extension in seconds and pin it to your toolbar—no account, no tracking.</p>
@@ -1104,6 +1065,47 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   <div style="display: flex; justify-content: center; align-items: center; margin-top: 22px">
     <a href="../chrome/?lang=pt" class="lp-btn-primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="addChrome">Add to Chrome — It’s free</span></a>
   </div>
+</div>
+</div>
+<div class="lp-price-art" aria-hidden="true">
+<picture>
+<source media="(max-width: 899px)" srcset="../assets/lagoon_mobile_780w.webp 780w, ../assets/lagoon_mobile_1280w.webp 1280w" sizes="100vw">
+<img src="../assets/lagoon_2880w.webp" srcset="../assets/lagoon_780w.webp 780w, ../assets/lagoon_1440w.webp 1440w, ../assets/lagoon_2880w.webp 2880w, ../assets/lagoon_3840w.webp 3840w" sizes="100vw" width="2880" height="1376" loading="lazy" decoding="async" alt="">
+</picture>
+</div>
+</section>
+
+<section id="faq" class="lp-faq">
+<h2 class="lp-h2" data-i18n="faqH2">Questions</h2>
+<div style="margin-top: 28px">
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q0">Why not just delete Instagram or use Screen Time?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a0">Deleting cuts you off from friends’ photos, event invites, and DMs. Screen Time is all-or-nothing—the moment you open Instagram for two minutes to reply to a message, Reels still hijacks your attention. Socialess keeps your friends and removes the slot machine.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q1">Is Socialess made by Instagram?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a1">No. Socialess is an independent app. It opens Instagram’s own mobile site and hides Reels, Stories, suggested posts and ads—and filters update automatically when Instagram changes its layout. It isn’t affiliated with Instagram or Meta.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q2">Is my Instagram login safe?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a2">You sign in on Instagram’s own page, and the session stays on your phone. Socialess has no accounts of its own and no server that sees your feed.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q3">Will Instagram block or flag my account?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a3">Socialess loads Instagram’s official mobile website inside an on-device browser view and hides distractions locally. There are no unofficial APIs, no automation, and no scraping.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q4">Do my DMs, comments and posting still work?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a4">Yes. You can message friends, like, comment, search profiles and post just like on Instagram’s mobile site—without Reels, ads or suggested posts pulling you away.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q5">Can I get Reels or Stories back?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a5">Yes. Each one has a switch in Settings. Turn a switch off and that part of Instagram comes back right away.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q6">Does free time close the Instagram app too?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a6">Yes. On Android a pause screen covers it, and on iPhone it uses Apple’s Screen Time shield. If you really need to get in, Emergency unlock opens it after a 30-second wait.</p></div>
+<div style="padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)"><h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="q7">When does the mobile app launch and what will it cost?</h3><p style="margin: 8px 0 0; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: pretty" data-i18n="a7">iPhone and Android are launching soon — people on the waitlist get invited first. Mobile will include a 7-day free trial, then $49/year or $5.99/month (cancel anytime). The Chrome extension is free forever.</p></div>
+</div>
+</section>
+
+<section id="waitlist" class="lp-close">
+<span id="pricing" style="position: relative; top: -40px" aria-hidden="true"></span>
+<div class="lp-close-inner">
+<div class="lp-price-card">
+<span class="lp-wl-pill" data-i18n="wlPill">iPhone &amp; Android · Waitlist</span>
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4vw, 50px); line-height: 1.06; letter-spacing: -0.5px; color: var(--ink)" data-i18n="wlH2">Be first on your phone.</h2>
+<p style="margin: 10px auto 0; max-width: 34ch; font-size: 16px; line-height: 24px; color: var(--muted); text-wrap: balance" data-i18n="wlSub">We’re building Socialess for iPhone &amp; Android. Leave your email to get early access first.</p>
+<div class="lp-wl-devices" role="group" aria-label="Phone platform">
+<button type="button" class="lp-wl-dev" data-wl-dev="Android" aria-pressed="true">Android</button>
+<button type="button" class="lp-wl-dev" data-wl-dev="iPhone" aria-pressed="false">iPhone</button>
+</div>
+<form id="lp-waitlist-form" class="lp-wl-form">
+<input id="lp-wl-email" class="lp-wl-input" type="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email for early access">
+<button id="lp-wl-submit" type="submit" class="lp-wl-submit" data-i18n="wlBtn">Join the waitlist</button>
+</form>
+<div id="lp-wl-status" class="lp-wl-status" hidden></div>
+<p style="margin: 14px 0 0; font-size: 13px; line-height: 19px; color: var(--muted)" data-i18n="wlNote">One email when early access opens. Zero spam.</p>
 </div>
 </div>
 <div class="lp-close-art" aria-hidden="true">
