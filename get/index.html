@@ -3,16 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get Socialess · iPhone &amp; Android</title>
-<meta name="description" content="Download Socialess for iPhone or Android and start your 7-day free trial. Only the people you follow, no Reels, no ads, and a feed you can finish.">
+<title>Get Socialess · Android Now &amp; iPhone Waitlist</title>
+<meta name="description" content="Download Socialess on Google Play for Android (7 days free) or join the iPhone early-access waitlist to be first when the App Store release opens.">
 <meta name="theme-color" content="#FBF6EA">
 <link rel="canonical" href="https://www.socialess.app/get/">
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/pages.css">
+<style>
+.get-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:540px;margin:30px auto 0;text-align:left}
+.get-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}
+.get-pill-live{background:#E8EEFC;color:var(--cobalt)}
+.get-pill-soon{background:var(--paper-band);border:1px solid var(--border);color:var(--ink)}
+.get-android-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:16px}
+.get-qr-box{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:var(--paper);border:1px solid var(--border);border-radius:16px}
+.waitlist-card{border:1.5px solid var(--cobalt);background:var(--paper-card)}
+.waitlist-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.waitlist-input{flex:1 1 220px;min-width:0;height:46px;padding:0 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+.waitlist-input:focus{outline:none;border-color:var(--cobalt);background:var(--paper-card)}
+.waitlist-submit{height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--cobalt);color:var(--paper);font:inherit;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}
+.waitlist-submit:hover{opacity:.94}
+.waitlist-submit:disabled{opacity:.65;cursor:default}
+.waitlist-status{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--paper-band);font-size:14px;line-height:21px;color:var(--ink)}
+.waitlist-status[hidden]{display:none}
+.waitlist-perks{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:20px;color:var(--muted)}
+.waitlist-perks li::before{content:"✓ ";color:var(--cobalt);font-weight:600}
+</style>
 </head>
 <body>
 <header class="pg-header">
@@ -37,35 +56,58 @@
 <main class="pg-main" style="text-align:center">
   <p class="pg-eyebrow" style="justify-content:center" data-i18n="eyebrow">Download Socialess</p>
   <h1 class="pg-h1" data-i18n="h1">Get Socialess on your phone.</h1>
-  <p class="pg-lead" id="get-status" data-i18n="lead">7 days free. Everything included. No Socialess account required.</p>
+  <p class="pg-lead" id="get-status" data-i18n="lead">Available now on Android (7 days free). iPhone early-access waitlist is open.</p>
 
-  <div class="pg-card" style="max-width:480px;margin:32px auto 0;padding:32px 24px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px">
-      <div id="get-qr" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;background:var(--paper);border:1px solid var(--border);border-radius:16px">
-        <img src="../assets/qr_get.png" width="124" height="124" alt="QR code to get Socialess" style="display:block;width:124px;height:124px;image-rendering:pixelated">
-        <span style="font-size:12.5px;font-weight:500;color:var(--ink)" data-i18n="qrLabel">Scan with your phone</span>
+  <div class="get-grid">
+    <!-- ANDROID: AVAILABLE NOW -->
+    <section class="pg-card" style="margin:0;padding:24px 26px">
+      <span class="get-pill get-pill-live" data-i18n="androidBadge">Available now · Google Play</span>
+      <h2 style="margin:10px 0 4px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--ink)" data-i18n="androidTitle">Socialess for Android</h2>
+      <p style="margin:0;font-size:15px;line-height:23px;color:var(--muted)" data-i18n="androidDesc">Start your 7-day free trial right away on Google Play. No Socialess account required.</p>
+      <div class="get-android-row">
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <a id="btn-android" href="https://play.google.com/store/apps/details?id=app.socialess" style="display:block;line-height:0"><img src="../assets/google-play.svg" width="164" height="54" alt="Get it on Google Play" style="display:block;width:164px;height:54px"></a>
+          <button type="button" class="pg-btn-secondary" id="copy-link" style="height:38px;padding:0 14px;font-size:13.5px" data-i18n="copyBtn">Copy link to send to my phone</button>
+        </div>
+        <div id="get-qr" class="get-qr-box">
+          <img src="../assets/qr_get.png" width="110" height="110" alt="QR code to get Socialess on Android" style="display:block;width:110px;height:110px;image-rendering:pixelated">
+          <span style="font-size:12px;font-weight:500;color:var(--ink)" data-i18n="qrLabel">Scan with Android</span>
+        </div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
-        <a id="btn-ios" href="#ios-notify" style="display:block;line-height:0"><img src="../assets/app-store.svg" width="156" height="52" alt="Download on the App Store" style="display:block;width:156px;height:52px"></a>
-        <a id="btn-android" href="https://play.google.com/store/apps/details?id=app.socialess" style="display:block;line-height:0"><img src="../assets/google-play.svg" width="156" height="52" alt="Get it on Google Play" style="display:block;width:156px;height:52px"></a>
+    </section>
+
+    <!-- IPHONE: COMING SOON + FOMO EARLY-ACCESS WAITLIST -->
+    <section id="ios-waitlist" class="pg-card waitlist-card" style="margin:0;padding:24px 26px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+        <span class="get-pill get-pill-soon" data-i18n="iosBadge">iPhone (App Store) · Coming soon</span>
+        <span style="font-size:12.5px;font-weight:500;color:var(--cobalt)" data-i18n="iosPriority">First-wave early access</span>
       </div>
-    </div>
+      <h2 style="margin:12px 0 6px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--ink)" data-i18n="iosTitle">Be the first to get Socialess on iPhone.</h2>
+      <p style="margin:0;font-size:15px;line-height:23px;color:var(--muted)" data-i18n="iosDesc">We’re finalizing the App Store release. Leave your email below to join the waitlist — early access and TestFlight invites unlock first for people on this list, before the public launch.</p>
 
-    <div id="ios-note" hidden style="margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--paper-band);font-size:14px;line-height:21px;color:var(--muted);text-align:left">
-      <strong style="color:var(--ink)" data-i18n="iosSoonTitle">iPhone App Store release</strong><br>
-      <span data-i18n="iosSoonBody">If the App Store page is still finalizing review, email</span> <a href="mailto:hello@socialess.app?subject=iPhone%20release%20link">hello@socialess.app</a> <span data-i18n="iosSoonTail">and we’ll send you the direct TestFlight / App Store link right away.</span>
-    </div>
+      <ul class="waitlist-perks">
+        <li data-i18n="perk1">First wave of invites before the public App Store launch</li>
+        <li data-i18n="perk2">Direct link sent the moment iPhone access opens</li>
+        <li data-i18n="perk3">One email only — zero spam, ever</li>
+      </ul>
 
-    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
-      <button type="button" class="pg-btn-secondary" id="copy-link" data-i18n="copyBtn">Copy link to send to my phone</button>
-      <a class="pg-btn-secondary" href="../" data-i18n="backHome">Back to overview</a>
-    </div>
+      <form id="waitlist-form" class="waitlist-form">
+        <input id="waitlist-email" class="waitlist-input" type="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email for the iPhone waitlist">
+        <button id="waitlist-submit" type="submit" class="waitlist-submit" data-i18n="waitlistBtn">Join the waitlist</button>
+      </form>
+
+      <div id="waitlist-status" class="waitlist-status" hidden></div>
+    </section>
   </div>
 
-  <p id="desktop-chrome-note" style="margin:22px auto 0;max-width:460px;font-size:14.5px;line-height:22px;color:var(--muted)">
-    <span data-i18n="chromePrompt">Browsing on a laptop right now?</span>
+  <p id="desktop-chrome-note" style="margin:24px auto 0;max-width:500px;font-size:14.5px;line-height:22px;color:var(--muted)">
+    <span data-i18n="chromePrompt">On a laptop right now? You can already use Socialess today:</span>
     <a href="../chrome/" data-i18n="chromeLink" style="font-weight:500">Try the free Chrome extension →</a>
   </p>
+
+  <div style="margin-top:16px">
+    <a class="pg-btn-secondary" href="../" data-i18n="backHome">Back to overview</a>
+  </div>
 </main>
 
 <footer class="pg-footer">
@@ -73,6 +115,7 @@
     <div><span style="color:var(--paper);font-weight:500">Socialess</span> · socialess.app · © 2026</div>
     <div class="pg-footer-links">
       <a href="../" data-i18n="home">Home</a>
+      <a href="../chrome/" data-i18n="chromeNav">Chrome</a>
       <a href="../terms/" data-i18n="terms">Terms</a>
       <a href="../privacy/" data-i18n="privacy">Privacy</a>
       <a href="../updates/" data-i18n="navUpdates">Filter status</a>
@@ -85,14 +128,17 @@
 <script>
 (function(){
   /*
-   * Configure store URLs here.
-   * When APP_STORE_URL is set (e.g. 'https://apps.apple.com/app/socialess/id1234567890'),
-   * iOS visitors automatically forward to the App Store with optional privacy-safe campaign params (?ct=...).
+   * Configure live URLs here:
+   * - PLAY_STORE_URL: live Google Play listing (auto-forwards Android visitors with privacy-safe ?referrer=).
+   * - WAITLIST_ENDPOINT: optional Formspree / Web3Forms JSON POST endpoint (e.g. 'https://formspree.io/f/xxxxxx').
+   *   While empty, submitting opens a pre-filled early-access email to hello@socialess.app and shows instant confirmation.
+   * - APP_STORE_URL: leave empty while iPhone is "Coming soon"; once live, paste the App Store URL here.
    */
   var CONFIG = {
+    PLAY_STORE_URL: 'https://play.google.com/store/apps/details?id=app.socialess',
+    WAITLIST_ENDPOINT: '',
     APP_STORE_URL: '',
-    APP_STORE_PT: '',
-    PLAY_STORE_URL: 'https://play.google.com/store/apps/details?id=app.socialess'
+    APP_STORE_PT: ''
   };
 
   var params = new URLSearchParams(window.location.search);
@@ -103,48 +149,134 @@
     var ref = encodeURIComponent('utm_source=' + src + '&utm_medium=site');
     return CONFIG.PLAY_STORE_URL + '&referrer=' + ref;
   }
-  function buildIosUrl(){
-    if (!CONFIG.APP_STORE_URL) return '';
-    if (!src) return CONFIG.APP_STORE_URL;
-    var sep = CONFIG.APP_STORE_URL.indexOf('?') === -1 ? '?' : '&';
-    var q = 'ct=' + encodeURIComponent(src) + '&mt=8';
-    if (CONFIG.APP_STORE_PT) q = 'pt=' + encodeURIComponent(CONFIG.APP_STORE_PT) + '&' + q;
-    return CONFIG.APP_STORE_URL + sep + q;
-  }
 
   var playUrl = buildPlayUrl();
-  var iosUrl = buildIosUrl();
   var btnAndroid = document.getElementById('btn-android');
-  var btnIos = document.getElementById('btn-ios');
-  var iosNote = document.getElementById('ios-note');
   var statusEl = document.getElementById('get-status');
   var qrEl = document.getElementById('get-qr');
+  var desktopChromeNote = document.getElementById('desktop-chrome-note');
 
   if (btnAndroid) btnAndroid.href = playUrl;
-  if (btnIos) {
-    if (iosUrl) {
-      btnIos.href = iosUrl;
-    } else {
-      btnIos.addEventListener('click', function(e){
-        e.preventDefault();
-        if (iosNote) iosNote.hidden = false;
-      });
-    }
-  }
 
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var desktopChromeNote = document.getElementById('desktop-chrome-note');
   if ((isAndroid || isIOS) && qrEl) qrEl.style.display = 'none';
   if ((isAndroid || isIOS) && desktopChromeNote) desktopChromeNote.style.display = 'none';
 
   var T = {
-    en:{lang:'en',title:'Get Socialess · iPhone & Android',navHow:'How it works',navPricing:'Pricing',navFaq:'FAQ',navUpdates:'Filter status',eyebrow:'Download Socialess',h1:'Get Socialess on your phone.',lead:'7 days free. Everything included. No Socialess account required.',redirectingAndroid:'Opening Google Play…',redirectingIos:'Opening the App Store…',qrLabel:'Scan with your phone',iosSoonTitle:'iPhone App Store release',iosSoonBody:'If the App Store page is still finalizing review, email',iosSoonTail:'and we’ll send you the direct TestFlight / App Store link right away.',copyBtn:'Copy link to send to my phone',copied:'Link copied!',backHome:'Back to overview',chromePrompt:'Browsing on a laptop right now?',chromeLink:'Try the free Chrome extension →',home:'Home',terms:'Terms',privacy:'Privacy',disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.'},
-    pt:{lang:'pt-BR',title:'Baixar Socialess · iPhone e Android',navHow:'Como funciona',navPricing:'Preços',navFaq:'Dúvidas',navUpdates:'Status dos filtros',eyebrow:'Baixar Socialess',h1:'Baixe o Socialess no seu celular.',lead:'7 dias grátis. Tudo incluído. Sem precisar criar conta no Socialess.',redirectingAndroid:'Abrindo o Google Play…',redirectingIos:'Abrindo a App Store…',qrLabel:'Escaneie com o celular',iosSoonTitle:'Lançamento na App Store (iPhone)',iosSoonBody:'Se a página da App Store ainda estiver finalizando a revisão, escreva para',iosSoonTail:'e enviamos o link direto do TestFlight / App Store na hora.',copyBtn:'Copiar link para enviar ao celular',copied:'Link copiado!',backHome:'Voltar ao início',chromePrompt:'No computador agora?',chromeLink:'Experimente grátis no Chrome →',home:'Início',terms:'Termos',privacy:'Privacidade',disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.'},
-    es:{lang:'es',title:'Descargar Socialess · iPhone y Android',navHow:'Cómo funciona',navPricing:'Precios',navFaq:'Preguntas',navUpdates:'Estado de filtros',eyebrow:'Descargar Socialess',h1:'Obtén Socialess en tu teléfono.',lead:'7 días gratis. Todo incluido. Sin crear cuenta en Socialess.',redirectingAndroid:'Abriendo Google Play…',redirectingIos:'Abriendo la App Store…',qrLabel:'Escanea con tu teléfono',iosSoonTitle:'Lanzamiento en App Store (iPhone)',iosSoonBody:'Si la página de la App Store aún está en revisión, escribe a',iosSoonTail:'y te enviamos el enlace directo de TestFlight / App Store de inmediato.',copyBtn:'Copiar enlace para enviarlo al teléfono',copied:'¡Enlace copiado!',backHome:'Volver al inicio',chromePrompt:'¿Estás en tu computadora ahora?',chromeLink:'Prueba la extensión gratis en Chrome →',home:'Inicio',terms:'Términos',privacy:'Privacidad',disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.'}
+    en:{
+      lang:'en',
+      title:'Get Socialess · Android Now & iPhone Waitlist',
+      navHow:'How it works',navPricing:'Pricing',navFaq:'FAQ',navUpdates:'Filter status',chromeNav:'Chrome',
+      eyebrow:'Download Socialess',
+      h1:'Get Socialess on your phone.',
+      lead:'Available now on Android (7 days free). iPhone early-access waitlist is open.',
+      leadIos:'Socialess for iPhone is coming soon. Join the waitlist below to receive early access before the public App Store launch.',
+      redirectingAndroid:'Opening Google Play…',
+      androidBadge:'Available now · Google Play',
+      androidTitle:'Socialess for Android',
+      androidDesc:'Start your 7-day free trial right away on Google Play. No Socialess account required.',
+      qrLabel:'Scan with Android',
+      copyBtn:'Copy link to send to my phone',
+      copied:'Link copied!',
+      iosBadge:'iPhone (App Store) · Coming soon',
+      iosPriority:'First-wave early access',
+      iosTitle:'Be the first to get Socialess on iPhone.',
+      iosDesc:'We’re finalizing the App Store release. Leave your email below to join the waitlist — early access and TestFlight invites unlock first for people on this list, before the public launch.',
+      perk1:'First wave of invites before the public App Store launch',
+      perk2:'Direct link sent the moment iPhone access opens',
+      perk3:'One email only — zero spam, ever',
+      emailPlaceholder:'you@email.com',
+      emailAria:'Your email for the iPhone waitlist',
+      waitlistBtn:'Join the waitlist',
+      waitlistSending:'Saving your spot…',
+      waitlistSaved:'You’re on the iPhone early-access waitlist! We’ll email you first as soon as access opens.',
+      waitlistMailto:'Almost there! Send the pre-filled email to hello@socialess.app to lock in your early-access spot (we saved your address: {email}).',
+      waitlistError:'Could not submit automatically — please email hello@socialess.app directly to claim your early-access spot.',
+      chromePrompt:'On a laptop right now? You can already use Socialess today:',
+      chromeLink:'Try the free Chrome extension →',
+      backHome:'Back to overview',
+      home:'Home',terms:'Terms',privacy:'Privacy',
+      disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.'
+    },
+    pt:{
+      lang:'pt-BR',
+      title:'Baixar Socialess · Android Agora e Fila de Espera iPhone',
+      navHow:'Como funciona',navPricing:'Preços',navFaq:'Dúvidas',navUpdates:'Status dos filtros',chromeNav:'Chrome',
+      eyebrow:'Baixar Socialess',
+      h1:'Use o Socialess no seu celular.',
+      lead:'Disponível agora no Android (7 dias grátis). Fila de espera aberta para o acesso antecipado no iPhone.',
+      leadIos:'O Socialess para iPhone chega em breve. Entre na fila de espera abaixo para receber acesso antecipado antes do lançamento público na App Store.',
+      redirectingAndroid:'Abrindo o Google Play…',
+      androidBadge:'Disponível agora · Google Play',
+      androidTitle:'Socialess para Android',
+      androidDesc:'Comece seus 7 dias grátis agora mesmo no Google Play. Sem precisar criar conta no Socialess.',
+      qrLabel:'Escaneie no Android',
+      copyBtn:'Copiar link para enviar ao celular',
+      copied:'Link copiado!',
+      iosBadge:'iPhone (App Store) · Em breve',
+      iosPriority:'Acesso antecipado primeiro',
+      iosTitle:'Seja o primeiro a usar o Socialess no iPhone.',
+      iosDesc:'Para ser o primeiro a saber quando o app estiver disponível no iPhone, entre na fila de espera. Quem deixar o contato recebe o acesso antecipado antes de todo mundo, antes do lançamento público na App Store.',
+      perk1:'Acesso antecipado liberado primeiro só para quem está na fila',
+      perk2:'Link direto enviado no momento em que o iPhone abrir',
+      perk3:'Apenas um aviso — zero spam, nunca',
+      emailPlaceholder:'seu@email.com',
+      emailAria:'Seu e-mail para a fila de espera do iPhone',
+      waitlistBtn:'Entrar na fila de espera',
+      waitlistSending:'Garantindo seu lugar…',
+      waitlistSaved:'Você está na fila de espera do iPhone! Avisaremos você primeiro assim que o acesso antecipado abrir.',
+      waitlistMailto:'Quase lá! Envie o e-mail pré-preenchido para hello@socialess.app para confirmar sua vaga no acesso antecipado (seu contato: {email}).',
+      waitlistError:'Não foi possível enviar automaticamente — escreva direto para hello@socialess.app para garantir sua vaga no acesso antecipado.',
+      chromePrompt:'No computador agora? Você já pode usar o Socialess hoje:',
+      chromeLink:'Experimentar grátis no Chrome →',
+      backHome:'Voltar ao início',
+      home:'Início',terms:'Termos',privacy:'Privacidade',
+      disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.'
+    },
+    es:{
+      lang:'es',
+      title:'Descargar Socialess · Android Ahora y Lista de Espera iPhone',
+      navHow:'Cómo funciona',navPricing:'Precios',navFaq:'Preguntas',navUpdates:'Estado de filtros',chromeNav:'Chrome',
+      eyebrow:'Descargar Socialess',
+      h1:'Usa Socialess en tu teléfono.',
+      lead:'Disponible ahora en Android (7 días gratis). Lista de espera abierta para acceso anticipado en iPhone.',
+      leadIos:'Socialess para iPhone llega muy pronto. Únete a la lista de espera para recibir acceso anticipado antes del lanzamiento público en la App Store.',
+      redirectingAndroid:'Abriendo Google Play…',
+      androidBadge:'Disponible ahora · Google Play',
+      androidTitle:'Socialess para Android',
+      androidDesc:'Empieza tus 7 días gratis hoy mismo en Google Play. Sin crear cuenta en Socialess.',
+      qrLabel:'Escanea en Android',
+      copyBtn:'Copiar enlace para enviarlo al teléfono',
+      copied:'¡Enlace copiado!',
+      iosBadge:'iPhone (App Store) · Próximamente',
+      iosPriority:'Acceso anticipado primero',
+      iosTitle:'Sé de los primeros en usar Socialess en iPhone.',
+      iosDesc:'Para ser el primero en enterarte cuando la app esté disponible en iPhone, únete a la lista de espera. Quienes dejen su contacto recibirán acceso anticipado antes del lanzamiento público en la App Store.',
+      perk1:'Primera tanda de invitaciones antes del lanzamiento público',
+      perk2:'Enlace directo enviado en cuanto se abra el acceso en iPhone',
+      perk3:'Solo un correo — cero spam, jamás',
+      emailPlaceholder:'tu@correo.com',
+      emailAria:'Tu correo para la lista de espera de iPhone',
+      waitlistBtn:'Unirme a la lista de espera',
+      waitlistSending:'Reservando tu lugar…',
+      waitlistSaved:'¡Ya estás en la lista de espera de iPhone! Te avisaremos primero en cuanto se abra el acceso anticipado.',
+      waitlistMailto:'¡Casi listo! Envía el correo prellenado a hello@socialess.app para confirmar tu acceso anticipado (tu correo: {email}).',
+      waitlistError:'No pudimos enviarlo automáticamente — escribe directamente a hello@socialess.app para asegurar tu lugar.',
+      chromePrompt:'¿Estás en tu computadora ahora? Ya puedes usar Socialess hoy:',
+      chromeLink:'Probar la extensión gratis en Chrome →',
+      backHome:'Volver al inicio',
+      home:'Inicio',terms:'Términos',privacy:'Privacidad',
+      disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.'
+    }
   };
+
   var activeLang = 'en';
+  var emailInput = document.getElementById('waitlist-email');
+  var submitBtn = document.getElementById('waitlist-submit');
+  var waitlistStatus = document.getElementById('waitlist-status');
+
   function detect(){
     var q=params.get('lang');if(q&&T[q.toLowerCase()])return q.toLowerCase();
     try{var s=localStorage.getItem('socialess_lang');if(s&&T[s])return s;}catch(e){}
@@ -159,6 +291,11 @@
     document.documentElement.lang=d.lang;
     document.title=d.title;
     document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});
+    if (emailInput) {
+      emailInput.placeholder = d.emailPlaceholder;
+      emailInput.setAttribute('aria-label', d.emailAria);
+    }
+    if (isIOS && statusEl) statusEl.textContent = d.leadIos;
     document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===activeLang?'true':'false');});
     if(save){try{localStorage.setItem('socialess_lang',activeLang);}catch(e){}}
   }
@@ -178,16 +315,50 @@
     });
   }
 
-  /* Auto-forward mobile visitors unless ?stay=1 is set */
-  if (params.get('stay') !== '1') {
+  var form = document.getElementById('waitlist-form');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = (emailInput && emailInput.value || '').trim();
+      if (!email) return;
+      var d = T[activeLang];
+
+      if (CONFIG.WAITLIST_ENDPOINT) {
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = d.waitlistSending; }
+        fetch(CONFIG.WAITLIST_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email: email, platform: 'ios', lang: activeLang, src: src || 'get' })
+        }).then(function(res){
+          if (!res.ok) throw new Error('status ' + res.status);
+          waitlistStatus.textContent = d.waitlistSaved;
+          waitlistStatus.hidden = false;
+          form.reset();
+        }).catch(function(){
+          waitlistStatus.textContent = d.waitlistError;
+          waitlistStatus.hidden = false;
+        }).finally(function(){
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = d.waitlistBtn; }
+        });
+        return;
+      }
+
+      var subject = encodeURIComponent('Socialess iPhone Early-Access Waitlist');
+      var body = encodeURIComponent('Hi Diego,\n\nPlease add my email to the Socialess iPhone (App Store) early-access waitlist so I can be one of the first to get access:\n\nEmail: ' + email + '\nLanguage: ' + activeLang + (src ? '\nSource: ' + src : '') + '\n');
+      waitlistStatus.textContent = d.waitlistMailto.replace('{email}', email);
+      waitlistStatus.hidden = false;
+      window.location.href = 'mailto:hello@socialess.app?subject=' + subject + '&body=' + body;
+    });
+  }
+
+  /* Auto-forward Android visitors directly to Google Play unless ?stay=1 or #ios-waitlist */
+  if (params.get('stay') !== '1' && window.location.hash !== '#ios-waitlist') {
     if (isAndroid) {
       if (statusEl) statusEl.textContent = T[activeLang].redirectingAndroid;
       setTimeout(function(){ window.location.replace(playUrl); }, 350);
-    } else if (isIOS && iosUrl) {
-      if (statusEl) statusEl.textContent = T[activeLang].redirectingIos;
-      setTimeout(function(){ window.location.replace(iosUrl); }, 350);
-    } else if (isIOS && !iosUrl && iosNote) {
-      iosNote.hidden = false;
+    } else if (isIOS && !CONFIG.APP_STORE_URL) {
+      var wl = document.getElementById('ios-waitlist');
+      if (wl) setTimeout(function(){ wl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 180);
     }
   }
 })();
