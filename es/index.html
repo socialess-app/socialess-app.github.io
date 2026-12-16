@@ -487,8 +487,69 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   max-width:1140px;
   width:100%;
   margin:0 auto;
-  padding:var(--sp-half) 24px clamp(248px, 26vw, 430px);
+  padding:var(--sp-half) 24px clamp(210px, 22vw, 340px);
   box-sizing:border-box;
+}
+.lp-pin-card{
+  max-width:720px;
+  margin:28px auto 0;
+  padding:24px 26px 26px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-card);
+  background:var(--paper-card);
+  box-shadow:var(--shadow-elevated);
+  text-align:left;
+  box-sizing:border-box;
+}
+.lp-pin-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 20px;
+  margin-bottom:18px;
+}
+.lp-pin-steps{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 20px;
+  font-size:14px;
+  color:var(--ink);
+}
+.lp-pin-steps li{display:flex;align-items:center;gap:8px}
+.lp-pin-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:21px;
+  height:21px;
+  border-radius:999px;
+  background:var(--cobalt);
+  color:var(--paper);
+  font-size:11px;
+  font-weight:600;
+  flex:none;
+}
+.lp-pin-svg{display:block;width:100%;height:auto;border-radius:12px}
+.svg-pin-bg{fill:#F3ECDC;animation:pinBg 4.4s ease-in-out infinite}
+.svg-pin-glyph{fill:#5C5850;animation:pinGlyph 4.4s ease-in-out infinite}
+.svg-pin-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:pinRipple 4.4s ease-out infinite}
+.svg-pinned-slot{transform-box:fill-box;transform-origin:center;animation:pinnedSlot 4.4s ease-in-out infinite}
+.svg-pin-label{animation:pinCallout 4.4s ease-in-out infinite}
+@keyframes pinBg{0%,30%{fill:#F3ECDC}36%,86%{fill:#1F3FBF}94%,100%{fill:#F3ECDC}}
+@keyframes pinGlyph{0%,30%{fill:#5C5850}36%,86%{fill:#FBF6EA}94%,100%{fill:#5C5850}}
+@keyframes pinRipple{0%,30%{opacity:0;transform:scale(.75)}34%{opacity:.75;transform:scale(.95)}50%{opacity:0;transform:scale(1.65)}100%{opacity:0;transform:scale(1.65)}}
+@keyframes pinnedSlot{0%,34%{opacity:.14;transform:scale(.84)}44%,86%{opacity:1;transform:scale(1)}94%,100%{opacity:.14;transform:scale(.84)}}
+@keyframes pinCallout{0%,38%{opacity:0}48%,84%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .svg-pin-bg,.svg-pin-glyph,.svg-pin-ripple,.svg-pinned-slot,.svg-pin-label{animation:none}
+  .svg-pin-bg{fill:#1F3FBF}.svg-pin-glyph{fill:#FBF6EA}.svg-pinned-slot,.svg-pin-label{opacity:1}
+}
+@media (max-width: 640px){
+  .lp-pin-card{padding:18px 16px 20px}
 }
 @media (max-width: 899px){
   .lp-close{display:block}
@@ -941,13 +1002,115 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 
 <section id="download" class="lp-close">
 <div class="lp-close-inner">
-<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.7px; color: var(--ink)" data-i18n="closeH2">Get your evenings back.</h2>
-<p class="lp-body" style="text-align: center; margin: 14px auto 0; max-width: 540px; text-wrap: balance" data-i18n="closeSub">iPhone &amp; Android launching soon — early access opens first for the waitlist. Or start free on Chrome today.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 28px">
-<a href="#waitlist" class="lp-btn-primary" data-i18n="wlBtn">Join the waitlist</a>
-<a href="../chrome/?lang=es" class="lp-btn-secondary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="ctaChrome">Gratis en Chrome</span></a>
+<span class="lp-wl-pill" data-i18n="closePill">Chrome Extension · Free forever</span>
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.7px; color: var(--ink)" data-i18n="closeH2">Use it today on Chrome, free.</h2>
+<p class="lp-body" style="text-align: center; margin: 14px auto 0; max-width: 580px; text-wrap: balance" data-i18n="closeSub">While we build the iPhone &amp; Android apps, install Socialess on Chrome in seconds and pin it to your toolbar—no account, no tracking.</p>
+<div class="lp-pin-card" aria-label="How to add and pin Socialess to your Chrome toolbar">
+  <div class="lp-pin-head">
+    <ol class="lp-pin-steps">
+      <li><span class="lp-pin-badge">1</span><span data-i18n="pinStep1">Click the Extensions puzzle icon</span></li>
+      <li><span class="lp-pin-badge">2</span><span data-i18n="pinStep2">Click the Pin next to Socialess</span></li>
+    </ol>
+  </div>
+  <div role="img" aria-label="Animated illustration of Chrome’s toolbar showing how to pin Socialess">
+    <svg viewBox="0 0 620 248" width="620" height="248" class="lp-pin-svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="lpExtShadow" x="-15%" y="-15%" width="130%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1A1D2B" flood-opacity="0.10" />
+        </filter>
+      </defs>
+      <rect x="8" y="8" width="604" height="232" rx="16" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1.25" />
+      <path d="M9 24a15 15 0 0 1 15-15h572a15 15 0 0 1 15 15v22H9V24z" fill="#F3ECDC" />
+      <circle cx="28" cy="27" r="4.5" fill="#E4D9C4" />
+      <circle cx="43" cy="27" r="4.5" fill="#E4D9C4" />
+      <circle cx="58" cy="27" r="4.5" fill="#E4D9C4" />
+      <path d="M78 46V24a8 8 0 0 1 8-8h134a8 8 0 0 1 8 8v22H78z" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1" />
+      <rect x="79" y="44" width="148" height="4" fill="#FFFDF6" />
+      <circle cx="96" cy="31" r="4" fill="#1F3FBF" opacity="0.22" />
+      <text x="108" y="34.5" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1A1D2B">Instagram</text>
+      <text x="246" y="34.5" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#8C867B" data-i18n="svgTab">New Tab</text>
+
+      <rect x="9" y="46" width="602" height="46" fill="#FFFDF6" />
+      <line x1="9" y1="92" x2="611" y2="92" stroke="#E4D9C4" stroke-width="1" />
+      <path d="M29 69h-9m0 0l4-4m-4 4l4 4" fill="none" stroke="#8C867B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M46 69h9m0 0l-4-4m4 4l-4 4" fill="none" stroke="#C9BFA9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M73 66a5 5 0 1 0 1.4 4.5" fill="none" stroke="#8C867B" stroke-width="1.5" stroke-linecap="round" />
+
+      <rect x="92" y="55" width="352" height="28" rx="14" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+      <rect x="106" y="65" width="7" height="6" rx="1.5" fill="none" stroke="#8C867B" stroke-width="1.2" />
+      <path d="M107.7 65v-1.7a1.8 1.8 0 0 1 3.6 0V65" fill="none" stroke="#8C867B" stroke-width="1.2" />
+      <text x="122" y="73" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5C5850">instagram.com</text>
+
+      <g class="svg-pinned-slot">
+        <rect x="462" y="56" width="26" height="26" rx="7" fill="#FBF6EA" stroke="#1F3FBF" stroke-width="1.4" />
+        <text x="475" y="74.5" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="18" fill="#1F3FBF">S</text>
+      </g>
+
+      <g>
+        <rect x="498" y="55" width="28" height="28" rx="14" fill="#EEF2FD" stroke="#1F3FBF" stroke-width="1.35" />
+        <path d="M510 62.5a1.8 1.8 0 1 1 3.6 0v1.1h2.7a1.2 1.2 0 0 1 1.2 1.2v2.7h1.1a1.8 1.8 0 1 1 0 3.6h-1.1v2.7a1.2 1.2 0 0 1-1.2 1.2h-2.5v-1a1.9 1.9 0 0 0-3.8 0v1h-2.5a1.2 1.2 0 0 1-1.2-1.2v-2.5h1a1.9 1.9 0 0 0 0-3.8h-1v-2.7a1.2 1.2 0 0 1 1.2-1.2h2.5v-1.1z" fill="#1F3FBF" />
+      </g>
+      <circle cx="526" cy="54" r="9" fill="#1F3FBF" />
+      <text x="526" y="57.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FBF6EA">1</text>
+
+      <line x1="538" y1="60" x2="538" y2="78" stroke="#E4D9C4" stroke-width="1" />
+      <circle cx="557" cy="69" r="10.5" fill="#EFE7D5" stroke="#E4D9C4" stroke-width="1" />
+      <circle cx="557" cy="66.5" r="3.2" fill="#8C867B" />
+      <path d="M551.5 75.5a5.8 5.8 0 0 1 11 0" fill="#8C867B" />
+      <circle cx="585" cy="63" r="1.4" fill="#5C5850" />
+      <circle cx="585" cy="69" r="1.4" fill="#5C5850" />
+      <circle cx="585" cy="75" r="1.4" fill="#5C5850" />
+
+      <g opacity="0.58">
+        <rect x="28" y="108" width="234" height="114" rx="12" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1" />
+        <rect x="29" y="109" width="232" height="18" rx="11" fill="#1A1D2B" />
+        <text x="40" y="121" font-family="Inter, system-ui, sans-serif" font-size="8.5" fill="#FBF6EA" opacity="0.85" data-i18n="svgBar">Time today 2m 14s · Posts 4</text>
+        <circle cx="48" cy="144" r="9" fill="#EFE3CC" />
+        <rect x="64" y="138" width="68" height="6" rx="3" fill="#1A1D2B" opacity="0.22" />
+        <rect x="64" y="148" width="42" height="5" rx="2.5" fill="#5C5850" opacity="0.18" />
+        <rect x="40" y="162" width="210" height="48" rx="8" fill="#F3ECDC" />
+      </g>
+
+      <g class="svg-pin-label">
+        <rect x="415" y="16" width="120" height="22" rx="11" fill="#1F3FBF" />
+        <text x="475" y="30.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#FBF6EA" data-i18n="svgPinned">Pinned right here</text>
+        <path d="M475 38v13m0 0l-3.5-3.5m3.5 3.5l3.5-3.5" fill="none" stroke="#1F3FBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g filter="url(#lpExtShadow)">
+        <rect x="336" y="96" width="256" height="128" rx="14" fill="#FFFDF6" stroke="#E4D9C4" stroke-width="1.2" />
+        <text x="354" y="119" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1A1D2B" data-i18n="svgExt">Extensions</text>
+        <text x="354" y="134" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#5C5850" data-i18n="svgAccess">Active on instagram.com</text>
+        <line x1="337" y1="144" x2="591" y2="144" stroke="#E4D9C4" stroke-width="1" />
+
+        <rect x="344" y="150" width="240" height="38" rx="10" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+        <rect x="354" y="158" width="22" height="22" rx="6" fill="#FBF6EA" stroke="#E4D9C4" stroke-width="1" />
+        <text x="365" y="174" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="15" fill="#1F3FBF">S</text>
+        <text x="386" y="173" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#1A1D2B">Socialess</text>
+
+        <circle cx="536" cy="169" r="14" fill="none" stroke="#1F3FBF" stroke-width="1.6" class="svg-pin-ripple" />
+        <g>
+          <circle cx="536" cy="169" r="12" class="svg-pin-bg" />
+          <path d="M533.5 163.5h5l-.6 4.2 2.1 2.1v1.2h-3.4v4.2l-.6.8-.6-.8V171h-3.4v-1.2l2.1-2.1-.6-4.2z" class="svg-pin-glyph" />
+        </g>
+        <circle cx="556" cy="154" r="9" fill="#1F3FBF" />
+        <text x="556" y="157.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FBF6EA">2</text>
+
+        <circle cx="570" cy="164" r="1.2" fill="#8C867B" />
+        <circle cx="570" cy="169" r="1.2" fill="#8C867B" />
+        <circle cx="570" cy="174" r="1.2" fill="#8C867B" />
+
+        <rect x="354" y="198" width="18" height="14" rx="4" fill="#EFE7D5" />
+        <rect x="382" y="202" width="84" height="6" rx="3" fill="#E4D9C4" />
+        <circle cx="536" cy="205" r="4" fill="#E4D9C4" />
+      </g>
+    </svg>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 22px">
+    <a href="../chrome/?lang=es" class="lp-btn-primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="addChrome">Add to Chrome — It’s free</span></a>
+    <a href="#waitlist" class="lp-btn-secondary" data-i18n="ctaHero">Join mobile waitlist</a>
+  </div>
 </div>
-<div class="lp-copy-wrap"><button type="button" id="lp-copy-btn" class="lp-copy-btn" data-i18n="copyLink">Copy waitlist link to share</button></div>
 </div>
 <div class="lp-close-art" aria-hidden="true">
 <picture>
@@ -1055,8 +1218,17 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "founderTitle": "Built to stay quiet",
       "founderBody": "Socialess is being built to stay independent, private, and updated whenever Instagram changes—funded by mobile subscriptions at launch so the Chrome extension stays free forever. No ads, no tracking, no investors.",
       "founderSig": "— Diego Leite",
-      "closeH2": "Get your evenings back.",
-      "closeSub": "We’re crafting Socialess for iPhone & Android now — waitlist members get early access first. Or start free on Chrome\u00a0today.",
+      "closePill": "Chrome Extension · Free forever",
+      "closeH2": "Use it today on Chrome, free.",
+      "closeSub": "While we build the iPhone & Android apps, install Socialess on Chrome in seconds and pin it to your toolbar—no account, no tracking.",
+      "addChrome": "Add to Chrome — It’s free",
+      "pinStep1": "Click the Extensions puzzle icon",
+      "pinStep2": "Click the Pin next to Socialess",
+      "svgTab": "New Tab",
+      "svgBar": "Time today 2m 14s · Posts 4",
+      "svgPinned": "Pinned right here",
+      "svgExt": "Extensions",
+      "svgAccess": "Active on instagram.com",
       "copyLink": "Copy waitlist link to share",
       "copiedLink": "Link copied!",
       "guidesLink": "Guide", "updatesLink": "Filter status", "pressLink": "Press",
@@ -1150,8 +1322,17 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "founderTitle": "Feito para continuar calmo",
       "founderBody": "O Socialess está sendo construído para continuar independente, privado e atualizado sempre que o Instagram mudar — sustentado pelas assinaturas do app no lançamento para manter o Chrome grátis para sempre. Sem anúncios, sem rastreamento, sem investidores.",
       "founderSig": "— Diego Leite",
-      "closeH2": "Recupere suas noites.",
-      "closeSub": "Estamos construindo o Socialess para iPhone e Android agora — quem está na fila entra primeiro. Ou use grátis no Chrome\u00a0hoje.",
+      "closePill": "Extensão para Chrome · Grátis para sempre",
+      "closeH2": "Use hoje no Chrome, grátis.",
+      "closeSub": "Enquanto construímos os apps para iPhone e Android, instale o Socialess no Chrome em segundos e fixe na barra — sem conta, sem rastreamento.",
+      "addChrome": "Adicionar ao Chrome — Grátis",
+      "pinStep1": "Clique no ícone de quebra-cabeça (Extensões)",
+      "pinStep2": "Clique no alfinete ao lado do Socialess",
+      "svgTab": "Nova guia",
+      "svgBar": "Tempo hoje 2m 14s · Posts 4",
+      "svgPinned": "Fixado aqui",
+      "svgExt": "Extensões",
+      "svgAccess": "Ativa em instagram.com",
       "copyLink": "Copiar link da fila de espera",
       "copiedLink": "Link copiado!",
       "guidesLink": "Guia", "updatesLink": "Status dos filtros", "pressLink": "Imprensa",
@@ -1245,8 +1426,17 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "founderTitle": "Hecho para seguir siendo tranquilo",
       "founderBody": "Socialess se construye para seguir siendo independiente, privada y actualizada cuando Instagram cambie — financiada por las suscripciones móviles al lanzar para mantener Chrome gratis para siempre. Sin anuncios, sin rastreo, sin inversores.",
       "founderSig": "— Diego Leite",
-      "closeH2": "Recupera tus noches.",
-      "closeSub": "Estamos construyendo Socialess para iPhone y Android ahora — quienes estén en la lista entran primero. O empieza gratis en Chrome\u00a0hoy.",
+      "closePill": "Extensión para Chrome · Gratis para siempre",
+      "closeH2": "Úsalo hoy en Chrome, gratis.",
+      "closeSub": "Mientras construimos las apps para iPhone y Android, instala Socialess en Chrome en segundos y fíjalo en tu barra — sin cuenta ni rastreo.",
+      "addChrome": "Añadir a Chrome — Es gratis",
+      "pinStep1": "Haz clic en el icono de rompecabezas (Extensiones)",
+      "pinStep2": "Haz clic en el pin junto a Socialess",
+      "svgTab": "Nueva pestaña",
+      "svgBar": "Tiempo hoy 2m 14s · Posts 4",
+      "svgPinned": "Fijado aquí",
+      "svgExt": "Extensiones",
+      "svgAccess": "Activa en instagram.com",
       "copyLink": "Copiar enlace de la lista",
       "copiedLink": "¡Enlace copiado!",
       "guidesLink": "Guía", "updatesLink": "Estado de filtros", "pressLink": "Prensa",
