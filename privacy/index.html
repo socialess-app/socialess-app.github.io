@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Socialess</title>
-<meta name="description" content="Socialess has no accounts, no analytics, no ads, and no server that sees your Instagram feed or messages. Read our plain-language privacy policy.">
+<meta name="description" content="Socialess has no accounts, no in-product analytics, no ads, and no server that sees your Instagram feed or messages. Read our plain-language privacy policy.">
 <meta name="theme-color" content="#FBF6EA">
 <link rel="canonical" href="https://www.socialess.app/privacy/">
 <link rel="icon" type="image/png" href="../assets/icon-192.png">
@@ -23,7 +23,7 @@
   <nav class="pg-nav">
     <div class="pg-nav-links">
       <a href="../#how" data-i18n="navHow">How it works</a>
-      <a href="../#waitlist" data-i18n="navWaitlist">Waitlist</a>
+      <a href="../?src=privacy#waitlist" data-i18n="navWaitlist" data-waitlist-link>Waitlist</a>
       <a href="../updates/" data-i18n="navUpdates">Filter status</a>
     </div>
     <div class="pg-lang-pills" role="group" aria-label="Language">
@@ -38,12 +38,12 @@
 <main class="pg-main">
   <p class="pg-eyebrow" data-i18n="eyebrow">Privacy Policy</p>
   <h1 class="pg-h1" data-i18n="h1">Your feed and messages never touch our servers.</h1>
-  <p class="pg-lead" data-i18n="lead">We built Socialess so you never pay with your attention or personal data. Here is exactly what stays on your phone or browser and what leaves it.</p>
-  <p class="pg-meta" data-i18n="updated">Last updated: December 15, 2026</p>
+  <p class="pg-lead" data-i18n="lead">We built Socialess so you never pay with your attention or personal data. Here is exactly what stays on your device and what leaves it.</p>
+  <p class="pg-meta" data-i18n="updated">Last updated: December 16, 2026</p>
 
   <div class="pg-card pg-card-band">
     <strong data-i18n="tldrTitle">The short version</strong>
-    <p style="margin:8px 0 0;font-size:15.5px;line-height:24px;color:var(--muted)" data-i18n="tldrBody">No Socialess account. No analytics SDKs. No ad trackers. Whether you use the iPhone &amp; Android app or the free Chrome extension, you log in directly on Instagram’s official website, and all filtering, Insights counts, and Free Time schedules stay strictly on your device.</p>
+    <p style="margin:8px 0 0;font-size:15.5px;line-height:24px;color:var(--muted)" data-i18n="tldrBody">No Socialess account. No analytics SDKs. No ad trackers. In our free Chrome extension—and in our upcoming iPhone &amp; Android apps (in the works)—you log in directly on Instagram’s official website, and all filtering, Insights counts, and Free time schedules stay strictly on your device.</p>
   </div>
 
   <article class="pg-prose" data-lang-block="en">
@@ -52,30 +52,30 @@
     <ul>
       <li>Your Instagram username, password, cookies, or session tokens.</li>
       <li>Your feed posts, Stories, Reels, direct messages, likes, comments, or follower lists.</li>
-      <li>Your Insights statistics (time saved, hidden posts, or app usage) or Free Time schedules.</li>
+      <li>Your Insights statistics (time saved, hidden posts, or app usage) or Free time schedules.</li>
       <li>Device advertising identifiers, behavioral analytics, crash-tracking profiles, or third-party tracking cookies.</li>
     </ul>
 
     <h2>2. How Instagram sign-in works</h2>
-    <p>When you sign in to Instagram inside Socialess, you interact directly with Instagram’s official mobile website (<code>instagram.com</code>) inside your device’s native web view. Your login session stays locally on your phone, governed by Meta/Instagram’s own privacy policy and terms. Socialess hides distracting elements locally on your device using CSS and page rules.</p>
+    <p>In the Chrome extension, you browse <code>instagram.com</code> directly in your own browser; Socialess never touches your login and only hides distracting elements locally using CSS and page rules. When our iPhone and Android apps launch, you will sign in directly on Instagram’s official mobile website (<code>instagram.com</code>) inside an on-device browser view, so your login session will stay locally on your phone, governed by Meta/Instagram’s own privacy policy and terms.</p>
 
     <h2>3. The only network request Socialess makes</h2>
-    <p>To keep filters working when Instagram updates its layout, both the mobile apps and the Chrome extension periodically fetch a small public configuration file (<code>https://www.socialess.app/rules.json</code>). This file contains only non-executable data (CSS selectors, path prefixes, and localized label phrases)—never remote executable code. The request contains no account ID, no user identifier, and no usage statistics.</p>
+    <p>To keep filters working when Instagram updates its layout, the Chrome extension (and our upcoming iPhone and Android apps) periodically fetch a small public configuration file (<code>https://www.socialess.app/rules.json</code>). This file contains only non-executable data (CSS selectors, path prefixes, and localized label phrases)—never remote executable code. The request contains no account ID, no user identifier, and no usage statistics.</p>
 
     <h2>4. Chrome extension privacy</h2>
-    <p>The free Socialess Chrome extension runs entirely inside your browser. Filter switches, local Insights counters, and Free Time schedules are stored only in <code>chrome.storage.local</code> on your machine and are never transmitted anywhere. Its browser permissions (<code>storage</code>, <code>alarms</code>, <code>declarativeNetRequest</code>, and host access for <code>instagram.com</code> and <code>socialess.app</code>) are used solely to hide distractions, enforce local focus schedules, and fetch <code>rules.json</code>.</p>
+    <p>The free-forever Socialess Chrome extension runs entirely inside your browser. Filter switches, local Insights counters, and Free time schedules are stored only in <code>chrome.storage.local</code> on your machine and are never transmitted anywhere. Its browser permissions (<code>storage</code>, <code>alarms</code>, <code>declarativeNetRequest</code>, and host access for <code>instagram.com</code> and <code>socialess.app</code>) are used solely to hide distractions, enforce local focus schedules, and fetch <code>rules.json</code>.</p>
 
     <h2>5. Subscriptions and billing (upcoming iPhone &amp; Android apps)</h2>
-    <p>The Chrome extension is free. When our iPhone and Android apps launch, trials and paid subscriptions will be processed entirely by the <strong>Apple App Store</strong> or <strong>Google Play</strong>. We never see your credit card number, billing address, or full payment details, and receive only anonymous, aggregated store reporting from Apple and Google.</p>
+    <p>The Chrome extension is free forever. Our iPhone and Android apps are currently in the works and not yet available on any store. When they launch, 7-day free trials and paid subscriptions will be processed entirely by the <strong>Apple App Store</strong> or <strong>Google Play</strong>. We will never see your credit card number, billing address, or full payment details, and will receive only anonymous, aggregated store reporting from Apple and Google.</p>
 
-    <h2>6. Device permissions (upcoming Free Time mobile blocker)</h2>
-    <p>When our mobile apps launch, if you choose to turn on Free Time to block the official Instagram app during focus hours, the app will request Apple’s Screen Time / Family Controls permission (on iPhone) or Android’s usage/overlay permission (on Android). These permissions work solely on your device to display the pause screen and never transmit app-usage data off your phone.</p>
+    <h2>6. Device permissions (upcoming Free time mobile blocker)</h2>
+    <p>When our iPhone and Android apps launch, if you choose to turn on Free time to block the official Instagram app during focus hours, the app will request Apple’s Screen Time / Family Controls permission (on iPhone) or Android’s usage/overlay permission (on Android). These permissions will work solely on your device to display the pause screen and will never transmit app-usage data off your phone.</p>
 
     <h2>7. Website privacy</h2>
     <p>The website <code>www.socialess.app</code> uses no ad pixels and no tracking cookies. We use cookieless <strong>Cloudflare Web Analytics</strong> solely to see aggregated page views and referrers—without personal data or cross-site tracking. Your browser may also store your chosen language preference (<code>socialess_lang</code>) locally in <code>localStorage</code> so the page remembers your language next time you visit.</p>
 
     <h2>8. Support emails &amp; early-access waitlist</h2>
-    <p>If you email <a href="mailto:hello@socialess.app">hello@socialess.app</a> or leave your email and device preference (iPhone or Android) on our early-access waitlist, we use your address solely to reply to you or send a one-time notice when mobile early access opens. We never sell emails or add anyone to marketing lists, and you may ask us to delete your contact at any time.</p>
+    <p>If you join our early-access waitlist, we store your email address, chosen platform (iPhone or Android), language, and the page you signed up from in a private Google Sheet. We use this information solely to send your one-time early-access invite before the public launch—never for marketing lists or third-party sharing. We keep your waitlist entry only until the launch invite is sent or until you ask us to remove it. To delete your data at any time (or if you email us for support), write to <a href="mailto:hello@socialess.app">hello@socialess.app</a>.</p>
 
     <h2>9. Changes &amp; contact</h2>
     <p>If we ever change this policy, we will update the date at the top of this page and explain any material change clearly before it takes effect. Questions? Write directly to <a href="mailto:hello@socialess.app">hello@socialess.app</a>.</p>
@@ -87,30 +87,30 @@
     <ul>
       <li>Seu usuário, senha, cookies ou tokens de sessão do Instagram.</li>
       <li>Seus posts, Stories, Reels, mensagens diretas (DMs), curtidas, comentários ou lista de seguidores.</li>
-      <li>Suas estatísticas do Resumo (tempo economizado, posts ocultados ou tempo de uso) nem seus horários de Tempo Livre.</li>
+      <li>Suas estatísticas do Resumo (tempo economizado, posts ocultados ou tempo de uso) nem seus horários de Tempo livre.</li>
       <li>Identificadores de publicidade, SDKs de analytics comportamental ou cookies de rastreamento de terceiros.</li>
     </ul>
 
     <h2>2. Como funciona o login no Instagram</h2>
-    <p>Quando você entra no Instagram pelo Socialess, você acessa diretamente o site móvel oficial do Instagram (<code>instagram.com</code>) em uma visualização de navegador no próprio aparelho. Sua sessão fica salva localmente no seu celular, sujeita à política de privacidade da Meta/Instagram. O Socialess oculta distrações apenas localmente no seu dispositivo.</p>
+    <p>Na extensão para Chrome, você acessa <code>instagram.com</code> diretamente no seu navegador; o Socialess nunca toca no seu login e apenas oculta distrações localmente usando CSS e regras de página. Quando os apps para iPhone e Android forem lançados, você entrará diretamente no site móvel oficial do Instagram (<code>instagram.com</code>) em uma visualização de navegador no próprio aparelho, e sua sessão ficará salva localmente no celular, sujeita à política de privacidade e aos termos da Meta/Instagram.</p>
 
     <h2>3. A única requisição de rede feita pelo Socialess</h2>
-    <p>Para manter os filtros funcionando quando o Instagram muda o layout, tanto os aplicativos quanto a extensão do Chrome baixam periodicamente um arquivo público de configuração (<code>https://www.socialess.app/rules.json</code>). Ele contém apenas dados não executáveis (seletores CSS, prefixos de rota e rótulos de texto) — nunca código remoto executável. A requisição não envia conta, identificador pessoal nem estatísticas de uso.</p>
+    <p>Para manter os filtros funcionando quando o Instagram muda o layout, a extensão para Chrome (e os futuros apps para iPhone e Android) baixa periodicamente um arquivo público de configuração (<code>https://www.socialess.app/rules.json</code>). Ele contém apenas dados não executáveis (seletores CSS, prefixos de rota e rótulos de texto) — nunca código remoto executável. A requisição não envia conta, identificador pessoal nem estatísticas de uso.</p>
 
     <h2>4. Privacidade da extensão para Chrome</h2>
-    <p>A extensão gratuita do Socialess para Chrome funciona inteiramente no seu navegador. Os filtros, o Resumo local e os horários de Tempo Livre ficam salvos apenas em <code>chrome.storage.local</code> no seu computador e nunca são enviados para fora. As permissões do navegador (<code>storage</code>, <code>alarms</code>, <code>declarativeNetRequest</code> e acesso a <code>instagram.com</code> e <code>socialess.app</code>) servem apenas para ocultar distrações, aplicar seus horários de foco e atualizar o <code>rules.json</code>.</p>
+    <p>A extensão gratuita para sempre do Socialess para Chrome funciona inteiramente no seu navegador. Os filtros, o Resumo local e os horários de Tempo livre ficam salvos apenas em <code>chrome.storage.local</code> no seu computador e nunca são enviados para fora. As permissões do navegador (<code>storage</code>, <code>alarms</code>, <code>declarativeNetRequest</code> e acesso a <code>instagram.com</code> e <code>socialess.app</code>) servem apenas para ocultar distrações, aplicar seus horários de foco e atualizar o <code>rules.json</code>.</p>
 
-    <h2>5. Assinaturas e cobrança (futuros apps de iPhone e Android)</h2>
-    <p>A extensão para Chrome é gratuita. Quando os apps para iPhone e Android forem lançados, o período de teste grátis e as assinaturas serão processados integralmente pela <strong>Apple App Store</strong> ou pelo <strong>Google Play</strong>. Nunca teremos acesso ao número do seu cartão ou dados de pagamento, recebendo apenas relatórios agregados e anônimos das lojas.</p>
+    <h2>5. Assinaturas e cobrança (futuros apps para iPhone e Android)</h2>
+    <p>A extensão para Chrome é grátis para sempre. Os apps para iPhone e Android estão em construção e ainda não estão disponíveis nas lojas. Quando forem lançados, o teste grátis de 7 dias e as assinaturas pagas serão processados integralmente pela <strong>Apple App Store</strong> ou pelo <strong>Google Play</strong>. Nunca teremos acesso ao número do seu cartão ou dados de pagamento, recebendo apenas relatórios agregados e anônimos das lojas.</p>
 
-    <h2>6. Permissões do aparelho (Tempo Livre nos apps móveis)</h2>
-    <p>Quando os apps móveis forem lançados, se você ativar o Tempo Livre para bloquear o app oficial do Instagram em horários escolhidos, o app solicitará a permissão nativa do Tempo de Uso (no iPhone) ou de sobreposição/uso de apps (no Android). Essas permissões funcionam exclusivamente no seu celular para exibir a tela de pausa e nunca enviam dados para fora do aparelho.</p>
+    <h2>6. Permissões do aparelho (Tempo livre nos futuros apps móveis)</h2>
+    <p>Quando os apps para iPhone e Android forem lançados, se você ativar o Tempo livre para bloquear o app oficial do Instagram em horários escolhidos, o app solicitará a permissão do Tempo de Uso (no iPhone) ou de sobreposição/uso de apps (no Android). Essas permissões vão funcionar exclusivamente no seu celular para exibir a tela de pausa e nunca vão enviar dados para fora do aparelho.</p>
 
     <h2>7. Privacidade do site</h2>
     <p>O site <code>www.socialess.app</code> não usa pixels de anúncio nem cookies de rastreamento. Usamos o <strong>Cloudflare Web Analytics</strong> sem cookies apenas para acompanhar visualizações agregadas e origens de acesso — sem dados pessoais nem rastreamento entre sites. O navegador também salva sua preferência de idioma (<code>socialess_lang</code>) localmente no <code>localStorage</code>.</p>
 
     <h2>8. E-mails de suporte e fila de espera (iPhone e Android)</h2>
-    <p>Se você escrever para <a href="mailto:hello@socialess.app">hello@socialess.app</a> ou deixar seu e-mail e dispositivo (iPhone ou Android) na fila de espera de acesso antecipado, usaremos seu contato exclusivamente para responder você ou avisar quando o acesso antecipado do app abrir. Não fazemos spam, não compartilhamos contatos com terceiros e você pode pedir a exclusão a qualquer momento.</p>
+    <p>Se você entrar na nossa fila de espera, armazenamos seu endereço de e-mail, plataforma escolhida (iPhone ou Android), idioma e a página de origem do cadastro em uma planilha privada no Google Sheets. Usamos esses dados exclusivamente para enviar um único convite de acesso antecipado antes do lançamento público — nunca para listas de marketing nem compartilhamento com terceiros. Mantemos seu registro apenas até o envio do convite de lançamento ou até você pedir a exclusão. Para excluir seus dados a qualquer momento (ou falar com o suporte), escreva para <a href="mailto:hello@socialess.app">hello@socialess.app</a>.</p>
 
     <h2>9. Atualizações e contato</h2>
     <p>Se atualizarmos esta política, mudaremos a data no topo desta página e explicaremos qualquer alteração relevante com clareza. Dúvidas? Escreva para <a href="mailto:hello@socialess.app">hello@socialess.app</a>.</p>
@@ -122,30 +122,30 @@
     <ul>
       <li>Tu usuario, contraseña, cookies ni tokens de sesión de Instagram.</li>
       <li>Tus publicaciones, Stories, Reels, mensajes directos (DMs), me gusta, comentarios ni lista de seguidores.</li>
-      <li>Tus estadísticas de Resumen (tiempo ahorrado o elementos ocultos) ni tus horarios de Tiempo Libre.</li>
+      <li>Tus estadísticas de Resumen (tiempo ahorrado, elementos ocultos o tiempo de uso) ni tus horarios de Tiempo libre.</li>
       <li>Identificadores publicitarios, SDKs de analítica conductual ni cookies de rastreo de terceros.</li>
     </ul>
 
     <h2>2. Cómo funciona el inicio de sesión en Instagram</h2>
-    <p>Al iniciar sesión en Instagram dentro de Socialess, interactúas directamente con el sitio móvil oficial de Instagram (<code>instagram.com</code>) en una vista de navegador local en tu teléfono. Tu sesión permanece en tu dispositivo, sujeta a la política de privacidad de Meta/Instagram. Socialess oculta las distracciones únicamente de forma local.</p>
+    <p>En la extensión para Chrome, navegas en <code>instagram.com</code> directamente desde tu navegador; Socialess nunca toca tu inicio de sesión y solo oculta distracciones localmente con CSS y reglas de página. Cuando se lancen las apps para iPhone y Android, iniciarás sesión directamente en el sitio móvil oficial de Instagram (<code>instagram.com</code>) dentro de una vista de navegador en tu dispositivo, de modo que tu sesión permanecerá localmente en tu teléfono, sujeta a la política de privacidad y los términos de Meta/Instagram.</p>
 
     <h2>3. La única solicitud de red que realiza Socialess</h2>
-    <p>Para mantener activos los filtros cuando Instagram cambia su diseño, tanto las apps móviles como la extensión de Chrome descargan periódicamente un pequeño archivo público de reglas (<code>https://www.socialess.app/rules.json</code>). Contiene solo datos no ejecutables (selectores CSS, prefijos de ruta y etiquetas de texto) — nunca código remoto ejecutable. La solicitud no incluye identificadores de usuario ni estadísticas.</p>
+    <p>Para mantener activos los filtros cuando Instagram cambia su diseño, la extensión para Chrome (y las futuras apps para iPhone y Android) descarga periódicamente un pequeño archivo público de reglas (<code>https://www.socialess.app/rules.json</code>). Contiene solo datos no ejecutables (selectores CSS, prefijos de ruta y etiquetas de texto) — nunca código remoto ejecutable. La solicitud no incluye identificadores de usuario ni estadísticas.</p>
 
-    <h2>4. Privacidad de la extensión de Chrome</h2>
-    <p>La extensión gratuita de Socialess para Chrome funciona completamente en tu navegador. Los interruptores de filtros, los contadores locales de Resumen y los horarios de Tiempo Libre se guardan solo en <code>chrome.storage.local</code> en tu equipo y nunca se transmiten fuera. Sus permisos (<code>storage</code>, <code>alarms</code>, <code>declarativeNetRequest</code> y acceso a <code>instagram.com</code> y <code>socialess.app</code>) se usan únicamente para ocultar distracciones, aplicar tus horarios locales y actualizar <code>rules.json</code>.</p>
+    <h2>4. Privacidad de la extensión para Chrome</h2>
+    <p>La extensión gratis para siempre de Socialess para Chrome funciona completamente en tu navegador. Los interruptores de filtros, los contadores locales de Resumen y los horarios de Tiempo libre se guardan solo en <code>chrome.storage.local</code> en tu equipo y nunca se transmiten fuera. Sus permisos (<code>storage</code>, <code>alarms</code>, <code>declarativeNetRequest</code> y acceso a <code>instagram.com</code> y <code>socialess.app</code>) se usan únicamente para ocultar distracciones, aplicar tus horarios locales y actualizar <code>rules.json</code>.</p>
 
-    <h2>5. Suscripciones y facturación (próximas apps de iPhone y Android)</h2>
-    <p>La extensión de Chrome es gratuita. Cuando se lancen las apps para iPhone y Android, las pruebas gratuitas y suscripciones se procesarán íntegramente a través de <strong>Apple App Store</strong> o <strong>Google Play</strong>. Nunca veremos tu tarjeta ni tus datos de facturación; solo recibiremos informes agregados y anónimos de las tiendas.</p>
+    <h2>5. Suscripciones y facturación (futuras apps para iPhone y Android)</h2>
+    <p>La extensión para Chrome es gratis para siempre. Las apps para iPhone y Android están en desarrollo y aún no están disponibles en ninguna tienda. Cuando se lancen, la prueba gratuita de 7 días y las suscripciones de pago se procesarán íntegramente a través de <strong>Apple App Store</strong> o <strong>Google Play</strong>. Nunca veremos tu tarjeta ni tus datos de facturación; solo recibiremos informes agregados y anónimos de las tiendas.</p>
 
-    <h2>6. Permisos del dispositivo (Tiempo Libre en móvil)</h2>
-    <p>Cuando se lancen las apps móviles, si activas Tiempo Libre para bloquear la app oficial de Instagram, la app solicitará el permiso de Tiempo en Pantalla (en iPhone) o el permiso de uso/superposición (en Android). Estos permisos funcionarán solo en tu teléfono y nunca enviarán datos fuera de tu dispositivo.</p>
+    <h2>6. Permisos del dispositivo (Tiempo libre en las futuras apps móviles)</h2>
+    <p>Cuando se lancen las apps para iPhone y Android, si activas Tiempo libre para bloquear la app oficial de Instagram en tus horarios de enfoque, la app solicitará el permiso de Tiempo en Pantalla (en iPhone) o el permiso de uso/superposición (en Android). Estos permisos funcionarán solo en tu teléfono y nunca enviarán datos fuera de tu dispositivo.</p>
 
     <h2>7. Privacidad del sitio web</h2>
     <p>El sitio <code>www.socialess.app</code> no usa píxeles publicitarios ni cookies de rastreo. Usamos <strong>Cloudflare Web Analytics</strong> sin cookies únicamente para ver visitas agregadas y orígenes de tráfico, sin datos personales ni rastreo entre sitios. Tu navegador también guarda localmente tu idioma elegido (<code>socialess_lang</code>) en <code>localStorage</code>.</p>
 
     <h2>8. Correos de soporte y lista de espera (iPhone y Android)</h2>
-    <p>Si nos escribes a <a href="mailto:hello@socialess.app">hello@socialess.app</a> o dejas tu correo y plataforma (iPhone o Android) en la lista de espera de acceso anticipado, lo usaremos únicamente para responderte o avisarte cuando se abra el acceso anticipado de la app móvil. Nunca vendemos correos ni enviamos spam, y puedes pedir su eliminación en cualquier momento.</p>
+    <p>Si te unes a nuestra lista de espera, guardamos tu correo electrónico, la plataforma elegida (iPhone o Android), el idioma y la página desde la que te registraste en una hoja privada de Google Sheets. Usamos estos datos únicamente para enviarte una única invitación de acceso anticipado antes del lanzamiento público —nunca para listas de marketing ni para compartirlos con terceros. Conservamos tu registro solo hasta enviar la invitación de lanzamiento o hasta que nos pidas eliminarlo. Para borrar tus datos en cualquier momento (o escribirnos por soporte), envía un correo a <a href="mailto:hello@socialess.app">hello@socialess.app</a>.</p>
 
     <h2>9. Cambios y contacto</h2>
     <p>Si actualizamos esta política, cambiaremos la fecha superior y explicaremos cualquier modificación importante. ¿Preguntas? Escribe a <a href="mailto:hello@socialess.app">hello@socialess.app</a>.</p>
@@ -171,9 +171,9 @@
 <script>
 (function(){
   var T = {
-    en:{lang:'en',title:'Privacy Policy · Socialess',navHow:'How it works',navWaitlist:'Waitlist',navUpdates:'Filter status',cta:'Free on Chrome',eyebrow:'Privacy Policy',h1:'Your feed and messages never touch our servers.',lead:'We built Socialess so you never pay with your attention or personal data. Here is exactly what stays on your phone or browser and what leaves it.',updated:'Last updated: December 15, 2026',tldrTitle:'The short version',tldrBody:'No Socialess account. No analytics SDKs. No ad trackers. Whether you use the iPhone & Android app or the free Chrome extension, you log in directly on Instagram’s official website, and all filtering, Insights counts, and Free Time schedules stay strictly on your device.',home:'Home',terms:'Terms',privacy:'Privacy',press:'Press',disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.',bahiaNote:'Made with love in Bahia.'},
-    pt:{lang:'pt-BR',title:'Política de Privacidade · Socialess',navHow:'Como funciona',navWaitlist:'Fila de espera',navUpdates:'Status dos filtros',cta:'Grátis no Chrome',eyebrow:'Política de Privacidade',h1:'Seu feed e suas mensagens nunca passam pelos nossos servidores.',lead:'Criamos o Socialess para você nunca pagar com sua atenção ou seus dados pessoais. Veja exatamente o que fica no seu celular ou navegador.',updated:'Última atualização: 15 de dezembro de 2026',tldrTitle:'Resumo direto',tldrBody:'Sem conta no Socialess. Sem SDKs de rastreamento. Sem anúncios. Tanto no app de iPhone e Android quanto na extensão gratuita do Chrome, você entra direto no site oficial do Instagram e os filtros, o Resumo e o Tempo Livre ficam só no seu dispositivo.',home:'Início',terms:'Termos',privacy:'Privacidade',press:'Imprensa',disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.',bahiaNote:'Feito com amor na Bahia.'},
-    es:{lang:'es',title:'Política de Privacidad · Socialess',navHow:'Cómo funciona',navWaitlist:'Lista de espera',navUpdates:'Estado de filtros',cta:'Gratis en Chrome',eyebrow:'Política de Privacidad',h1:'Tu feed y tus mensajes nunca pasan por nuestros servidores.',lead:'Creamos Socialess para que nunca pagues con tu atención ni tus datos personales. Esto es exactamente lo que se queda en tu teléfono o navegador.',updated:'Última actualización: 15 de diciembre de 2026',tldrTitle:'En pocas palabras',tldrBody:'Sin cuenta en Socialess. Sin analíticas. Sin rastreadores. Tanto en la app de iPhone y Android como en la extensión gratuita de Chrome, inicias sesión directamente en el sitio oficial de Instagram y todos los filtros, el Resumen y el Tiempo Libre se quedan solo en tu dispositivo.',home:'Inicio',terms:'Términos',privacy:'Privacidad',press:'Prensa',disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.',bahiaNote:'Hecho con amor en Bahía.'}
+    en:{lang:'en',title:'Privacy Policy · Socialess',navHow:'How it works',navWaitlist:'Waitlist',navUpdates:'Filter status',cta:'Free on Chrome',eyebrow:'Privacy Policy',h1:'Your feed and messages never touch our servers.',lead:'We built Socialess so you never pay with your attention or personal data. Here is exactly what stays on your device and what leaves it.',updated:'Last updated: December 16, 2026',tldrTitle:'The short version',tldrBody:'No Socialess account. No analytics SDKs. No ad trackers. In our free Chrome extension—and in our upcoming iPhone & Android apps (in the works)—you log in directly on Instagram’s official website, and all filtering, Insights counts, and Free time schedules stay strictly on your device.',home:'Home',terms:'Terms',privacy:'Privacy',press:'Press',disclaimer:'Socialess is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc.',bahiaNote:'Made with love in Bahia.'},
+    pt:{lang:'pt-BR',title:'Política de Privacidade · Socialess',navHow:'Como funciona',navWaitlist:'Fila de espera',navUpdates:'Status dos filtros',cta:'Grátis no Chrome',eyebrow:'Política de Privacidade',h1:'Seu feed e suas mensagens nunca passam pelos nossos servidores.',lead:'Criamos o Socialess para você nunca pagar com sua atenção ou seus dados pessoais. Veja exatamente o que fica no seu dispositivo e o que sai dele.',updated:'Última atualização: 16 de dezembro de 2026',tldrTitle:'Resumo direto',tldrBody:'Sem conta no Socialess. Sem SDKs de rastreamento. Sem anúncios. Na extensão gratuita para Chrome — e nos apps para iPhone e Android em construção — você entra direto no site oficial do Instagram, e os filtros, o Resumo e o Tempo livre ficam só no seu dispositivo.',home:'Início',terms:'Termos',privacy:'Privacidade',press:'Imprensa',disclaimer:'O Socialess não é afiliado, endossado nem patrocinado pelo Instagram ou pela Meta. Instagram é uma marca registrada da Meta Platforms, Inc.',bahiaNote:'Feito com amor na Bahia.'},
+    es:{lang:'es',title:'Política de Privacidad · Socialess',navHow:'Cómo funciona',navWaitlist:'Lista de espera',navUpdates:'Estado de filtros',cta:'Gratis en Chrome',eyebrow:'Política de Privacidad',h1:'Tu feed y tus mensajes nunca pasan por nuestros servidores.',lead:'Creamos Socialess para que nunca pagues con tu atención ni tus datos personales. Esto es exactamente lo que se queda en tu dispositivo y lo que sale de él.',updated:'Última actualización: 16 de diciembre de 2026',tldrTitle:'En pocas palabras',tldrBody:'Sin cuenta en Socialess. Sin SDKs de analítica. Sin rastreadores de anuncios. En la extensión gratuita para Chrome —y en las apps para iPhone y Android en desarrollo— inicias sesión directamente en el sitio oficial de Instagram, y los filtros, el Resumen y el Tiempo libre se quedan solo en tu dispositivo.',home:'Inicio',terms:'Términos',privacy:'Privacidad',press:'Prensa',disclaimer:'Socialess no está afiliada, respaldada ni patrocinada por Instagram ni por Meta. Instagram es una marca registrada de Meta Platforms, Inc.',bahiaNote:'Hecho con amor en Bahía.'}
   };
   function detect(){
     try{var q=new URLSearchParams(location.search).get('lang');if(q&&T[q.toLowerCase()])return q.toLowerCase();}catch(e){}
@@ -189,6 +189,8 @@
     document.title=d.title;
     document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});
     document.querySelectorAll('[data-lang-block]').forEach(function(el){el.hidden=el.getAttribute('data-lang-block')!==code;});
+    var wlBase=code==='pt'?'../pt/':code==='es'?'../es/':'../';
+    document.querySelectorAll('[data-waitlist-link]').forEach(function(a){a.href=wlBase+'?src=privacy#waitlist';});
     document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===code?'true':'false');});
     if(save){try{localStorage.setItem('socialess_lang',code);}catch(e){}}
   }
