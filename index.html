@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Socialess · Remember when Instagram was fun</title>
 <meta name="description" content="Your DMs, Stories, and Search intact—and a feed you can finish in five minutes. Socialess leaves behind Reels, ads, suggested and already-seen posts so you see only people you choose to follow.">
-<meta name="theme-color" content="#FDFBF5">
+<meta name="theme-color" content="#FBF6EA">
 <link rel="canonical" href="https://www.socialess.app/">
 <link rel="alternate" hreflang="en" href="https://www.socialess.app/">
 <link rel="alternate" hreflang="pt" href="https://www.socialess.app/pt/">
@@ -23,9 +23,10 @@
 <style>
 :root{
   --paper:#FBF6EA;
-  --paper-card:#FFFDF6;
+  --paper-card:#FFFDF7;
   --paper-band:#F3ECDC;
-  --section-alt:#FDFBF5;
+  --section-alt:#FBF6EA;
+  --section-warm:#F3ECDC;
   --ink:#1A1D2B;
   --muted:#5C5850;
   --cobalt:#1F3FBF;
@@ -276,9 +277,9 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-badges{flex-direction:row !important}
 }
 
-/* Features section inside full-bleed feathered warm off-white band */
+/* Features section inside full-bleed feathered deeper off-white band */
 .lp-tools-band{
-  background:linear-gradient(to bottom, var(--section-alt) 0%, var(--paper) 72px, var(--paper) calc(100% - 72px), var(--section-alt) 100%);
+  background:linear-gradient(to bottom, var(--section-alt) 0%, var(--section-warm) 72px, var(--section-warm) calc(100% - 72px), var(--section-alt) 100%);
   padding:clamp(80px, 7.5vw, 112px) 0;
 }
 .lp-tools{
@@ -323,6 +324,162 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   height:auto;
   margin:0 auto;
 }
+.lp-win-stage{
+  position:relative;
+  width:clamp(98px, 8.6vw, 118px);
+  aspect-ratio:520 / 688;
+  margin:0 auto;
+  overflow:visible;
+  cursor:pointer;
+  contain:layout style;
+  -webkit-tap-highlight-color:transparent;
+}
+.lp-win-vista{
+  position:absolute;
+  left:24.8%;
+  top:13.5%;
+  width:50%;
+  height:67.8%;
+  border-radius:50% 50% 0 0 / 27.8% 27.8% 0 0;
+  overflow:hidden;
+  background:linear-gradient(180deg, #EDF3FC 0%, #F9F4E6 52%, #FBF6EA 100%);
+  z-index:1;
+  transform:translateZ(0);
+}
+.lp-win-vista-img{
+  position:absolute;
+  inset:-6% 0;
+  width:100%;
+  height:112%;
+  object-fit:cover;
+  object-position:44% 86%;
+  display:block;
+  will-change:transform;
+  transform:translate3d(0, 6px, 0) scale(1.06);
+}
+.lp-win-sun{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 92% 58% at 50% 16%, rgba(255,253,246,.72) 0%, rgba(251,246,234,.20) 56%, rgba(251,246,234,0) 100%);
+  opacity:0;
+  will-change:opacity, transform;
+  transform:scale(.92);
+  pointer-events:none;
+}
+.lp-win-shade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(16, 30, 72, .52) 0%, rgba(20, 36, 82, .30) 100%);
+  opacity:.95;
+  will-change:opacity;
+  pointer-events:none;
+}
+.lp-win-vista::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 4px 9px rgba(24, 42, 94, .16), inset 0 0 0 1px rgba(31, 63, 191, .10);
+  pointer-events:none;
+}
+.lp-win-frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:2;
+  pointer-events:none;
+}
+.lp-win-cast{
+  position:absolute;
+  top:14.5%;
+  width:24%;
+  height:66%;
+  z-index:2;
+  opacity:0;
+  will-change:opacity, transform;
+  pointer-events:none;
+}
+.lp-win-cast-l{
+  left:1%;
+  border-radius:42% 0 0 6px / 22% 0 0 6px;
+  background:radial-gradient(ellipse 95% 60% at 96% 52%, rgba(20, 36, 84, .22) 0%, rgba(20, 36, 84, .08) 54%, rgba(20, 36, 84, 0) 100%);
+  transform-origin:100% 50%;
+  transform:scaleX(.25);
+}
+.lp-win-cast-r{
+  right:1%;
+  border-radius:0 42% 6px 0 / 0 22% 6px 0;
+  background:radial-gradient(ellipse 95% 60% at 4% 52%, rgba(20, 36, 84, .22) 0%, rgba(20, 36, 84, .08) 54%, rgba(20, 36, 84, 0) 100%);
+  transform-origin:0% 50%;
+  transform:scaleX(.25);
+}
+.lp-win-shutters{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  perspective:540px;
+  perspective-origin:50% 48%;
+  pointer-events:none;
+}
+.lp-win-shutter{
+  position:absolute;
+  top:13.55%;
+  width:25%;
+  height:67.73%;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.lp-win-shutter-l{
+  left:24.85%;
+  transform-origin:0% 50%;
+  transform:rotateY(0deg);
+}
+.lp-win-shutter-r{
+  left:49.75%;
+  transform-origin:100% 50%;
+  transform:rotateY(0deg);
+}
+.lp-win-face{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.lp-win-face-front{
+  transform:translateZ(1px);
+}
+.lp-win-face-back{
+  transform:rotateY(180deg) translateZ(1px);
+}
+.lp-win-edge{
+  position:absolute;
+  top:.4%;
+  bottom:.4%;
+  width:2px;
+  background:linear-gradient(90deg, #355898 0%, #6D91C9 50%, #3A5E9E 100%);
+  pointer-events:none;
+}
+.lp-win-edge-l{
+  right:-1px;
+  transform:rotateY(90deg);
+}
+.lp-win-edge-r{
+  left:-1px;
+  transform:rotateY(-90deg);
+}
+@media (prefers-reduced-motion: reduce){
+  .lp-win-shutter-l{transform:rotateY(-122deg)}
+  .lp-win-shutter-r{transform:rotateY(122deg)}
+  .lp-win-vista-img{transform:translate3d(0, 0, 0) scale(1)}
+  .lp-win-shade{opacity:.06}
+  .lp-win-sun{opacity:.82;transform:scale(1)}
+  .lp-win-cast{opacity:.75;transform:scaleX(1)}
+}
 .lp-steps-grid{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
@@ -337,7 +494,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   padding:24px 26px;
   border:1px solid var(--border);
   border-radius:var(--radius-card);
-  background:#FFFFFF;
+  background:var(--paper-card);
   box-shadow:var(--shadow-card);
   box-sizing:border-box;
 }
@@ -429,9 +586,9 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-price-card{padding:28px 22px}
 }
 
-/* Point 4: Centered editorial FAQ column inside feathered warm band matching #how */
+/* Point 4: Centered editorial FAQ column inside feathered deeper off-white band */
 .lp-faq{
-  background:linear-gradient(to bottom, var(--section-alt) 0%, var(--paper) 72px, var(--paper) calc(100% - 72px), var(--section-alt) 100%);
+  background:linear-gradient(to bottom, var(--section-alt) 0%, var(--section-warm) 72px, var(--section-warm) calc(100% - 72px), var(--section-alt) 100%);
   padding:clamp(80px, 7.5vw, 112px) 0;
 }
 .lp-faq-inner{
@@ -742,7 +899,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   padding:4px;
   border:1px solid var(--border);
   border-radius:999px;
-  background:#FFFFFF;
+  background:var(--paper-card);
 }
 .lp-calc-pill{
   border:0;
@@ -801,7 +958,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   padding:5px 12px;
   border:1px solid var(--border);
   border-radius:999px;
-  background:#FFFFFF;
+  background:var(--paper-card);
   font-size:13px;
   line-height:18px;
   color:var(--ink);
@@ -1018,7 +1175,15 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 
 <section id="how" class="lp-steps-band">
 <div style="max-width: 1140px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-<img class="lp-steps-vignette" src="assets/private_window_260w.png" srcset="assets/private_window_260w.png 1x, assets/private_window_520w.png 2x, assets/private_window_780w.png 3x" width="260" height="344" loading="lazy" decoding="async" alt="">
+<div class="lp-win-stage" data-scroll-window aria-hidden="true">
+<div class="lp-win-vista"><img class="lp-win-vista-img" src="assets/quiet_lagoon.png" width="720" height="896" loading="lazy" decoding="async" alt=""><span class="lp-win-sun"></span><span class="lp-win-shade"></span></div>
+<img class="lp-win-frame" src="assets/private_window_frame.png" width="520" height="688" loading="lazy" decoding="async" alt="">
+<span class="lp-win-cast lp-win-cast-l"></span><span class="lp-win-cast lp-win-cast-r"></span>
+<div class="lp-win-shutters">
+<div class="lp-win-shutter lp-win-shutter-l"><img class="lp-win-face lp-win-face-front" src="assets/private_window_shutter_l.png" width="130" height="466" loading="lazy" decoding="async" alt=""><span class="lp-win-edge lp-win-edge-l"></span><img class="lp-win-face lp-win-face-back" src="assets/private_window_shutter_back_l.png" width="130" height="466" loading="lazy" decoding="async" alt=""></div>
+<div class="lp-win-shutter lp-win-shutter-r"><img class="lp-win-face lp-win-face-front" src="assets/private_window_shutter_r.png" width="130" height="466" loading="lazy" decoding="async" alt=""><span class="lp-win-edge lp-win-edge-r"></span><img class="lp-win-face lp-win-face-back" src="assets/private_window_shutter_back_r.png" width="130" height="466" loading="lazy" decoding="async" alt=""></div>
+</div>
+</div>
 <h2 class="lp-h2 lp-how-h2" style="text-align: center; margin-top: 16px"><span data-i18n="howH2a" style="white-space: nowrap">Set up in two minutes.</span> <span data-i18n="howH2b" style="white-space: nowrap">Your data stays with you.</span></h2>
 <div class="lp-steps-grid">
 <div class="lp-step-card"><div class="lp-step-main"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 40px; color: var(--cobalt)">1</div><h3 style="margin: 16px 0 0; font-size: 19px; line-height: 26px; font-weight: 500" data-i18n="s1Title">Add Socialess to Chrome</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 25px; color: var(--muted); text-wrap: pretty" data-i18n="s1Body">Install free on Chrome today—or join the iPhone &amp; Android waitlist for early&nbsp;access.</p></div><div class="lp-step-privacy"><span class="lp-step-key" aria-hidden="true"></span><span data-i18n="s1Priv">No Socialess account.</span></div></div>
@@ -1859,6 +2024,162 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       updatePlanSummary();
     });
   });
+  /* Physics-driven 120fps GPU-composited 3D shutter window in #how */
+  var winStage = document.querySelector('[data-scroll-window]');
+  if (winStage) {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!rm) {
+      var elL = winStage.querySelector('.lp-win-shutter-l');
+      var elR = winStage.querySelector('.lp-win-shutter-r');
+      var elImg = winStage.querySelector('.lp-win-vista-img');
+      var elSun = winStage.querySelector('.lp-win-sun');
+      var elShade = winStage.querySelector('.lp-win-shade');
+      var elCastL = winStage.querySelector('.lp-win-cast-l');
+      var elCastR = winStage.querySelector('.lp-win-cast-r');
+      var winImgs = winStage.querySelectorAll('img');
+      var decoded = false;
+      function predecodeWin(){
+        if (decoded) return;
+        decoded = true;
+        winImgs.forEach(function(im){
+          if (im.loading === 'lazy') im.loading = 'eager';
+          if (im.decode) im.decode().catch(function(){});
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        var preIo = new IntersectionObserver(function(entries){
+          if (entries.some(function(e){ return e.isIntersecting; })) {
+            predecodeWin();
+            preIo.disconnect();
+          }
+        }, { rootMargin: '480px 0px' });
+        preIo.observe(winStage);
+      } else {
+        predecodeWin();
+      }
+
+      var MAX_DEG = 138;
+      var STIFF = 84;
+      var DAMP = 18.4; // critically damped (zeta ~= 1.004)
+      var posL = 0, velL = 0, tgtL = 0;
+      var posR = 0, velR = 0, tgtR = 0;
+      var posP = 0, velP = 0, tgtP = 0;
+      var manual = null, manualY = 0;
+      var rafId = 0, lastTs = 0;
+
+      function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function easeOpen(raw){
+        var s = raw * raw * (3 - 2 * raw);
+        var e = 1 - Math.pow(1 - raw, 2.1);
+        return s * 0.68 + e * 0.32;
+      }
+      function readScrollTargets(){
+        var rect = winStage.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var startY = vh * 0.90;
+        var endY = vh * 0.28;
+        var raw = clamp01((startY - rect.top) / Math.max(1, startY - endY));
+        var p = easeOpen(raw);
+        // Keyhole shutter (right) opens a subtle beat ahead of left shutter
+        tgtR = clamp01(p * 1.07);
+        tgtL = clamp01((p - 0.065) / 0.935);
+        // Continuous gentle horizon parallax across full viewport travel
+        var mid = (rect.top + rect.height * 0.5) / Math.max(1, vh);
+        tgtP = Math.max(-1, Math.min(1, (0.5 - mid) * 2));
+      }
+      function renderWin(l, r, par){
+        var avg = (l + r) * 0.5;
+        if (elL) elL.style.transform = 'rotateY(' + (-l * MAX_DEG).toFixed(3) + 'deg)';
+        if (elR) elR.style.transform = 'rotateY(' + (r * MAX_DEG).toFixed(3) + 'deg)';
+        if (elImg) {
+          var py = ((1 - avg) * 5.5 - par * 4.5).toFixed(2);
+          var sc = (1.06 - avg * 0.055).toFixed(4);
+          elImg.style.transform = 'translate3d(0,' + py + 'px,0) scale(' + sc + ')';
+        }
+        if (elShade) {
+          elShade.style.opacity = Math.pow(1 - avg, 1.35).toFixed(3);
+        }
+        if (elSun) {
+          var sunOp = clamp01((avg - 0.14) / 0.86);
+          elSun.style.opacity = (sunOp * 0.92).toFixed(3);
+          elSun.style.transform = 'scale(' + (0.90 + sunOp * 0.12).toFixed(4) + ')';
+        }
+        if (elCastL) {
+          var cl = clamp01((l - 0.54) / 0.46);
+          elCastL.style.opacity = (cl * 0.95).toFixed(3);
+          elCastL.style.transform = 'scaleX(' + (0.22 + cl * 0.78).toFixed(4) + ')';
+        }
+        if (elCastR) {
+          var cr = clamp01((r - 0.54) / 0.46);
+          elCastR.style.opacity = (cr * 0.95).toFixed(3);
+          elCastR.style.transform = 'scaleX(' + (0.22 + cr * 0.78).toFixed(4) + ')';
+        }
+      }
+      function stepSpring(pos, vel, tgt, dt){
+        var acc = (tgt - pos) * STIFF - vel * DAMP;
+        vel += acc * dt;
+        pos += vel * dt;
+        return [pos, vel];
+      }
+      function tickWin(ts){
+        rafId = 0;
+        var dt = lastTs ? Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)) : 0.016;
+        lastTs = ts;
+        var steps = Math.ceil(dt / 0.008);
+        var h = dt / steps;
+        for (var i = 0; i < steps; i++) {
+          var sL = stepSpring(posL, velL, tgtL, h); posL = sL[0]; velL = sL[1];
+          var sR = stepSpring(posR, velR, tgtR, h); posR = sR[0]; velR = sR[1];
+          var sP = stepSpring(posP, velP, tgtP, h); posP = sP[0]; velP = sP[1];
+        }
+        var done =
+          Math.abs(tgtL - posL) < 0.0003 && Math.abs(velL) < 0.0003 &&
+          Math.abs(tgtR - posR) < 0.0003 && Math.abs(velR) < 0.0003 &&
+          Math.abs(tgtP - posP) < 0.0005 && Math.abs(velP) < 0.0005;
+        if (done) {
+          posL = tgtL; velL = 0;
+          posR = tgtR; velR = 0;
+          posP = tgtP; velP = 0;
+          lastTs = 0;
+          renderWin(clamp01(posL), clamp01(posR), posP);
+          return;
+        }
+        renderWin(clamp01(posL), clamp01(posR), posP);
+        rafId = window.requestAnimationFrame(tickWin);
+      }
+      function startLoop(){
+        if (!rafId) {
+          lastTs = 0;
+          rafId = window.requestAnimationFrame(tickWin);
+        }
+      }
+      function onScroll(){
+        var sy = window.scrollY || window.pageYOffset || 0;
+        if (manual !== null) {
+          if (Math.abs(sy - manualY) < 14) return;
+          manual = null;
+        }
+        readScrollTargets();
+        startLoop();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function(){
+        if (manual === null) { readScrollTargets(); startLoop(); }
+      }, { passive: true });
+      winStage.addEventListener('click', function(){
+        predecodeWin();
+        manualY = window.scrollY || window.pageYOffset || 0;
+        manual = (posL + posR) * 0.5 > 0.5 ? 0 : 1;
+        tgtL = manual;
+        tgtR = manual;
+        startLoop();
+      });
+      // Initial sync with zero jump on load
+      readScrollTargets();
+      posL = tgtL; posR = tgtR; posP = tgtP;
+      renderWin(posL, posR, posP);
+    }
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81c32f5af3d54e5fa4894fa9e77bf899"}'></script><!-- End Cloudflare Web Analytics -->

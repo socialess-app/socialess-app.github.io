@@ -1,8 +1,9 @@
 :root{
   --paper:#FBF6EA;
-  --paper-card:#FFFDF6;
+  --paper-card:#FFFDF7;
   --paper-band:#F3ECDC;
-  --section-alt:#FDFBF5;
+  --section-alt:#FBF6EA;
+  --section-warm:#F3ECDC;
   --ink:#1A1D2B;
   --muted:#5C5850;
   --cobalt:#1F3FBF;
@@ -160,11 +161,11 @@ a:hover{color:var(--ink)}
   padding:26px 28px;
   border:1px solid var(--border);
   border-radius:var(--radius-card);
-  background:#FFFFFF;
+  background:var(--paper-card);
   box-shadow:var(--shadow-card);
 }
 .pg-card-band{
-  background:var(--paper);
+  background:var(--section-warm);
   box-shadow:none;
 }
 .pg-tour-grid{
@@ -177,7 +178,7 @@ a:hover{color:var(--ink)}
   margin:0;
   border:1px solid var(--border);
   border-radius:var(--radius-card);
-  background:#FFFFFF;
+  background:var(--paper-card);
   box-shadow:var(--shadow-card);
   overflow:hidden;
   display:flex;
@@ -213,7 +214,7 @@ a:hover{color:var(--ink)}
   padding:12px;
   border:1px solid var(--border);
   border-radius:var(--radius-card);
-  background:#FFFFFF;
+  background:var(--paper-card);
   box-shadow:var(--shadow-card);
 }
 .pg-compare-figure img{
@@ -339,7 +340,7 @@ a:hover{color:var(--ink)}
   padding:32px;
   border:1px solid var(--border);
   border-radius:var(--radius-card);
-  background:var(--paper);
+  background:var(--section-warm);
   box-shadow:var(--shadow-elevated);
   text-align:center;
 }
@@ -391,7 +392,7 @@ a:hover{color:var(--ink)}
   left:0;
   right:0;
   height:28%;
-  background:linear-gradient(to bottom, var(--section-alt) 0%, rgba(253,251,245,0) 100%);
+  background:linear-gradient(to bottom, var(--section-alt) 0%, rgba(251,246,234,0) 100%);
   z-index:4;
 }
 .pg-wave-layer{
