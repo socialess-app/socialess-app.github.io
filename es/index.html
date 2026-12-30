@@ -170,6 +170,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   gap:16px;
   margin-top:clamp(22px, 3svh, 34px);
 }
+.lp-mob-chrome-note{display:none}
 .lp-btn-primary{
   display:inline-flex;
   align-items:center;
@@ -251,18 +252,58 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
     flex-direction:column;
     align-items:center;
     justify-content:flex-start;
-    gap:24px;
-    padding:12px 24px 0;
+    gap:0;
+    padding:16px 16px 0;
   }
-  .lp-hero-copy{flex:none;width:100%;max-width:520px}
-  .lp-hero-h1{max-width:none;font-size:clamp(38px, 9.5vw, 48px);line-height:1.02;letter-spacing:-0.6px}
-  .lp-hero-lead{margin-top:12px;font-size:15.5px;line-height:24px}
-  .lp-hero-cta{margin-top:18px;gap:12px}
-  .lp-btn-primary{height:46px;padding:0 22px;font-size:15.5px}
-  .lp-btn-secondary{height:46px;padding:0 16px;font-size:14.5px}
+  .lp-hero-copy{display:contents}
+  .lp-hero-h1{order:1;max-width:14ch;margin:0 auto;text-align:center;font-size:clamp(38px, 10vw, 50px);line-height:1.0;letter-spacing:-0.7px;text-wrap:balance}
+  .lp-hero-lead{order:2;max-width:36ch;margin:12px auto 0;padding:0 8px;text-align:center;font-size:15px;line-height:22px;text-wrap:pretty}
+  .lp-hero-phone-wrap{order:3;margin-top:20px}
+  .lp-hero-cta{
+    order:4;
+    width:100%;
+    max-width:none;
+    margin:24px auto 0;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+  }
+  .lp-hero-cta .lp-btn-primary{display:none}
+  .lp-hero-cta .lp-btn-secondary{
+    height:48px;
+    padding:0 30px;
+    gap:8px;
+    background:var(--cobalt);
+    border-color:var(--cobalt);
+    color:var(--paper);
+    font-size:15.5px;
+    font-weight:500;
+    white-space:nowrap;
+    box-shadow:0 6px 18px rgba(31,63,191,.24);
+  }
+  .lp-hero-cta .lp-btn-secondary svg{width:16px;height:16px}
+  .lp-mob-chrome-note{
+    display:block;
+    order:5;
+    margin:12px auto 0;
+    max-width:320px;
+    text-align:center;
+    font-size:13px;
+    line-height:19px;
+    color:var(--muted);
+    text-wrap:balance;
+  }
+  .lp-mob-chrome-note a{
+    color:var(--ink);
+    font-weight:500;
+    text-decoration:underline;
+    text-decoration-color:rgba(26,29,43,.32);
+    text-underline-offset:2.5px;
+  }
   .lp-hero-note{margin-top:10px;font-size:13px;line-height:19px}
-  .lp-phone-slot,.lp-phone-slot-tools{--ps:.75}
-  .lp-wf{height:auto;margin-top:clamp(-24px, -4vw, -10px)}
+  .lp-phone-slot,.lp-phone-slot-tools{--ps:.74}
+  .lp-wf{height:auto;margin-top:clamp(20px, 5vw, 32px)}
   .lp-wf img{height:auto;object-fit:initial}
   .lp-tools-phone{order:2;flex-direction:column;align-items:center;gap:16px}
   .lp-mob-tabs{display:flex !important}
@@ -868,7 +909,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-header nav{gap:12px !important}
   .lp-cta-full{display:none}
   .lp-cta-short{display:inline}
-  .lp-hdr-cta{height:36px;padding:0 13px;font-size:14px;border-radius:11px}
+  .lp-hdr-cta{height:36px;padding:0 15px;font-size:14px;border-radius:999px}
   .lp-lang-trigger{font-size:13.5px}
   .lp-brand-icon{width:28px !important;height:28px !important}
   .lp-brand-name{font-size:18px !important}
@@ -1045,12 +1086,14 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   .lp-tools-band{padding:64px 0}
   .lp-tools{padding:0 24px;gap:28px !important}
   .lp-tools-copy{width:100%;max-width:560px;margin:0 auto}
+  .lp-tools-h2,.lp-tools-copy > .lp-body{text-align:center;margin-left:auto;margin-right:auto}
   .lp-tool-btn{padding:14px 16px;gap:14px}
   .lp-calc-wrap{padding:40px 0 28px}
   .lp-steps-band{padding:52px 0}
   .lp-steps-grid{margin-top:24px;row-gap:14px}
   .lp-steps-footnote{margin-top:20px}
   .lp-faq{padding:68px 0}
+  .lp-faq-inner > .lp-h2{text-align:center}
 }
 </style></head><body>
 <main class="lp-root" data-lang="es" data-fixed-lang="es" data-base="../" style="position: relative; z-index: 0; width: 100%; background: var(--section-alt); font-family: Inter, system-ui, sans-serif; color: var(--ink); overflow-x: clip">
@@ -1067,6 +1110,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <h1 class="lp-hero-h1" data-i18n="heroH1">Remember when Instagram was fun</h1>
 <p class="lp-hero-lead" data-i18n="heroLead">Your DMs, Stories, and Search intact—and a feed you can finish in five minutes. Only posts from people you choose to follow, with no Reels, no ads, and no endless scroll.</p>
 <div class="lp-hero-cta"><a href="../chrome/" class="lp-btn-primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="ctaChrome">Free on Chrome</span></a><a href="#waitlist" class="lp-btn-secondary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><line x1="10.5" y1="18" x2="13.5" y2="18"/></svg><span data-i18n="ctaHero">Join the app waitlist</span></a></div>
+<p class="lp-mob-chrome-note"><span data-i18n="mobChromePre">Ya disponible — </span><a href="../chrome/" data-i18n="mobChromeLink">gratis para siempre en Chrome</a>.</p>
 </div>
 
 <div class="lp-hero-phone-wrap">
@@ -1374,7 +1418,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "en",
       "pageTitle": "Socialess · Remember when Instagram was fun",
       "navHow": "How it works", "navWaitlist": "Waitlist", "navPricing": "Waitlist", "navFaq": "FAQ",
-      "cta": "Free on Chrome", "ctaShort": "Chrome", "ctaHero": "Join the app waitlist", "ctaChrome": "Free on Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Want to use it today on desktop?", "priceChromeLink": "Socialess for Chrome is free →",
+      "cta": "Free on Chrome", "ctaShort": "Chrome", "ctaHero": "Join the app waitlist", "ctaChrome": "Free on Chrome", "mobChromePre": "Already available — ", "mobChromeLink": "free forever on Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Want to use it today on desktop?", "priceChromeLink": "Socialess for Chrome is free →",
       "heroH1": "Remember when Instagram was fun",
       "heroLead": "Your DMs, Stories, and Search intact—and a feed you can finish in five minutes. Only posts from people you choose to follow, with no Reels, no ads, and no endless\u00a0scroll.",
       "platforms": "iPhone & Android in the works",
@@ -1482,7 +1526,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "pt-BR",
       "pageTitle": "Socialess · Lembra quando o Instagram era legal",
       "navHow": "Como funciona", "navWaitlist": "Fila de espera", "navPricing": "Fila de espera", "navFaq": "Dúvidas",
-      "cta": "Grátis no Chrome", "ctaShort": "Chrome", "ctaHero": "Entrar na fila do app", "ctaChrome": "Grátis no Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Quer usar hoje no computador?", "priceChromeLink": "Socialess para Chrome é grátis →",
+      "cta": "Grátis no Chrome", "ctaShort": "Chrome", "ctaHero": "Entrar na fila do app", "ctaChrome": "Grátis no Chrome", "mobChromePre": "Já disponível — ", "mobChromeLink": "grátis para sempre no Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Quer usar hoje no computador?", "priceChromeLink": "Socialess para Chrome é grátis →",
       "heroH1": "Lembra quando o Instagram era legal",
       "heroLead": "Suas DMs, Stories e Busca intactos — e um feed que você termina em cinco minutos. Apenas posts de pessoas que você escolhe seguir, sem Reels, sem anúncios e sem rolagem\u00a0infinita.",
       "platforms": "iPhone e Android em construção",
@@ -1590,7 +1634,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "es",
       "pageTitle": "Socialess · Recuerda cuando Instagram era divertido",
       "navHow": "Cómo funciona", "navWaitlist": "Lista de espera", "navPricing": "Lista de espera", "navFaq": "Preguntas",
-      "cta": "Gratis en Chrome", "ctaShort": "Chrome", "ctaHero": "Unirme a la lista de la app", "ctaChrome": "Gratis en Chrome", "chromeLink": "Chrome", "priceChromePrompt": "¿Quieres usarlo hoy en computadora?", "priceChromeLink": "Socialess para Chrome es gratis →",
+      "cta": "Gratis en Chrome", "ctaShort": "Chrome", "ctaHero": "Unirme a la lista de la app", "ctaChrome": "Gratis en Chrome", "mobChromePre": "Ya disponible — ", "mobChromeLink": "gratis para siempre en Chrome", "chromeLink": "Chrome", "priceChromePrompt": "¿Quieres usarlo hoy en computadora?", "priceChromeLink": "Socialess para Chrome es gratis →",
       "heroH1": "Recuerda cuando Instagram era divertido",
       "heroLead": "Tus DMs, Stories y Búsqueda intactos — y un feed que puedes terminar en cinco minutos. Solo publicaciones de personas que eliges seguir, sin Reels, sin anuncios y sin scroll\u00a0infinito.",
       "platforms": "iPhone y Android en desarrollo",
