@@ -170,7 +170,20 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   gap:16px;
   margin-top:clamp(22px, 3svh, 34px);
 }
-.lp-mob-chrome-note{display:none}
+.lp-mob-chrome-note{
+  margin:14px 0 0;
+  font-size:13.5px;
+  line-height:20px;
+  color:var(--muted);
+}
+.lp-mob-chrome-note a{
+  color:var(--ink);
+  font-weight:500;
+  text-decoration:underline;
+  text-decoration-color:rgba(26,29,43,.32);
+  text-underline-offset:2.5px;
+}
+.lp-mob-chrome-note a:hover{color:var(--cobalt);text-decoration-color:var(--cobalt)}
 .lp-btn-primary{
   display:inline-flex;
   align-items:center;
@@ -284,22 +297,13 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
   }
   .lp-hero-cta .lp-btn-secondary svg{width:16px;height:16px}
   .lp-mob-chrome-note{
-    display:block;
     order:5;
     margin:12px auto 0;
     max-width:320px;
     text-align:center;
     font-size:13px;
     line-height:19px;
-    color:var(--muted);
     text-wrap:balance;
-  }
-  .lp-mob-chrome-note a{
-    color:var(--ink);
-    font-weight:500;
-    text-decoration:underline;
-    text-decoration-color:rgba(26,29,43,.32);
-    text-underline-offset:2.5px;
   }
   .lp-hero-note{margin-top:10px;font-size:13px;line-height:19px}
   .lp-phone-slot,.lp-phone-slot-tools{--ps:.74}
@@ -1101,7 +1105,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <div class="lp-first-screen">
 <header class="lp-header">
 <a href="#" style="display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; flex: none"><img class="lp-brand-icon" src="../assets/icon-192.png" alt="" style="width: 32px; height: 32px; display: block"><span class="lp-brand-name" style="font-size: 19px; font-weight: 500">Socialess</span></a>
-<nav style="display: flex; align-items: center; gap: 20px"><span class="lp-links" style="display: flex; gap: 22px"><a href="#how" data-i18n="navHow" style="font-size: 15px; color: var(--ink); text-decoration: none">How it works</a><a href="#faq" data-i18n="navFaq" style="font-size: 15px; color: var(--ink); text-decoration: none">FAQ</a><a href="#waitlist" data-i18n="navWaitlist" style="font-size: 15px; color: var(--ink); text-decoration: none">Waitlist</a></span><div class="lp-lang-wrap"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div><a href="../chrome/" class="lp-hdr-cta"><span class="lp-cta-full" data-i18n="cta">Free on Chrome</span><span class="lp-cta-short" data-i18n="ctaShort">Chrome</span></a></nav>
+<nav style="display: flex; align-items: center; gap: 20px"><span class="lp-links" style="display: flex; gap: 22px"><a href="#how" data-i18n="navHow" style="font-size: 15px; color: var(--ink); text-decoration: none">How it works</a><a href="#faq" data-i18n="navFaq" style="font-size: 15px; color: var(--ink); text-decoration: none">FAQ</a><a href="#waitlist" data-i18n="navWaitlist" style="font-size: 15px; color: var(--ink); text-decoration: none">Waitlist</a></span><div class="lp-lang-wrap"><button type="button" class="lp-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Language" data-lang-toggle><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg><span data-lang-code>EN</span><svg class="lp-lang-chev" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"/></svg></button><div class="lp-lang-menu" role="menu" data-lang-menu style="display: none"><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="true" data-set-lang="en"><span>English</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="pt"><span>Português</span><span class="lp-lang-dot" aria-hidden="true"></span></button><button type="button" class="lp-lang-opt" role="menuitemradio" aria-checked="false" data-set-lang="es"><span>Español</span><span class="lp-lang-dot" aria-hidden="true"></span></button></div></div><a href="../chrome/" class="lp-hdr-cta"><span class="lp-cta-full" data-i18n="cta">Use on Chrome</span><span class="lp-cta-short" data-i18n="ctaShort">Chrome</span></a></nav>
 </header>
 
 <section class="lp-hero">
@@ -1109,7 +1113,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
 <div class="lp-hero-copy">
 <h1 class="lp-hero-h1" data-i18n="heroH1">Remember when Instagram was fun</h1>
 <p class="lp-hero-lead" data-i18n="heroLead">Your DMs, Stories, and Search intact—and a feed you can finish in five minutes. Only posts from people you choose to follow, with no Reels, no ads, and no endless scroll.</p>
-<div class="lp-hero-cta"><a href="../chrome/" class="lp-btn-primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="ctaChrome">Free on Chrome</span></a><a href="#waitlist" class="lp-btn-secondary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><line x1="10.5" y1="18" x2="13.5" y2="18"/></svg><span data-i18n="ctaHero">Join the app waitlist</span></a></div>
+<div class="lp-hero-cta"><a href="../chrome/" class="lp-btn-primary"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="8.4" x2="20.8" y2="8.4"/><line x1="8.9" y1="13.8" x2="4.5" y2="6.2"/><line x1="15.1" y1="13.8" x2="10.7" y2="21.4"/></svg><span data-i18n="ctaChrome">Available on Chrome today</span></a><a href="#waitlist" class="lp-btn-secondary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><line x1="10.5" y1="18" x2="13.5" y2="18"/></svg><span data-i18n="ctaHero">Join the app waitlist</span></a></div>
 <p class="lp-mob-chrome-note"><span data-i18n="mobChromePre">Ya disponible — </span><a href="../chrome/" data-i18n="mobChromeLink">gratis para siempre en Chrome</a>.</p>
 </div>
 
@@ -1418,7 +1422,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "en",
       "pageTitle": "Socialess · Remember when Instagram was fun",
       "navHow": "How it works", "navWaitlist": "Waitlist", "navPricing": "Waitlist", "navFaq": "FAQ",
-      "cta": "Free on Chrome", "ctaShort": "Chrome", "ctaHero": "Join the app waitlist", "ctaChrome": "Free on Chrome", "mobChromePre": "Already available — ", "mobChromeLink": "free forever on Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Want to use it today on desktop?", "priceChromeLink": "Socialess for Chrome is free →",
+      "cta": "Use on Chrome", "ctaShort": "Chrome", "ctaHero": "Join the app waitlist", "ctaChrome": "Available on Chrome today", "mobChromePre": "Already available — ", "mobChromeLink": "free forever on Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Want to use it today on desktop?", "priceChromeLink": "Socialess for Chrome is free →",
       "heroH1": "Remember when Instagram was fun",
       "heroLead": "Your DMs, Stories, and Search intact—and a feed you can finish in five minutes. Only posts from people you choose to follow, with no Reels, no ads, and no endless\u00a0scroll.",
       "platforms": "iPhone & Android in the works",
@@ -1526,7 +1530,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "pt-BR",
       "pageTitle": "Socialess · Lembra quando o Instagram era legal",
       "navHow": "Como funciona", "navWaitlist": "Fila de espera", "navPricing": "Fila de espera", "navFaq": "Dúvidas",
-      "cta": "Grátis no Chrome", "ctaShort": "Chrome", "ctaHero": "Entrar na fila do app", "ctaChrome": "Grátis no Chrome", "mobChromePre": "Já disponível — ", "mobChromeLink": "grátis para sempre no Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Quer usar hoje no computador?", "priceChromeLink": "Socialess para Chrome é grátis →",
+      "cta": "Usar no Chrome", "ctaShort": "Chrome", "ctaHero": "Entrar na fila do app", "ctaChrome": "Disponível no Chrome hoje", "mobChromePre": "Já disponível — ", "mobChromeLink": "grátis para sempre no Chrome", "chromeLink": "Chrome", "priceChromePrompt": "Quer usar hoje no computador?", "priceChromeLink": "Socialess para Chrome é grátis →",
       "heroH1": "Lembra quando o Instagram era legal",
       "heroLead": "Suas DMs, Stories e Busca intactos — e um feed que você termina em cinco minutos. Apenas posts de pessoas que você escolhe seguir, sem Reels, sem anúncios e sem rolagem\u00a0infinita.",
       "platforms": "iPhone e Android em construção",
@@ -1634,7 +1638,7 @@ a{color:var(--cobalt)}a:hover{color:var(--ink)}
       "htmlLang": "es",
       "pageTitle": "Socialess · Recuerda cuando Instagram era divertido",
       "navHow": "Cómo funciona", "navWaitlist": "Lista de espera", "navPricing": "Lista de espera", "navFaq": "Preguntas",
-      "cta": "Gratis en Chrome", "ctaShort": "Chrome", "ctaHero": "Unirme a la lista de la app", "ctaChrome": "Gratis en Chrome", "mobChromePre": "Ya disponible — ", "mobChromeLink": "gratis para siempre en Chrome", "chromeLink": "Chrome", "priceChromePrompt": "¿Quieres usarlo hoy en computadora?", "priceChromeLink": "Socialess para Chrome es gratis →",
+      "cta": "Usar en Chrome", "ctaShort": "Chrome", "ctaHero": "Unirme a la lista de la app", "ctaChrome": "Disponible en Chrome hoy", "mobChromePre": "Ya disponible — ", "mobChromeLink": "gratis para siempre en Chrome", "chromeLink": "Chrome", "priceChromePrompt": "¿Quieres usarlo hoy en computadora?", "priceChromeLink": "Socialess para Chrome es gratis →",
       "heroH1": "Recuerda cuando Instagram era divertido",
       "heroLead": "Tus DMs, Stories y Búsqueda intactos — y un feed que puedes terminar en cinco minutos. Solo publicaciones de personas que eliges seguir, sin Reels, sin anuncios y sin scroll\u00a0infinito.",
       "platforms": "iPhone y Android en desarrollo",
